@@ -1,11 +1,11 @@
 # KR Game
 
-A walkable 1-bit top-down Korean-learning apartment RPG with tactile Game Boy / Playdate thumb controls and pre-baked neural Korean voice audio.
+A walkable 1-bit top-down Korean-learning apartment RPG housed in a Blender 5.2 Cycles ray-traced classic handheld shell, with instant zero-latency neural Korean voice audio.
 
 - **Walkable 5-room apartment**: Walk continuously between `침실` (Bedroom), `거실` (Living Room), `주방` (Kitchen), `세탁실` (Laundry), and `현관` (Entryway) with zero room tabs.
-- **Tactile thumb deck**: Press-and-slide Cross D-Pad, `A` (Act / Talk), `B` (Hold to Peek English / Back), `SELECT · A/가` (word-by-word interlinear breakdown), and `START · MENU` — plus full desktop keyboard controls (Arrow/WASD, `Z`/Enter, `X`/Tab).
-- **Wagotabi-style contextual Korean**: Tap any Korean word inside dialogue to hear it and inspect its meaning; talk to your roommate `민지` (Minji) for optional spoken Korean requests with zero forced phases or adaptive mastery tracking.
-- **Neural Korean Voice Pack**: Pre-generated natural neural Korean MP3 clips (`ko-KR-SunHiNeural` for Minji + `ko-KR-InJoonNeural` for narrator/objects/dictionary) with pitch-preserved `Slow` / `Normal` playback + procedural Web Audio footsteps/foley/rain ambience.
+- **Blender 5.2 Concept A Physical Controls**: Orthographic ray-traced warm putty DMG deck (`hw/dmg-deck.png`) with 3D-rocked D-pad tilt states (`up`/`down`/`left`/`right`), physically depressed berry-plum `A` & `B` caps, and recessed silicone `SELECT` & `START` pills — full thumb-slide on iPhone plus Arrow/WASD + `Z`/`X` on desktop.
+- **Zero-latency neural Korean voice cache**: All 292 `ko-KR-SunHiNeural` (Minji) & `ko-KR-InJoonNeural` (narrator/objects/dictionary) clips are silence-trimmed and packed into 2 lightweight AAC sprites (`audio/voices-f.m4a`, `audio/voices-m.m4a`), permanently cached via Cache API and decoded into Web Audio RAM (`< 3 ms` playback latency; pitch-preserved `0.78×` Slow mode sliced from RAM).
+- **Wagotabi-style contextual Korean**: Tap any Korean word inside dialogue to hear it immediately and inspect its meaning; toggle `EN: On / Peek / Off` or `SELECT` (`A/가` word-by-word glosses) anytime with zero forced phases or adaptive tracking.
 
 ## Deploy
 

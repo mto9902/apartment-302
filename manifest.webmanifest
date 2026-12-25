@@ -1,12 +1,12 @@
 {
   "name": "KR Game",
   "short_name": "KR Game",
-  "description": "Walkable 1-bit Korean-learning RPG with thumb pad controls.",
+  "description": "Walkable 1-bit Korean-learning RPG in a classic handheld shell.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#bcbab7",
+  "theme_color": "#bcbab7",
   "icons": [
     {
       "src": "/icon-180.png",
