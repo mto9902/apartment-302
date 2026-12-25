@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="302호">
+<title>302호</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" href="/icon-180.png">
+<style>
+/* Pure 1-bit Classic Mac / MacVenture handheld & desktop game UI.
+   Zero raster/AI images, zero rounded web buttons, zero mastery/phase gimmicks. */
+:root{
+  color-scheme:light;
+  --type:Geneva,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,Menlo,Monaco,monospace;
+  --paper:#fff;
+  --ink:#000;
+  --line:2px solid #000;
+}
+@font-face{font-family:ApartmentMenu;src:url('data:font/woff;base64,d09GRgABAAAAAAc8AAoAAAAAISgAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC4AAABgRRhEL2NtYXAAAAHEAAAAZAAAAIQCKQL6Z2x5ZgAAAogAAAOTAAAbpCGkIH9oZWFkAAAA9AAAADYAAAA2MD9wWmhoZWEAAAEsAAAAHQAAACQFwgLvaG10eAAAAZQAAAAwAAAAuFmAAABsb2NhAAACKAAAAF4AAABequ2kKm1heHAAAAFMAAAAGAAAACAARwBibmFtZQAABhwAAABfAAAAdRSjbERwb3N0AAAGfAAAAL0AAAHm25rgEQABAAAAAQAAfeSpnF8PPPUAAwQAAAAAAOdUFrEAAAAA51QWsQAA/4ACgAKAAAAAAwACAAAAAAAAeJxjYGRgYHb47wAkGYCggamBgZEBFegBAEI+ArgAAAB4nGNgZGBg0GNIYJBgAAEmBjQAABDDAKp4nGNgZvzEOIGBlYGFgTBgRObYAwGQUmCoZHb478DAwOzAcABNvQIDAwABiwXMAAB4nGNiYGBgwoUbEGxmJHHGAzjYIOwAEQOxmQ6gmgdTi6wHXQ0cO2AXh9kBAG1+BtR4nGNgYGBiYGBgBmIRIMkIplkYCoC0BIMAUISDQYHBisGZwZXBlyGAIZQhHChXzlD5/z9QhQKDAYMjUMYbKpPIUASW4f3/6f+B//v/7/q/4/+W/5v/r/q/8v8KsNlYAQDJuh0SAAAAAABrANEBGwFbAbsB+QJ1AsoDOQPDBAMEXQSMBOgFIwViBbgGFwZJBocG3AcZB48H3QgnCHwIrgjeCRcJZQmyCigKggrtCy0LdwvCDBMMWAy0DPINWQ21DdIN0gAAeJzNWT1vFDEQfb4QXRIgRzidQKKIThQUFBSnU4oUWKKgSEFBQUHBX/FP8x/LHvba3vW3xxsi4WjXm72LPPNm5s2zg7dQg4mVwBnWeIkNtniHD7jFR3zCZ3zBAXe4x1d8w3dge9zvzo+H3UFd5bn9Hc4wSCHEIKIbS1+pseJdAzcdXuGmai/NX8YTdzKv7Psub/Cq6UsSlXXhctYG6PtjkAwE63BVtWlCdF47/t28Y5MFFizz3Ao38IYcX2VLPbK+fbnvedHjIz4nSDX0PL5YkKJo41eOoY9fHD4Sdju99grEin/AD/w0Fu0LdeGj5Z73hFkwiAFSyEGZM2g0FZ7TNH6Yv3eygXX8mpQzDTbI5Y65yuU+ZTbRbmVXDyc/1HK8d97vcj6UbjS2iLx7P+Yf3Tudf7/wG3/CLIznUia2n+d4q/IRjyK461GdpMpd3t+iAkgcHzCZ5wPN7+tmNxp5feQongaKM1ExYEPMuIiZKJUSZNbM9Pmk6uiNyk5tM08wm7phjjFd5zND/ZaHBXREmLcCTS14qgGu6yYRC2JHBwWXlUwqqLewD0bKzLZoXksgl7+81M+2x0OwRkmjCHnSiCiPT/CaWqulKWY/iWL1TMxO064zKi6ivBEdQ4S1+vJs7VQuy2ptUi6teuvjLeBCW4+c9U3NIsKhl5XZRa50NCFrudTWRmqHIeIhy4s6/66reexphJyujuspjZijHS0bZzE5S0lOlgim4rKR6FCQSVQo1Wb0Y8q7Tf24vEPnn61SlHp6lM2JVqAhyq+rfdn4SlSM4dyqyraxbl9Ysa2b8Yq7ckHjOCoT9yE294uGdhg/JPLwRUE93IZqOlszulalnAqmtKJVKCkakULZB/rBdZtRyxm/Shrl0rIVz/f6dr/VC4TNlis5W0GNWA//eNfRUK/PaZvlyLxZilUkpVL/G8akUuWgcmAhY25IDHC/LEtcjbSypUeRKaOf5Qz0iWybkm/vGWjjjMnxw7nHP/FlsJZKlbOZItQ4gXDOtODc8lCwI7s30YLO/AjCudcim2YcYlzSKBpcJBe9QXMqo6R4LXMxLyatGpnOpGCDZ/Sm3yxt/yIlFZRNddyyJ74lxPxT31646Pvy/Jk47WwvzLOC6ugpScKJb7kKg4jaxJ+vtmDv+29Ind0W4Deh9WQUjTeLM6BVMRRuHpvLsgx4YXZsXmecdmlnx2A3ZhvXCeYv/wLzzDb8AHicLYoxDoAgFEMfSGJc3NwcvIKLOwdg4QYMxEWIIXB/P8QOfW1TwHCh6FKsw7s0s7QJZRZZdrY/a1lP+4ZSU8z1cDE3H+/2hILlJVCoJCJZeOBGanjhLXz64wOtIxFeAHicfY63WgNBEMZONmByzjnZJvo7PL4dKInvQkPH+1Oc3LKNmh3przrV/29UVXToMsMsc/SYZ4FFllhmhVXWWGeDTbbYZodd9tjngEOOOOaEU84454JLrrimz4AhN9xyxz0PPDLq/f581/XkSY5lyEa+yXf50bKppf+abFn0FX1FX5lI/5cip3fP8kW+SvvFfrFfPuVXy3RP2k27aTftpt20m/bC+3B/6Ak9oSf0hJ7QE+6Pqc/94/oPlZZkIQAAAA==') format('woff');font-weight:400 800;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;overscroll-behavior:none}
+body{
+  background-color:#fff;
+  background-image:linear-gradient(45deg,#000 12.5%,transparent 12.5%,transparent 87.5%,#000 87.5%),linear-gradient(45deg,#000 12.5%,transparent 12.5%,transparent 87.5%,#000 87.5%);
+  background-size:4px 4px;
+  background-position:0 0,2px 2px;
+  color:#000;
+  font-family:var(--type);
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;user-select:none;
+}
+button{
+  border:none;margin:0;padding:0;cursor:pointer;
+  background:transparent;color:inherit;font:inherit;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+button:disabled{color:#777;cursor:default}
+button:focus-visible{outline:2px dashed #000;outline-offset:-2px}
+svg{display:block;flex-shrink:0}
+[lang=ko]{word-break:keep-all;letter-spacing:-.02em}
+
+/* Classic Mac Top Bar */
+#bar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:stretch;
+  border-bottom:var(--line);
+  background:#fff;
+  font-family:ApartmentMenu,var(--type);
+  font-size:14.5px;font-weight:600;
+  min-height:38px;
+  padding:env(safe-area-inset-top) 8px 0;
+  flex:none;
+}
+#bar button{
+  display:flex;gap:5px;align-items:center;
+  padding:0 10px;min-height:38px;white-space:nowrap;
+}
+#bar strong{font-family:var(--type);font-weight:700;font-size:15px}
+#bar .right-bar{margin-left:auto;display:flex;align-items:stretch}
+#bar button:active:not(:disabled){background:#000;color:#fff}
+#bar button:active:not(:disabled) svg{filter:invert(1)}
+
+/* Desktop Workspace */
+#stage{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  width:100%;padding:clamp(10px,2.8vh,26px) 14px max(16px,env(safe-area-inset-bottom));
+  min-height:0;
+}
+.console{
+  width:100%;max-width:920px;
+  background:#fff;
+  border:3px solid #000;
+  box-shadow:5px 5px 0 #000,0 0 0 1px #fff;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 244px;
+}
+.titlebar{
+  display:flex;padding:4px 7px;gap:7px;align-items:center;
+  border-bottom:var(--line);height:32px;background:#fff;flex:none;
+}
+.winbox{width:14px;height:14px;border:1.5px solid #000;flex:none;background:#fff}
+.stripes{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  line-height:1;font-family:ApartmentMenu,var(--type);font-size:14.5px;font-weight:700;gap:9px;
+}
+.stripes [lang=ko]{font-family:var(--type);font-weight:700}
+.stripes .sub-en{font-family:var(--type);font-size:12px;font-weight:500;color:#333}
+.stripes:before,.stripes:after{
+  content:"";flex:1;height:13px;
+  background:repeating-linear-gradient(#000 0 1px,#fff 1px 3px);
+}
+
+/* LEFT COLUMN: Room Screen + RPG Dialogue Box + Sharp Command Menu */
+.main-col{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:var(--line)}
+
+/* 1-Bit Room Stage */
+.room-stage{
+  position:relative;min-height:312px;background:#fff;
+  display:flex;flex-direction:column;overflow:hidden;flex:1;
+}
+.room-wall{
+  flex:1;position:relative;
+  background:linear-gradient(to bottom,#fff 0%,#fff 60%,#000 60%,#000 60.7%,#fff 60.7%);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:12px 18px 14px;
+}
+.room-wall::after{
+  content:"";position:absolute;left:0;right:0;top:60.7%;bottom:0;
+  background-image:radial-gradient(#000 .75px,transparent .75px);
+  background-size:18px 18px;background-position:8px 8px;
+  pointer-events:none;
+}
+.room-stage.rainy .room-wall{
+  background:
+    repeating-linear-gradient(110deg,transparent 0 22px,rgba(0,0,0,.04) 22px 23px),
+    linear-gradient(to bottom,#fff 0%,#fff 60%,#000 60%,#000 60.7%,#fff 60.7%);
+}
+
+/* Mobile-only Live Mini-Avatar corner chip (hidden on desktop) */
+.mob-avatar{display:none}
+.mob-rooms{display:none}
+.mob-only{display:none}
+
+.wall-top{
+  display:flex;justify-content:center;align-items:center;gap:14px;
+  min-height:50px;position:relative;z-index:2;
+}
+.sprite-row{
+  position:relative;z-index:3;
+  display:flex;align-items:flex-end;justify-content:space-evenly;
+  gap:8px;flex-wrap:wrap;padding:6px 2px 2px;
+}
+
+/* Borderless 1-bit interactive sprites */
+.obj{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:5px 7px 3px;min-width:82px;
+  background:transparent;cursor:pointer;
+}
+.obj .ico-wrap{
+  position:relative;width:54px;height:54px;
+  display:grid;place-items:center;
+  background:#fff;border:2px solid transparent;
+}
+.obj:hover .ico-wrap{border:2px dotted #000}
+.obj.selected .ico-wrap{
+  border:2px solid #000;background:#000;
+  box-shadow:3px 3px 0 #000,inset 0 0 0 2px #fff;
+}
+.obj.selected .ico-wrap svg{filter:invert(1)}
+.obj .lbl{font-size:13.5px;font-weight:700;line-height:1.15;padding:1px 6px;background:#fff}
+.obj.selected .lbl{background:#000;color:#fff}
+.obj .sub{font-size:11px;font-weight:500;color:#333;background:#fff;padding:0 4px;line-height:1.15}
+
+/* Manual EN: On / Peek / Off display rules */
+.mode-peek .obj .sub,
+.mode-peek .cmd .en,
+.mode-peek .mroom .en,
+.mode-peek .mob-r .en,
+.mode-peek .shelf-slot .en,
+.mode-peek .eq-en{opacity:0;transition:opacity 70ms linear}
+.mode-peek .obj:hover .sub,
+.mode-peek .obj.selected .sub,
+.mode-peek .cmd:hover .en,
+.mode-peek .mroom:hover .en,
+.mode-peek .shelf-slot:hover .en,
+.mode-peek .eq-row:hover .eq-en,
+.xray .mode-peek .obj .sub,
+.xray .mode-peek .cmd .en,
+.xray .mode-peek .mroom .en,
+.xray .mode-peek .mob-r .en,
+.xray .mode-peek .shelf-slot .en,
+.xray .mode-peek .eq-en{opacity:1}
+
+.mode-off .obj .sub,
+.mode-off .cmd .en,
+.mode-off .mroom .en,
+.mode-off .mob-r .en,
+.mode-off .shelf-slot .en,
+.mode-off .eq-en,
+.mode-off .dlg-en{display:none}
+.xray .mode-off .obj .sub,
+.xray .mode-off .cmd .en,
+.xray .mode-off .mroom .en,
+.xray .mode-off .mob-r .en,
+.xray .mode-off .shelf-slot .en,
+.xray .mode-off .eq-en,
+.xray .mode-off .dlg-en{display:block}
+
+.obj .badge{
+  position:absolute;top:-5px;right:-5px;
+  background:#000;color:#fff;border:1.5px solid #fff;
+  font:700 10px var(--mono);padding:1px 4px;line-height:1.1;
+}
+.obj .stain-dot{
+  position:absolute;bottom:4px;right:4px;
+  width:9px;height:9px;background:#000;border:1.5px solid #fff;border-radius:50%;
+}
+
+.flame-anim{animation:flicker .24s steps(2) infinite}
+@keyframes flicker{0%{transform:translateY(0)}100%{transform:translateY(-2px)}}
+.spin-anim{animation:spin .9s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* In-Scene Game Overlay Window (옷장 / 냉장고 / 텔레비전) */
+.drawer{
+  position:absolute;inset:10px;z-index:10;
+  background:#fff;border:2px solid #000;
+  box-shadow:4px 4px 0 #000,inset 0 0 0 2px #fff,inset 0 0 0 3px #000;
+  display:flex;flex-direction:column;
+}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:5px 10px;border-bottom:2px solid #000;background:#000;color:#fff;
+  font-size:13.5px;font-weight:700;
+}
+.drawer-head small{font-weight:400;opacity:.85;margin-left:6px}
+.drawer-close{padding:2px 8px;border:1.5px solid #fff;font:700 11.5px var(--mono);color:#fff}
+.drawer-close:hover,.drawer-close:active{background:#fff;color:#000}
+.drawer-body{
+  flex:1;padding:10px;overflow:auto;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.item-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shelf-slot{
+  border:2px solid #000;background:#fff;
+  padding:8px 6px 7px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:13px;font-weight:700;position:relative;
+}
+.shelf-slot .en{font-size:11px;font-weight:400;opacity:.82}
+.shelf-slot:hover:not(:disabled),.shelf-slot.selected,.shelf-slot:active:not(:disabled){background:#000;color:#fff}
+.shelf-slot:hover:not(:disabled) svg,.shelf-slot.selected svg,.shelf-slot:active:not(:disabled) svg{filter:invert(1)}
+.shelf-slot:disabled{border-style:dotted;color:#777}
+.shelf-slot .q{position:absolute;top:3px;right:5px;font:700 10px var(--mono)}
+
+/* TV Broadcast Screen */
+.crt{
+  background:#000;color:#fff;padding:11px 12px;border:2px solid #000;
+  display:flex;flex-direction:column;gap:7px;
+}
+.crt-meta{
+  display:flex;justify-content:space-between;
+  font:700 11.5px var(--mono);border-bottom:1px dotted rgba(255,255,255,.55);padding-bottom:4px;
+}
+.crt-row{display:flex;align-items:center;gap:10px}
+.crt-row svg{filter:invert(1)}
+.crt-line{font-size:14.5px;font-weight:700;line-height:1.38}
+.crt-line .en{display:block;font-size:12px;font-weight:400;opacity:.88;margin-top:2px}
+
+/* RPG Dialogue Box with 100% Word-by-Word Interactive Glossing */
+.dialogue{
+  border-top:var(--line);
+  background:#fff;
+  padding:9px 11px;
+  box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #000;
+  display:flex;align-items:flex-start;gap:8px;
+  min-height:82px;flex:none;
+}
+.dlg-body{flex:1;min-width:0}
+.dlg-ko{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 7px;line-height:1.32}
+.chunk{
+  display:inline-flex;flex-direction:column;align-items:flex-start;
+  padding:1px 2px;text-align:left;
+}
+.chunk .ck{
+  font-size:15.5px;font-weight:700;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;
+  text-decoration-color:rgba(0,0,0,.38);
+}
+.chunk .cg{font-size:10.5px;font-weight:500;color:#444;line-height:1.15;margin-top:2px}
+.chunk:hover,.chunk.active,.chunk:active{background:#000;color:#fff}
+.chunk:hover .ck,.chunk.active .ck,.chunk:active .ck{text-decoration:none}
+.chunk:hover .cg,.chunk.active .cg,.chunk:active .cg{color:#fff}
+.dlg-en{display:block;font-size:12.5px;font-weight:400;color:#333;margin-top:4px;line-height:1.32}
+.mode-peek .dlg-en{display:none}
+.xray .mode-peek .dlg-en{display:block}
+.peek-note{
+  margin-top:4px;padding-top:3px;border-top:1px dotted #000;
+  font-size:12px;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+
+.dlg-tools{display:flex;flex-direction:column;gap:4px;flex:none}
+.tool-sq{
+  width:38px;height:33px;border:2px solid #000;background:#fff;
+  display:grid;place-items:center;font-size:11.5px;font-weight:700;
+}
+.tool-sq.on,.tool-sq.speaking,.tool-sq:active{background:#000;color:#fff}
+.tool-sq.speaking svg,.tool-sq:active svg{filter:invert(1)}
+.tool-sq.speaking svg{animation:pulse .35s steps(2) infinite}
+@keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.12)}}
+
+/* Sharp 0px RPG / MacVenture Command Menu */
+.cmd-menu{
+  border-top:var(--line);
+  display:grid;grid-template-columns:1fr 1fr;
+  background:#000;gap:2px;flex:none;
+}
+.cmd{
+  background:#fff;color:#000;
+  min-height:48px;padding:7px 11px;
+  display:flex;align-items:center;gap:8px;
+  text-align:left;font-size:14.5px;font-weight:700;
+}
+.cmd .cur{font:700 13px var(--mono);width:13px;flex:none;opacity:.22}
+.cmd .txt{flex:1;min-width:0;line-height:1.2}
+.cmd .en{display:block;font-size:11.5px;font-weight:400;color:#444;margin-top:1px}
+.cmd .hk{font:700 11px var(--mono);opacity:.45;flex:none}
+.cmd:not(:disabled):hover,.cmd:not(:disabled):active{background:#000;color:#fff}
+.cmd:not(:disabled):hover .en,.cmd:not(:disabled):active .en{color:#ddd}
+.cmd:not(:disabled):hover .cur,.cmd:not(:disabled):active .cur,.cmd.primary .cur{opacity:1}
+.cmd:not(:disabled):hover .hk{opacity:.85}
+.cmd:disabled{background:#f4f4f4;color:#888}
+.cmd.empty{background:#fff;pointer-events:none}
+
+/* RIGHT RAIL (Desktop >= 781px): Live Character + 302호 Map */
+.side-col{display:flex;flex-direction:column;background:#fff}
+.char-box{padding:10px 12px 11px;border-bottom:var(--line);display:flex;flex-direction:column;gap:8px}
+.avatar-stage{
+  border:2px solid #000;padding:6px 0 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(to bottom,#fff 0%,#fff 82%,#000 82%,#000 83.5%,#fff 83.5%);
+  position:relative;
+}
+.avatar-mood{
+  position:absolute;top:5px;right:6px;
+  font-size:11px;font-weight:700;border:1.5px solid #000;background:#fff;padding:1px 5px;
+}
+.equip-list{display:grid;gap:2px;font-size:12.5px}
+.eq-row{display:flex;align-items:center;gap:7px;border-bottom:1px dotted #000;padding:3px 0}
+.eq-row:last-child{border-bottom:0}
+.eq-val{margin-left:auto;text-align:right;line-height:1.15}
+.eq-val strong{font-weight:700;display:block}
+.eq-en{display:block;font-size:10.5px;color:#444;font-weight:400}
+
+.map-box{flex:1;padding:10px 12px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.map-label{font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.map-grid{border:2px solid #000;background:#000;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.mroom{
+  background:#fff;color:#000;min-height:46px;padding:4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;position:relative;line-height:1.15;
+}
+.mroom.wide{grid-column:1 / -1;min-height:40px;flex-direction:row;gap:6px}
+.mroom .en{font-size:10px;font-weight:400;opacity:.82}
+.mroom[aria-pressed=true]{background:#000;color:#fff}
+.mroom[aria-pressed=true] svg{filter:invert(1)}
+.mroom .pin{position:absolute;top:2px;right:4px;font:700 10px var(--mono)}
+
+/* Modals */
+dialog{
+  padding:0;color:#000;background:#fff;border:3px solid #000;
+  box-shadow:5px 5px 0 #000;width:min(440px,94vw);max-height:84dvh;
+}
+dialog::backdrop{background:rgba(0,0,0,.38)}
+dialog .titlebar{position:sticky;top:0}
+.close{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid #000;font:700 13px var(--mono)}
+.sheet{padding:14px;font-size:14px;line-height:1.5}
+.sheet p:first-child{margin-top:0}
+.booktop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.flatbtn{border:2px solid #000;padding:5px 11px;font-size:13px;font-weight:700;background:#fff}
+.word{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;padding:9px 4px;border-bottom:1px dotted #000;text-align:left;
+}
+.word .wleft{display:flex;align-items:center;gap:8px;font-weight:700}
+.example{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 6px;border-bottom:1px solid #000;font-size:13px;
+}
+.opts button{display:block;width:100%;text-align:left;padding:11px 8px;border-bottom:1px dotted #000;font-weight:700}
+.opts button:last-child{border-bottom:0}
+
+@media(hover:hover){
+  #bar button:not(:disabled):hover,.tool-sq:hover,.mroom:hover,.flatbtn:hover,.close:hover,.word:hover,.opts button:hover{background:#000;color:#fff}
+  #bar button:not(:disabled):hover svg,.tool-sq:hover svg,.mroom:hover svg{filter:invert(1)}
+}
+
+/* ============================================================================
+   IPHONE / MOBILE HANDHELD MODE (Zero vertical scroll, 100dvh, thumb-zone dock)
+   ============================================================================ */
+@media(max-width:780px){
+  html,body{height:100dvh;overflow:hidden}
+  body{background:#fff}
+  #bar{padding:env(safe-area-inset-top) 4px 0;min-height:42px;font-size:13px}
+  #bar button{padding:0 8px;min-height:42px;gap:4px}
+  #bar .desk-only{display:none}
+  #stage{padding:0;align-items:stretch;justify-content:stretch;flex:1;min-height:0}
+  .console{
+    max-width:none;height:100%;border:0;box-shadow:none;
+    display:flex;flex-direction:column;
+  }
+  .main-col{flex:1;min-height:0;border-right:0}
+  .side-col{display:none}
+  .titlebar{height:28px;padding:3px 7px}
+  .stripes{font-size:13px}
+  .stripes:before,.stripes:after{height:11px}
+
+  .room-stage{min-height:0;flex:1}
+  .room-wall{padding:10px 10px 10px}
+  .wall-top{min-height:46px}
+  .obj{min-width:76px;padding:4px 4px 2px}
+  .obj .ico-wrap{width:50px;height:50px}
+  .obj .lbl{font-size:13px}
+  .obj .sub{font-size:10.5px}
+
+  /* Compact Live 1-Bit Avatar Badge pinned top-right inside room wall */
+  .mob-avatar{
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    position:absolute;top:8px;right:8px;z-index:6;
+    background:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;
+    padding:3px 5px 2px;
+  }
+  .mob-avatar:active{background:#000;color:#fff}
+  .mob-avatar:active svg{filter:invert(1)}
+  .mob-avatar .ma-tag{font-size:9.5px;font-weight:700;line-height:1}
+
+  .drawer{inset:6px}
+  .drawer-body{padding:8px}
+  .shelf-slot{padding:7px 4px 6px}
+
+  .dialogue{
+    padding:8px 9px;min-height:74px;max-height:126px;overflow-y:auto;
+    box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #000;
+  }
+  .chunk .ck{font-size:15px}
+  .dlg-en{font-size:12px}
+  .tool-sq{width:38px;height:32px}
+  .mob-only{display:grid}
+
+  .cmd{min-height:50px;padding:7px 9px;font-size:14px}
+  .cmd .hk{display:none}
+
+  /* Pinned Bottom 5-Room Handheld Thumb Dock */
+  .mob-rooms{
+    display:grid;grid-template-columns:repeat(5,1fr);
+    background:#000;gap:2px;border-top:2px solid #000;
+    padding-bottom:env(safe-area-inset-bottom);
+    flex:none;
+  }
+  .mob-r{
+    background:#fff;color:#000;
+    min-height:48px;padding:4px 2px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    font-size:12.5px;font-weight:700;line-height:1.1;position:relative;
+  }
+  .mob-r .en{font-size:9.5px;font-weight:400;opacity:.8}
+  .mob-r[aria-pressed=true]{background:#000;color:#fff}
+  .mob-r:active{background:#000;color:#fff}
+  .mob-r .pin{position:absolute;top:2px;right:3px;font:700 9px var(--mono)}
+}
+</style>
+</head>
+<body>
+<header id="bar"></header>
+<main id="stage"></main>
+<dialog id="modal"></dialog>
+
+<script>
+/* 1-Bit 32x32 Icon Library */
+let iconSeq=0;
+const icon=(key,size=42)=>{
+ let out='';
+ const pid='p_'+(++iconSeq);
+ const part=(points,fill='white',type='polygon')=>{out+='<'+type+' points="'+points+'" fill="'+fill+'"/>'};
+ const poly=(p,f)=>part(p,f),line=p=>part(p,'none','polyline');
+ const box=(x,y,w,h,fill='white')=>{out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>'};
+ const dot=(x,y,w=1,h=1)=>box(x,y,w,h,'black');
+ const egg=(x,y,rx,ry,f='white')=>{out+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>'};
+ const shade='url(#'+pid+')';
+ const shelf=(x,y,w,h)=>{box(x+2,y+2,w,h,'black');box(x,y,w,h)};
+
+ switch(key){
+  case 'home':poly('1,14 15,2 21,7 21,4 25,4 25,10 30,14 28,16 16,6 3,16','black');poly('5,15 16,6 26,15 26,28 5,28');box(9,16,5,5,shade);dot(17,16,6,12);dot(3,28,25,1);break;
+  case 'sound':poly('2,12 9,12 16,6 16,26 9,20 2,20','black');line('20,11 22,13 22,19 20,21');line('23,8 26,12 26,20 23,24');line('26,5 30,11 30,21 26,27');break;
+  case 'bed':poly('2,7 11,3 14,4 14,16 3,22 2,21',shade);poly('2,7 11,3 14,4 4,9 2,9');line('4,9 4,19');poly('3,14 14,9 29,16 29,22 18,28 3,21');poly('3,14 13,9 29,16 18,22');poly('5,13 11,10 16,11 16,13 10,16 5,15');poly('7,17 18,11 28,16 18,22',shade);poly('7,17 18,22 18,26 7,21',shade);line('3,19 17,26');poly('17,20 29,14 30,15 30,24 28,25 28,23 20,27 20,29 17,30');line('19,21 29,16');dot(3,22,2,2);dot(28,22,2,2);break;
+  case 'shirt':case 'sweater':poly('11,3 20,3 22,5 29,8 31,15 25,19 23,17 23,29 9,29 8,18 6,19 1,16 3,9 10,6','black');poly('11,2 20,2 22,4 28,7 31,14 25,18 23,15 23,28 8,28 8,15 6,18 0,14 3,7 10,4');poly('0,14 1,12 7,16 6,18',shade);poly('24,15 30,12 31,14 25,18',shade);line('5,8 8,15 8,11');line('26,8 23,15 23,11');if(key==='shirt'){poly('11,2 20,2 16,9','black');poly('11,2 9,5 12,10 15,7');poly('20,2 22,5 19,10 16,7');line('15,8 15,28');for(let y of [11,16,21,26])dot(17,y,0.2,0.2);line('18,12 22,12 22,16 20,17 18,16 18,14')}else{poly('10,3 12,6 16,7 20,6 21,3 20,2 11,2',shade);box(8,25,15,3,shade)}line('10,26 10,23 11,21');line('21,25 21,21');break;
+  case 'jeans':poly('8,2 23,2 28,28 19,30 15,13 12,30 4,29',shade);box(8,2,15,3);line('8,10 12,7 12,5');line('23,10 19,7 19,5');line('16,5 16,11 15,13');line('5,26 12,27');line('19,27 27,25');break;
+  case 'socks':for(let i of [0,7]){out+='<g transform="translate('+i+' '+i/2+')">';poly('10,3 19,3 19,18 10,26 5,26 2,23 3,20 10,14',i?'white':shade);box(10,3,9,4,shade);line('4,20 9,25');line('19,14 16,15 15,18 16,20');out+='</g>'}break;
+  case 'umbrella':poly('3,15 6,8 12,5 20,5 26,8 29,15 23,13 16,15 9,13',shade);line('16,2 16,26 15,28 13,29 11,28 10,26');line('16,5 11,13');line('16,5 21,13');break;
+  case 'door':box(7,2,19,27,'black');box(6,1,18,27);box(9,4,12,9,shade);box(9,16,12,9);dot(21,15,2,2);dot(3,28,26,1);break;
+  case 'robe':case 'fridge':box(6,3,21,26,'black');box(5,2,20,26);line('7,29 7,30');line('23,29 23,30');if(key==='robe'){box(4,1,22,2);box(7,5,7,20);box(16,5,7,20);dot(12,14,1,2);dot(17,14,1,2)}else{dot(5,11,20,1);dot(8,6,1,3);dot(8,14,1,5);box(17,5,5,4,shade)}break;
+  case 'opened':case 'cold':box(6,2,18,26,'black');box(7,3,16,24,shade);box(7,18,16,1);box(7,10,16,1);poly('22,2 30,5 30,30 22,28');line('24,6 28,7 28,25 24,24 24,6');if(key==='cold'){box(9,5,4,5);egg(18,8,2,2);box(10,14,9,4);box(9,20,12,6);line('22,10 30,13')}else{poly('7,2 1,5 1,30 7,28');line('3,7 5,6 5,24 3,25 3,7');poly('12,5 16,5 20,9 18,11 18,16 11,16 11,11 9,10');box(9,20,10,2);box(9,23,10,2)}break;
+  case 'tv':case 'tvOn':shelf(2,7,26,18);box(4,9,17,14,'black');poly('5,12 7,10 18,10 20,12 20,20 18,22 7,22 5,20',key==='tvOn'?'white':shade);if(key==='tvOn'){line('7,18 11,13 15,17 18,14');egg(9,13,1.5,1.5,'black');line('5,3 7,5');line('24,3 22,5')}else line('6,15 6,13 8,11 11,11');egg(24,12,1.5,1.5);egg(24,17,1.5,1.5);line('23,21 26,21');line('23,23 26,23');line('7,1 14,7 22,1');dot(5,27,3,1);dot(22,27,3,1);break;
+  case 'sofa':shelf(4,6,22,16);box(5,8,10,9);box(15,8,10,9);box(2,17,27,8,shade);box(1,14,5,10);box(24,14,5,10);box(6,17,18,4);dot(4,25,3,2);dot(23,25,3,2);break;
+  case 'window':case 'windowOpen':case 'windowRain':case 'windowWind':
+   box(4,4,23,23);line('16,4 16,27');line('4,16 27,16');box(2,27,27,2);
+   if(key==='windowRain'){line('8,7 6,12');line('13,8 11,13');line('21,7 19,12');line('10,19 8,24');line('20,19 18,24');line('25,18 23,23')}
+   else if(key==='windowWind'){line('6,10 14,10 12,8');line('18,13 25,13 23,11');line('8,22 18,22 16,20')}
+   else if(key==='windowOpen'){box(16,4,11,23,shade);line('8,12 12,8');line('20,14 24,14')}
+   else{line('9,12 13,8');line('17,23 22,18')}
+   break;
+  case 'stove':case 'stoveOn':shelf(2,10,26,18);line('2,16 28,16');box(5,18,20,8,'black');box(7,20,16,4,shade);for(let x of [5,10,20,25])dot(x,13,1,0.2);line('5,9 15,9');line('18,9 26,9');if(key==='stoveOn'){poly('7,9 9,3 11,9','black');poly('11,9 13,4 15,9','black');poly('20,9 22,4 24,9','black')}else{box(5,4,12,5);box(4,3,14,1);dot(10,1,2,1)}break;
+  case 'egg':egg(15,16,9,12,shade);egg(14,15,8,11);line('8,15 9,11 12,8');break;
+  case 'fried':egg(12,19,11,8,'black');egg(12,17,11,7);poly('18,13 28,4 30,4 30,7 21,15',shade);egg(11,17,8,5,'white');egg(11,17,3,2.2,'black');break;
+  case 'rice':poly('5,14 27,14 25,10 21,7 11,7 7,10','white');poly('4,14 7,22 12,26 20,26 25,22 28,14',shade);box(11,26,10,2,'black');line('11,5 11,2');line('16,4 16,1');line('21,5 21,2');break;
+  case 'kimchi':box(5,9,22,17,'black');box(4,8,22,16);box(6,11,18,11,shade);box(8,13,5,4);box(15,15,6,4);box(12,11,4,3);break;
+  case 'bok':case 'bokEgg':egg(15,16,12,8,'black');egg(15,15,12,8);egg(15,15,9,5,shade);if(key==='bokEgg'){egg(15,14,5,3.5,'white');egg(15,14,2,1.5,'black')}else{dot(11,14,2,2);dot(17,13,2,2);dot(15,16,2,2)}line('22,7 28,2');egg(21,8,2.5,1.5);break;
+  case 'milk':poly('7,8 12,3 20,3 24,8 24,28 7,28');box(11,1,10,3);box(7,9,17,18,shade);box(7,14,17,8);line('19,9 19,28');break;
+  case 'eatTable':egg(13,16,9,9,shade);egg(13,16,6,6,'white');line('25,6 25,26');line('28,6 28,26');egg(25,9,1.8,3,'white');break;
+  case 'washer':case 'washerSpin':case 'washerDone':shelf(4,2,22,26);line('4,8 26,8');box(6,4,7,2,shade);dot(21,4,2,2);dot(17,5);egg(15,18,8,8,shade);egg(15,18,6,6,key==='washerDone'?'white':'black');if(key==='washerDone'){line('12,18 14,21 19,15')}else if(key==='washerSpin'){line('11,18 13,15 17,15 19,18');line('11,19 14,22 18,21')}else{poly('10,17 12,14 16,13 14,14 11,18');line('12,22 16,19 20,20')}break;
+  case 'soap':box(7,5,17,23,shade);box(10,2,6,3);egg(16,16,6,7);break;
+  case 'rack':line('2,28 23,6 29,6 8,28');line('3,6 26,28');line('1,6 30,6');box(5,7,11,13,shade);box(19,7,8,10);line('5,17 16,17');break;
+  case 'weatherRain':poly('7,17 24,17 26,14 24,11 20,11 18,8 12,8 10,11 7,12','white');line('10,20 8,25');line('16,20 14,25');line('22,20 20,25');break;
+  case 'weatherSun':egg(16,16,6,6,'white');line('16,4 16,8');line('16,24 16,28');line('4,16 8,16');line('24,16 28,16');line('7,7 10,10');line('22,22 25,25');line('25,7 22,10');line('10,22 7,25');break;
+  case 'weatherWind':line('5,11 21,11 24,9 22,7 19,8');line('4,17 25,17 27,19 25,21 22,20');line('8,23 18,23');break;
+  case 'drama':egg(11,12,4,4,'white');poly('6,24 8,17 14,17 16,24','white');egg(22,13,4,4,'white');poly('17,24 19,18 25,18 27,24',shade);break;
+  case 'news':box(5,6,22,18,'white');box(7,8,8,6,shade);line('17,9 24,9');line('17,12 24,12');line('7,17 24,17');line('7,20 20,20');break;
+  default:box(6,6,20,20);
+ }
+ return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 32 32" shape-rendering="crispEdges"><defs><pattern id="'+pid+'" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="white"/><path d="M0 0h1v1H0zM1 1h1v1H1z" fill="black"/></pattern></defs><g stroke="black" stroke-width="1" stroke-linejoin="round" transform="translate(.5 .5)">'+out+'</g></svg>';
+};
+
+/* Live 1-Bit Paper-Doll Avatar SVG (scalable for desktop panel + iPhone live badge) */
+function drawAvatar(st,w=78,h=100){
+  const pid='av_'+(++iconSeq), sh='url(#'+pid+')';
+  let g='';
+  g+='<rect x="11" y="3" width="10" height="9" fill="white"/>';
+  g+='<polygon points="10,4 12,1 20,1 22,4 22,7 20,5 12,5 10,7" fill="black"/>';
+  const cold=st.weather==='chilly'&&st.equip.top!=='sweater';
+  if(st.fed&&st.equip.top&&st.equip.bottom&&st.equip.socks){
+    g+='<polyline points="13,7 14,6 15,7" fill="none"/><polyline points="17,7 18,6 19,7" fill="none"/>';
+    g+='<polyline points="14,10 16,11 18,10" fill="none"/>';
+  }else if(cold){
+    g+='<rect x="13" y="7" width="1.5" height="1.5" fill="black"/><rect x="17.5" y="7" width="1.5" height="1.5" fill="black"/>';
+    g+='<polyline points="14,10 15,9.5 16,10.5 17,9.5 18,10" fill="none"/>';
+    g+='<polyline points="6,14 5,16 6,18" fill="none"/><polyline points="26,14 27,16 26,18" fill="none"/>';
+  }else{
+    g+='<rect x="13" y="7" width="1.5" height="1.5" fill="black"/><rect x="17.5" y="7" width="1.5" height="1.5" fill="black"/>';
+    g+='<line x1="14" y1="10" x2="18" y2="10"/>';
+  }
+  g+='<rect x="14" y="12" width="4" height="2" fill="white"/>';
+  if(st.equip.top==='sweater'){
+    g+='<polygon points="9,14 23,14 26,22 23,23 22,19 22,26 10,26 10,19 9,23 6,22" fill="'+sh+'"/>';
+    g+='<rect x="10" y="24" width="12" height="2" fill="black"/>';
+    g+='<polyline points="13,14 16,16 19,14" fill="none"/>';
+  }else if(st.equip.top==='shirt'){
+    g+='<polygon points="9,14 23,14 26,22 23,23 22,19 22,26 10,26 10,19 9,23 6,22" fill="white"/>';
+    g+='<polygon points="13,14 16,17 19,14" fill="black"/><line x1="16" y1="17" x2="16" y2="26"/>';
+    g+='<rect x="18" y="18" width="2.5" height="2.5" fill="white"/>';
+  }else{
+    g+='<polygon points="10,14 22,14 25,20 22,21 22,25 10,25 10,21 7,20" fill="white"/>';
+    g+='<rect x="7" y="21" width="2.5" height="3" fill="white"/><rect x="22.5" y="21" width="2.5" height="3" fill="white"/>';
+  }
+  if(st.equip.top&&st.dirty[st.equip.top])g+='<circle cx="13.5" cy="21" r="1.8" fill="black"/>';
+  if(st.equip.bottom==='jeans')g+='<polygon points="10,26 22,26 22,36 17,36 16,30 15,36 10,36" fill="'+sh+'"/>';
+  else g+='<polygon points="10,25 22,25 22,31 17,31 16,29 15,31 10,31" fill="white"/><rect x="11" y="31" width="3.5" height="5" fill="white"/><rect x="17.5" y="31" width="3.5" height="5" fill="white"/>';
+  if(st.equip.socks)g+='<rect x="10" y="36" width="5" height="3" fill="black"/><rect x="17" y="36" width="5" height="3" fill="black"/>';
+  else g+='<rect x="10" y="36" width="5" height="3" fill="white"/><rect x="17" y="36" width="5" height="3" fill="white"/>';
+  if(st.equip.gear==='umbrella'){
+    g+='<line x1="27" y1="16" x2="27" y2="38" stroke-width="1.5"/>';
+    g+='<polygon points="24,19 27,13 30,19" fill="'+sh+'"/>';
+    g+='<polyline points="27,38 28.5,39 30,38" fill="none"/>';
+  }
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 32 41" shape-rendering="crispEdges" aria-label="Character"><defs><pattern id="'+pid+'" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="white"/><path d="M0 0h1v1H0zM1 1h1v1H1z" fill="black"/></pattern></defs><g stroke="black" stroke-width="1" stroke-linejoin="round" transform="translate(.5 .5)">'+g+'</g></svg>';
+}
+
+/* ============================================================================
+   iOS-SAFE AUDIO ENGINE: Synchronous User-Gesture TTS + Web Audio Foley & Rain
+   ============================================================================ */
+let ac=null, noiseBuf=null, rainNode=null, rainGain=null, rainFilter=null, audioUnlocked=false;
+let voiceOn=true, foleyOn=true, slowSpeech=false, koVoice=null;
+
+function ensureAudio(){
+  if(!ac){
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return null;
+    ac=new Ctx();
+    noiseBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+    const data=noiseBuf.getChannelData(0);
+    for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  }
+  if(ac.state==='suspended')ac.resume();
+  if(!audioUnlocked){
+    try{const b=ac.createBuffer(1,1,22050),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0);audioUnlocked=true}catch(e){}
+  }
+  return ac;
+}
+window.addEventListener('touchstart',()=>{ensureAudio()},{once:true,passive:true});
+
+function playNoise(dur,freq,q,gainPeak,type='bandpass',delay=0){
+  const ctx=ensureAudio();if(!ctx||!noiseBuf)return;
+  const t=ctx.currentTime+delay, src=ctx.createBufferSource();src.buffer=noiseBuf;
+  const flt=ctx.createBiquadFilter();flt.type=type;flt.frequency.setValueAtTime(freq,t);flt.Q.setValueAtTime(q,t);
+  const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(gainPeak,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(flt);flt.connect(g);g.connect(ctx.destination);src.start(t,Math.random()*0.8,dur+0.05);
+}
+function playTone(type,f0,f1,dur,vol,delay=0){
+  const ctx=ensureAudio();if(!ctx)return;
+  const t=ctx.currentTime+delay, o=ctx.createOscillator(), g=ctx.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+0.02);
+}
+function sfx(kind){
+  if(!foleyOn)return;
+  try{
+    if(kind==='step')playTone('square',480,260,0.028,0.028);
+    else if(kind==='cloth'){playNoise(0.11,1350,1.2,0.09,'bandpass');playNoise(0.08,850,0.8,0.05,'lowpass',0.04)}
+    else if(kind==='door'){playTone('triangle',170,88,0.09,0.09);playNoise(0.05,600,1.5,0.05,'bandpass',0.02)}
+    else if(kind==='fridge'){playTone('sine',290,150,0.08,0.07);playNoise(0.09,2200,1.0,0.045,'highpass',0.02)}
+    else if(kind==='spark'){playNoise(0.022,3800,3,0.1,'bandpass',0);playNoise(0.022,4100,3,0.1,'bandpass',0.065);playNoise(0.18,520,0.7,0.08,'lowpass',0.12)}
+    else if(kind==='sizzle'){playNoise(0.38,3400,0.9,0.095,'highpass');playNoise(0.28,1800,1.4,0.05,'bandpass',0.06)}
+    else if(kind==='tv'){playTone('square',760,340,0.024,0.04);playNoise(0.09,1900,0.9,0.055,'bandpass',0.015)}
+    else if(kind==='eat'){playNoise(0.045,1500,1.5,0.06,'bandpass',0);playTone('sine',523,523,0.09,0.05,0.07);playTone('sine',659,659,0.14,0.055,0.15)}
+    else if(kind==='washer'){playNoise(0.22,420,1.0,0.06,'bandpass',0);[523,659,784,1046].forEach((f,i)=>playTone('sine',f,f,0.14,0.055,0.18+i*0.09))}
+    else if(kind==='ready'){[523,659,784,1046].forEach((f,i)=>playTone('triangle',f,f,0.16,0.06,i*0.085))}
+    else if(kind==='buzz'){playTone('sawtooth',170,140,0.12,0.05)}
+  }catch(e){}
+}
+function updateRainAudio(){
+  const on=foleyOn&&audioUnlocked&&s.weather==='rain'&&['bedroom','living','laundry'].includes(s.room);
+  if(!on){if(rainGain&&ac){try{rainGain.gain.setTargetAtTime(0.0001,ac.currentTime,0.15)}catch(e){}}return}
+  const ctx=ensureAudio();if(!ctx||!noiseBuf)return;
+  if(!rainNode){
+    rainNode=ctx.createBufferSource();rainNode.buffer=noiseBuf;rainNode.loop=true;
+    rainFilter=ctx.createBiquadFilter();rainFilter.type='lowpass';
+    rainGain=ctx.createGain();rainGain.gain.setValueAtTime(0.0001,ctx.currentTime);
+    rainNode.connect(rainFilter);rainFilter.connect(rainGain);rainGain.connect(ctx.destination);rainNode.start();
+  }
+  rainFilter.frequency.setTargetAtTime(s.window?1900:520,ctx.currentTime,0.18);
+  rainGain.gain.setTargetAtTime(s.window?0.045:0.013,ctx.currentTime,0.18);
+}
+function pickKoreanVoice(){
+  if(!('speechSynthesis' in window))return null;
+  const vs=window.speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'));
+  if(!vs.length)return null;
+  return vs.find(v=>/yuna|sora|google|premium|enhanced/i.test(v.name))||vs[0];
+}
+if('speechSynthesis' in window){pickKoreanVoice();window.speechSynthesis.onvoiceschanged=()=>{koVoice=pickKoreanVoice()}}
+
+/* Synchronous call so iPhone Safari never drops speech outside user-gesture stack */
+function speak(text,force=false){
+  if(!text||(!voiceOn&&!force)||!('speechSynthesis' in window))return;
+  try{
+    const eng=window.speechSynthesis;
+    eng.cancel();
+    eng.resume();
+    koVoice=koVoice||pickKoreanVoice();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ko-KR';
+    u.rate=slowSpeech?0.68:0.94;
+    if(koVoice)u.voice=koVoice;
+    const btn=document.querySelector('[data-c="replay"]');
+    u.onstart=()=>{if(btn)btn.classList.add('speaking')};
+    u.onend=u.onerror=()=>{if(btn)btn.classList.remove('speaking')};
+    eng.speak(u);
+  }catch(e){}
+}
+
+/* ============================================================================
+   STRUCTURED WORD-BY-WORD GLOSSED KOREAN (Pure Sandbox, Zero Phases)
+   ============================================================================ */
+const L=(chunks,en)=>({chunks,ko:chunks.map(c=>c[0]).join(' '),en});
+
+const NAMES={
+  bedroom:['침실','Bedroom'],living:['거실','Living'],kitchen:['주방','Kitchen'],laundry:['세탁실','Laundry'],entry:['현관','Entry'],
+  shirt:['셔츠','shirt'],sweater:['스웨터','sweater'],jeans:['청바지','jeans'],socks:['양말','socks'],umbrella:['우산','umbrella'],
+  robe:['옷장','wardrobe'],bed:['침대','bed'],window:['창문','window'],
+  sofa:['소파','sofa'],tv:['텔레비전','TV'],
+  fridge:['냉장고','fridge'],stove:['가스레인지','stove'],eatTable:['식탁','table'],
+  egg:['달걀','egg'],rice:['밥','rice'],kimchi:['김치','kimchi'],milk:['우유','milk'],
+  fried:['달걀 프라이','fried egg'],bok:['김치볶음밥','kimchi rice'],bokEgg:['달걀 김치볶음밥','rice + egg'],
+  washer:['세탁기','washer'],soap:['세제','detergent'],rack:['건조대','rack'],door:['현관문','front door']
+};
+const K=id=>NAMES[id]?NAMES[id][0]:id, E=id=>NAMES[id]?NAMES[id][1]:'';
+const hasB=w=>(w.charCodeAt(w.length-1)-44032)%28!==0;
+const eul=id=>K(id)+(hasB(K(id))?'을':'를');
+
+const WEATHERS={
+  rain:{
+    ko:'비',en:'Rainy',icon:'weatherRain',
+    tv:L([['오늘','today','오늘'],['비가','rain','비'],['와요.','comes (rains)','오다 — rain'],['우산을','umbrella','우산'],['챙기세요!','take along!','챙기다 — pack/bring']],'It is raining today. Take an umbrella!'),
+    win:L([['밖에','outside','밖'],['비가','rain','비'],['와요!','is falling','오다 — rain'],['우산이','umbrella','우산'],['필요해요.','is needed','필요하다 — need']],'It is raining outside! You need an umbrella.')
+  },
+  chilly:{
+    ko:'쌀쌀함',en:'Chilly',icon:'weatherWind',
+    tv:L([['오늘','today','오늘'],['바람이','wind','바람'],['차가워요.','is cold','차갑다 — cold'],['스웨터를','sweater','스웨터'],['입으세요!','wear!','입다 — wear']],'Cold wind today. Wear a sweater!'),
+    win:L([['바람이','wind','바람'],['불어요.','blows','불다 — blow'],['스웨터가','sweater','스웨터'],['좋겠어요.','would be good','좋다 — good']],'It is windy. A sweater would be nice.')
+  },
+  sunny:{
+    ko:'맑음',en:'Sunny',icon:'weatherSun',
+    tv:L([['오늘','today','오늘'],['날씨가','weather','날씨'],['맑아요!','is clear','맑다 — clear'],['가벼운','light','가볍다 — light'],['셔츠가','shirt','셔츠'],['좋아요.','is good','좋다 — good']],'Clear sky today! A light shirt is nice.'),
+    win:L([['하늘이','sky','하늘'],['맑고','clear &','맑다 — clear'],['따뜻해요.','is warm','따뜻하다 — warm']],'The sky is clear and warm.')
+  }
+};
+const WEATHER_ORDER=['rain','chilly','sunny'];
+
+function getShows(){
+  const w=WEATHERS[s.weather];
+  return [
+    {ko:'일기 예보',en:'Weather',icon:w.icon,msg:w.tv},
+    {ko:'요리',en:'Cooking',icon:'fried',msg:L([['불을','heat','불'],['켜고','turn on &','켜다 — turn on'],['달걀을','egg','달걀'],['부쳐','fry','부치다 — pan-fry'],['보세요.','try!','보다 — try']],'Turn on the heat and fry an egg.')},
+    {ko:'드라마',en:'Drama',icon:'drama',msg:L([['내','my','내'],['우산','umbrella','우산'],['어디','where','어디'],['있지?','is it?','있다 — be'],['현관에','in entry','현관'],['있어요!','it is!','있다 — be']],'Where is my umbrella? In the entryway!')},
+    {ko:'뉴스',en:'News',icon:'news',msg:L([['오늘','today','오늘'],['서울','Seoul','서울'],['길이','roads','길'],['많이','a lot','많이'],['막혀요.','are jammed','막히다 — jammed']],'Seoul traffic is heavy today.')}
+  ];
+}
+
+const DB='room302.sandbox.v4';
+function initial(){
+  return {
+    weather:'rain',
+    room:'bedroom',
+    selected:'robe',
+    drawer:null,
+    equip:{top:null,bottom:null,socks:false,gear:null},
+    place:{shirt:'bed',sweater:'robe',jeans:'robe',socks:'robe',umbrella:'entry'},
+    dirty:{},
+    window:false,
+    tv:false,
+    channel:0,
+    qty:{egg:3,rice:2,kimchi:2,milk:2},
+    flame:false,
+    dish:'',
+    fed:false,
+    soap:false,
+    washed:false,
+    msg:L([['302호에','in Apt. 302','302호'],['오신','welcome','오다 — come'],['걸','(obj)','것'],['환영해요!','welcome!','환영하다 — welcome'],['옷장이나','wardrobe or','옷장'],['TV를','TV','텔레비전'],['눌러','tap','누르다 — press'],['보세요.','try!','보다 — try']],'Welcome to Apt. 302! Tap the wardrobe or TV.'),
+    peek:null
+  };
+}
+
+let s=initial(), enMode='on', breakdown=false, words={}, examples={}, hideMeanings=false;
+try{
+  const old=JSON.parse(localStorage.getItem(DB));
+  if(old&&old.s&&old.s.equip){s=old.s;enMode=old.enMode||'on';breakdown=!!old.breakdown;words=old.words||{};examples=old.examples||{}}
+}catch(e){}
+function save(){try{localStorage.setItem(DB,JSON.stringify({s,enMode,breakdown,words,examples}))}catch(e){}}
+function rem(pair,ex){if(!pair)return;if(!words[pair[0]])words[pair[0]]=pair[1];if(ex)examples[pair[0]]=ex}
+const inLoc=loc=>Object.keys(s.place).filter(k=>s.place[k]===loc);
+
+function equipItem(id){
+  if(id==='shirt'||id==='sweater'){
+    if(s.equip.top&&s.equip.top!==id)s.place[s.equip.top]='robe';
+    s.equip.top=id;s.place[id]='equipped';sfx('cloth');
+    if(s.weather==='chilly'&&id==='shirt')return L([['셔츠를','shirt','셔츠'],['입었어요.','put on','입다 — wear'],['근데','but','그런데'],['조금','a bit','조금'],['추워요!','cold!','춥다 — cold']],'Put on the shirt. A bit chilly though!');
+    return L([[eul(id),E(id),K(id)],['입었어요.','put on','입다 — wear']],'Put on the '+E(id)+'.');
+  }
+  if(id==='jeans'){s.equip.bottom='jeans';s.place.jeans='equipped';sfx('cloth');return L([['청바지를','jeans','청바지'],['입었어요.','put on','입다 — wear']],'Put on the jeans.')}
+  if(id==='socks'){s.equip.socks=true;s.place.socks='equipped';sfx('cloth');return L([['양말을','socks','양말'],['신었어요.','put on','신다 — wear on feet']],'Put on the socks.')}
+  if(id==='umbrella'){s.equip.gear='umbrella';s.place.umbrella='equipped';sfx('door');return L([['우산을','umbrella','우산'],['챙겼어요!','grabbed!','챙기다 — take along']],'Grabbed the umbrella!')}
+  return null;
+}
+function unequipItem(id){
+  if(id==='shirt'||id==='sweater'){s.equip.top=null;s.place[id]='robe';sfx('cloth');return L([[eul(id),E(id),K(id)],['벗었어요.','took off','벗다 — take off']],'Took off the '+E(id)+'.')}
+  if(id==='jeans'){s.equip.bottom=null;s.place.jeans='robe';sfx('cloth');return L([['청바지를','jeans','청바지'],['벗었어요.','took off','벗다 — take off']],'Took off the jeans.')}
+  if(id==='socks'){s.equip.socks=false;s.place.socks='robe';sfx('cloth');return L([['양말을','socks','양말'],['벗었어요.','took off','벗다 — take off']],'Took off the socks.')}
+  if(id==='umbrella'){s.equip.gear=null;s.place.umbrella='entry';sfx('door');return L([['우산을','umbrella','우산'],['놓았어요.','put down','놓다 — put down']],'Put the umbrella down.')}
+  return null;
+}
+function sendToWasher(id){
+  if(inLoc('washer').length){sfx('buzz');return L([['세탁기가','washer','세탁기'],['이미','already','이미'],['차 있어요.','is full','차다 — full']],'Washer already has laundry.')}
+  if(s.equip.top===id)s.equip.top=null;if(s.equip.bottom===id)s.equip.bottom=null;if(id==='socks')s.equip.socks=false;
+  s.place[id]='washer';s.soap=false;s.washed=false;sfx('door');
+  return L([[eul(id),E(id),K(id)],['세탁기에','in washer','세탁기'],['넣었어요.','put in','넣다 — put in']],'Put '+E(id)+' in the washer.');
+}
+function checkGoOut(){
+  if(!s.equip.top||!s.equip.bottom){sfx('buzz');return L([['아직','still','아직'],['실내복이에요!','indoor clothes','실내복'],['옷을','clothes','옷'],['입어요.','put on','입다 — wear']],'Still in indoor clothes! Dress in the bedroom.')}
+  if(!s.equip.socks){sfx('buzz');return L([['맨발이에요!','barefoot!','맨발'],['양말을','socks','양말'],['신어요.','put on','신다 — wear socks']],'Barefoot! Put on socks first.')}
+  if(s.dirty[s.equip.top]){sfx('buzz');return L([[K(s.equip.top)+'에','on '+E(s.equip.top),K(s.equip.top)],['얼룩이','stain','얼룩'],['있어요!','is','있다 — exist'],['세탁해요.','wash it','세탁하다 — wash']],'Your '+E(s.equip.top)+' is stained! Wash or change it.')}
+  if(!s.fed){sfx('buzz');return L([['배고파요!','hungry!','배고프다 — hungry'],['주방에서','in kitchen','주방'],['먹고','eat &','먹다 — eat'],['나가요.','go out','나가다 — go out']],'Hungry! Eat something in the kitchen first.')}
+  if(s.weather==='rain'&&s.equip.gear!=='umbrella'){sfx('buzz');return L([['비가','rain','비'],['와요!','falls','오다 — rain'],['우산을','umbrella','우산'],['챙겨요.','take!','챙기다 — bring']],'It is raining! Grab the umbrella first.')}
+  if(s.weather==='chilly'&&s.equip.top!=='sweater'){sfx('buzz');return L([['오늘','today','오늘'],['쌀쌀해요!','is chilly','쌀쌀하다 — chilly'],['스웨터를','sweater','스웨터'],['입어요.','wear!','입다 — wear']],'It is chilly! Equip the sweater instead.')}
+  if(s.weather==='sunny'&&s.equip.top==='sweater'){sfx('buzz');return L([['오늘','today','오늘'],['따뜻해요!','is warm','따뜻하다 — warm'],['셔츠가','shirt','셔츠'],['좋아요.','is better','좋다 — good']],'Warm and sunny! A light shirt is better.')}
+  sfx('ready');
+  return L([['준비','ready','준비'],['끝!','done!','끝'],['다녀오겠습니다!','I am heading out!','다녀오겠습니다 — goodbye (leaving home)']],'All set! Heading out!');
+}
+
+function getCommands(){
+  const id=s.selected, out=[];
+  const add=(ko,en,fn,primary=false,disabled=false)=>out.push({ko,en,fn,primary,disabled});
+
+  if(s.drawer==='robe'){
+    if(['shirt','sweater','jeans','socks'].includes(id)){
+      const worn=(s.equip.top===id||s.equip.bottom===id||(id==='socks'&&s.equip.socks));
+      if(worn)add('벗기','Take off',()=>unequipItem(id),true);
+      else add(id==='socks'?'신기':'입기','Equip',()=>equipItem(id),true);
+      if(s.dirty[id]||worn)add('세탁기에 넣기','Washer',()=>sendToWasher(id));
+    }
+    add('옷장 닫기','Close',()=>{s.drawer=null;s.selected='robe';sfx('door');return L([['옷장을','wardrobe','옷장'],['닫았어요.','closed','닫다 — close']],'Closed the wardrobe.')});
+    return out.slice(0,4);
+  }
+  if(s.drawer==='fridge'){
+    add('우유 마시기','Drink milk',()=>{
+      if(s.qty.milk<=0){sfx('buzz');return L([['우유가','milk','우유'],['없어요.','none','없다 — none']],'No milk left.')}
+      s.qty.milk--;s.fed=true;sfx('eat');
+      return L([['우유를','milk','우유'],['마셨어요!','drank!','마시다 — drink']],'Drank cold milk!');
+    },false,s.qty.milk<=0);
+    add('장보기','Restock',()=>{
+      s.qty={egg:3,rice:2,kimchi:2,milk:2};sfx('fridge');
+      return L([['냉장고를','fridge','냉장고'],['채웠어요.','filled','채우다 — fill']],'Restocked the fridge.');
+    },false,s.qty.egg>=3&&s.qty.rice>=2&&s.qty.kimchi>=2&&s.qty.milk>=2);
+    add('요리하기','Stove',()=>{s.drawer=null;s.selected='stove';sfx('step');return L([['가스레인지','stove','가스레인지'],['앞이에요.','in front','앞 — front']],'At the gas stove.')},true);
+    add('냉장고 닫기','Close',()=>{s.drawer=null;s.selected='fridge';sfx('fridge');return L([['냉장고를','fridge','냉장고'],['닫았어요.','closed','닫다 — close']],'Closed the fridge.')});
+    return out.slice(0,4);
+  }
+  if(s.drawer==='tv'){
+    const list=getShows();
+    add(s.tv?'전원 끄기':'전원 켜기',s.tv?'Power off':'Power on',()=>{
+      s.tv=!s.tv;sfx('tv');
+      if(s.tv)return list[s.channel].msg;
+      return L([['TV를','TV','텔레비전'],['껐어요.','turned off','끄다 — turn off']],'Turned off the TV.');
+    },true);
+    add('다음 채널','Next ch.',()=>{s.channel=(s.channel+1)%list.length;sfx('tv');return list[s.channel].msg},false,!s.tv);
+    add('다시 듣기','Replay',()=>list[s.channel].msg,false,!s.tv);
+    add('TV 닫기','Close',()=>{s.drawer=null;s.selected='tv';sfx('step');return L([['거실로','living room','거실'],['돌아왔어요.','returned','돌아오다 — return']],'Back in living room.')});
+    return out.slice(0,4);
+  }
+
+  if(id==='robe'){
+    add('옷장 열기','Open wardrobe',()=>{s.drawer='robe';sfx('door');return L([['옷장을','wardrobe','옷장'],['열었어요.','opened','열다 — open']],'Opened the wardrobe.')},true);
+  }else if(['shirt','sweater','jeans','socks'].includes(id)){
+    add(id==='socks'?'신기':'입기','Equip',()=>equipItem(id),true);
+    if(s.dirty[id])add('세탁기에 넣기','Washer',()=>sendToWasher(id));
+  }else if(id==='bed'){
+    add('잠깐 쉬기','Rest',()=>{sfx('cloth');return L([['침대에서','on bed','침대'],['쉬었어요.','rested','쉬다 — rest']],'Rested on the bed.')});
+  }else if(id==='window'){
+    add('날씨 보기','Weather',()=>{sfx('step');return WEATHERS[s.weather].win},true);
+    add(s.window?'창문 닫기':'창문 열기',s.window?'Close':'Open',()=>{
+      s.window=!s.window;sfx('door');updateRainAudio();
+      if(s.window&&s.weather==='rain')return L([['창문을','window','창문'],['열었어요.','opened','열다 — open'],['빗소리가','rain sound','빗소리'],['들려요!','heard!','들리다 — hear']],'Opened window—you can hear the rain!');
+      return L([['창문을','window','창문'],[s.window?'열었어요.':'닫았어요.',s.window?'opened':'closed',s.window?'열다 — open':'닫다 — close']],'You '+(s.window?'opened':'closed')+' the window.');
+    });
+  }else if(id==='tv'){
+    add('TV 보기','Watch TV',()=>{s.drawer='tv';s.tv=true;sfx('tv');return getShows()[s.channel].msg},true);
+  }else if(id==='sofa'){
+    add('소파에 앉기','Sit',()=>{sfx('cloth');return L([['소파에','on sofa','소파'],['앉았어요.','sat','앉다 — sit']],'Sat on the sofa.')});
+  }else if(id==='fridge'){
+    add('냉장고 열기','Open fridge',()=>{s.drawer='fridge';sfx('fridge');return L([['냉장고를','fridge','냉장고'],['열었어요.','opened','열다 — open']],'Opened the fridge.')},true);
+  }else if(id==='stove'){
+    add(s.flame?'불 끄기':'불 켜기',s.flame?'Heat off':'Heat on',()=>{
+      s.flame=!s.flame;sfx(s.flame?'spark':'step');
+      return L([['불을','heat','불'],[s.flame?'켰어요.':'껐어요.',s.flame?'turned on':'turned off',s.flame?'켜다 — turn on':'끄다 — turn off']],'Turned heat '+(s.flame?'on.':'off.'));
+    },!s.flame&&!s.dish);
+    if(!s.dish){
+      add('달걀 부치기','Fry egg',()=>{
+        if(!s.flame){sfx('buzz');return L([['먼저','first','먼저'],['불을','heat','불'],['켜요!','turn on!','켜다 — turn on']],'Turn the stove heat on first!')}
+        s.qty.egg--;s.dish='fried';s.selected='eatTable';sfx('sizzle');
+        return L([['달걀을','egg','달걀'],['부쳤어요!','fried!','부치다 — pan-fry']],'Fried an egg! Eat at the table.');
+      },s.flame,s.qty.egg<=0);
+      add('김치볶음밥','Kimchi rice',()=>{
+        if(!s.flame){sfx('buzz');return L([['먼저','first','먼저'],['불을','heat','불'],['켜요!','turn on!','켜다 — turn on']],'Turn the stove heat on first!')}
+        s.qty.rice--;s.qty.kimchi--;s.dish='bok';s.selected='eatTable';sfx('sizzle');
+        if(s.equip.top&&!s.dirty[s.equip.top]){
+          s.dirty[s.equip.top]=true;
+          return L([['김치볶음밥','kimchi rice','김치볶음밥'],['완성!','done!','완성'],[K(s.equip.top)+'에','on '+E(s.equip.top),K(s.equip.top)],['얼룩이','stain','얼룩'],['묻었어요!','got on!','묻다 — stain']],'Kimchi rice done! A drop stained your '+E(s.equip.top)+'!');
+        }
+        return L([['김치볶음밥을','kimchi rice','김치볶음밥'],['볶았어요!','stir-fried!','볶다 — stir-fry']],'Stir-fried kimchi fried rice!');
+      },false,s.qty.rice<=0||s.qty.kimchi<=0);
+    }else if(s.dish==='bok'&&s.qty.egg>0){
+      add('달걀 올리기','Add egg',()=>{
+        s.qty.egg--;s.dish='bokEgg';s.selected='eatTable';sfx('sizzle');
+        return L([['달걀을','egg','달걀'],['올렸어요!','put on top!','올리다 — place on top']],'Put a fried egg on top!');
+      },true);
+    }
+  }else if(id==='eatTable'){
+    if(s.dish){
+      add('먹기','Eat '+E(s.dish),()=>{
+        const d=s.dish;s.dish='';s.flame=false;s.fed=true;sfx('eat');
+        return L([[eul(d),E(d),K(d)],['먹었어요!','ate!','먹다 — eat'],['든든해요.','full','든든하다 — full']],'Ate the '+E(d)+'! Feeling full.');
+      },true);
+    }else{
+      add('우유 마시기','Drink milk',()=>{
+        if(s.qty.milk<=0){sfx('buzz');return L([['우유가','milk','우유'],['없어요.','none','없다 — none']],'No milk left.')}
+        s.qty.milk--;s.fed=true;sfx('eat');
+        return L([['우유를','milk','우유'],['마셨어요!','drank!','마시다 — drink']],'Drank cold milk!');
+      },!s.fed,s.qty.milk<=0);
+    }
+  }else if(id==='washer'){
+    const load=inLoc('washer')[0];
+    if(!load){
+      const dirtyItem=Object.keys(s.dirty).find(k=>s.dirty[k]);
+      if(dirtyItem)add(K(dirtyItem)+' 넣기','Load '+E(dirtyItem),()=>sendToWasher(dirtyItem),true);
+      else add('세탁할 옷 없음','Nothing dirty',()=>L([['옷이','clothes','옷'],['깨끗해요.','clean','깨끗하다 — clean']],'Clothes are clean!'),false,true);
+    }else if(s.washed){
+      add('건조대에 널기','Hang to dry',()=>{
+        s.place[load]='rack';s.dirty[load]=false;s.washed=false;s.soap=false;s.selected='rack';sfx('cloth');
+        return L([[eul(load),E(load),K(load)],['널었어요.','hung up','널다 — hang']],'Hung '+E(load)+' on the rack.');
+      },true);
+    }else{
+      if(!s.soap)add('세제 넣기','Add detergent',()=>{s.soap=true;sfx('fridge');return L([['세제를','detergent','세제'],['넣었어요.','added','넣다 — put in']],'Added detergent.')},true);
+      else add('세탁 시작','Start wash',()=>{s.washed=true;s.dirty[load]=false;sfx('washer');return L([[eul(load),E(load),K(load)],['세탁했어요!','washed!','세탁하다 — wash']],'Washed '+E(load)+' clean!')},true);
+    }
+  }else if(id==='soap'){
+    const load=inLoc('washer')[0];
+    add('세탁기에 넣기','Add detergent',()=>{
+      if(!load){sfx('buzz');return L([['먼저','first','먼저'],['옷을','clothes','옷'],['넣어요.','load in','넣다 — put in']],'Load clothes into the washer first.')}
+      s.soap=true;s.selected='washer';sfx('fridge');
+      return L([['세제를','detergent','세제'],['넣었어요.','added','넣다 — put in']],'Added detergent.');
+    },!!load&&!s.soap,!load||s.soap);
+  }else if(id==='rack'){
+    const hung=inLoc('rack')[0];
+    if(hung){
+      add(K(hung)+' 입기','Equip '+E(hung),()=>equipItem(hung),true);
+      add('옷장에 넣기','Store',()=>{s.place[hung]='robe';sfx('cloth');return L([[eul(hung),E(hung),K(hung)],['옷장에','in wardrobe','옷장'],['넣었어요.','stored','넣다 — put in']],'Put '+E(hung)+' in wardrobe.')});
+    }else{
+      add('비어 있음','Rack empty',()=>L([['건조대가','rack','건조대'],['비었어요.','empty','비다 — empty']],'Rack is empty.'),false,true);
+    }
+  }else if(id==='umbrella'){
+    if(s.equip.gear==='umbrella')add('우산 놓기','Put down',()=>unequipItem('umbrella'));
+    else add('우산 챙기기','Equip umbrella',()=>equipItem('umbrella'),true);
+  }else if(id==='door'){
+    add('외출하기','Step outside',()=>checkGoOut(),true);
+  }
+  return out.slice(0,4);
+}
+
+function spriteHTML(id,opts={}){
+  const ic=opts.icon||id;
+  const sel=s.selected===id&&!s.drawer?' selected':'';
+  const anim=opts.anim?' class="'+opts.anim+'"':'';
+  return '<button type="button" class="obj'+sel+'" data-c="pick:'+id+'">'+
+    '<div class="ico-wrap">'+
+      '<div'+anim+'>'+icon(ic,42)+'</div>'+
+      (opts.badge?'<span class="badge">'+opts.badge+'</span>':'')+
+      (opts.stain?'<span class="stain-dot" title="Stained"></span>':'')+
+    '</div>'+
+    '<span class="lbl" lang="ko">'+(opts.label||K(id))+'</span>'+
+    '<span class="sub">'+(opts.en||E(id))+'</span>'+
+  '</button>';
+}
+
+function renderDrawer(){
+  if(!s.drawer)return '';
+  if(s.drawer==='robe'){
+    const clothes=['shirt','sweater','jeans','socks'].filter(id=>s.place[id]==='robe'||s.place[id]==='equipped'||s.place[id]==='bed');
+    const items=clothes.map(id=>{
+      const worn=(s.equip.top===id||s.equip.bottom===id||(id==='socks'&&s.equip.socks));
+      return '<button type="button" class="shelf-slot'+(s.selected===id?' selected':'')+'" data-c="pick:'+id+'">'+
+        (worn?'<span class="q">ON</span>':s.dirty[id]?'<span class="q">!</span>':'')+
+        icon(id,34)+'<span lang="ko">'+K(id)+'</span><span class="en">'+E(id)+'</span>'+
+      '</button>';
+    }).join('');
+    return '<div class="drawer"><div class="drawer-head"><span>옷장 <small>Wardrobe</small></span><button type="button" class="drawer-close" data-c="dclose">×</button></div><div class="drawer-body"><div class="item-shelf">'+items+'</div></div></div>';
+  }
+  if(s.drawer==='fridge'){
+    const items=['egg','rice','kimchi','milk'].map(id=>
+      '<button type="button" class="shelf-slot" data-c="fitem:'+id+'" '+(s.qty[id]<=0?'disabled':'')+'>'+
+        '<span class="q">×'+s.qty[id]+'</span>'+icon(id,34)+'<span lang="ko">'+K(id)+'</span><span class="en">'+E(id)+'</span>'+
+      '</button>'
+    ).join('');
+    return '<div class="drawer"><div class="drawer-head"><span>냉장고 <small>Fridge</small></span><button type="button" class="drawer-close" data-c="dclose">×</button></div><div class="drawer-body"><div class="item-shelf">'+items+'</div></div></div>';
+  }
+  if(s.drawer==='tv'){
+    const sh=getShows()[s.channel];
+    return '<div class="drawer"><div class="drawer-head"><span>텔레비전 <small>TV</small></span><button type="button" class="drawer-close" data-c="dclose">×</button></div><div class="drawer-body">'+
+      '<div class="crt"><div class="crt-meta"><span>'+(s.tv?'CH 0'+(s.channel+1)+' '+sh.ko+' · '+sh.en:'OFF')+'</span><span>'+(s.tv?'ON AIR':'--')+'</span></div>'+
+      (s.tv?'<div class="crt-row">'+icon(sh.icon,38)+'<div class="crt-line"><span lang="ko">'+sh.msg.ko+'</span>'+(enMode==='on'?'<span class="en">'+sh.msg.en+'</span>':'')+'</div></div>':'<div style="text-align:center;padding:16px 0;opacity:.7">TV Off</div>')+
+      '</div></div></div>';
+  }
+  return '';
+}
+
+function renderRoomStage(){
+  const r=s.room;
+  const wIcon=s.weather==='rain'?'windowRain':s.weather==='chilly'?'windowWind':s.window?'windowOpen':'window';
+  let top='', sprites='';
+  if(r==='bedroom'){
+    top=spriteHTML('window',{icon:wIcon,badge:s.window?'OPEN':''});
+    const bedCloth=inLoc('bed')[0];
+    sprites=spriteHTML('robe',{icon:s.drawer==='robe'?'opened':'robe',badge:inLoc('robe').length||''})+spriteHTML('bed')+(bedCloth?spriteHTML(bedCloth,{stain:!!s.dirty[bedCloth]}):'');
+  }else if(r==='living'){
+    top=spriteHTML('window',{icon:wIcon,badge:s.window?'OPEN':''});
+    sprites=spriteHTML('sofa')+spriteHTML('tv',{icon:s.tv?'tvOn':'tv',badge:s.tv?'ON':''});
+  }else if(r==='kitchen'){
+    sprites=spriteHTML('fridge',{icon:s.drawer==='fridge'?'cold':'fridge',badge:s.qty.egg+s.qty.rice+s.qty.kimchi+s.qty.milk})+spriteHTML('stove',{icon:s.flame?'stoveOn':'stove',anim:s.flame?'flame-anim':'',badge:s.flame?'ON':''})+spriteHTML('eatTable',{icon:s.dish||'eatTable',label:s.dish?K(s.dish):'식탁',en:s.dish?E(s.dish):'table'});
+  }else if(r==='laundry'){
+    top=spriteHTML('window',{icon:wIcon});
+    const load=inLoc('washer')[0], hung=inLoc('rack')[0];
+    const wIc=s.washed?'washerDone':(load&&s.soap?'washerSpin':'washer');
+    sprites=spriteHTML('soap')+spriteHTML('washer',{icon:wIc,anim:(load&&s.soap&&!s.washed)?'spin-anim':'',badge:s.washed?'DONE':load?K(load):''})+spriteHTML('rack',{badge:hung?K(hung):''});
+  }else{
+    sprites=(s.place.umbrella==='entry'?spriteHTML('umbrella'):'')+spriteHTML('door',{badge:'OUT'});
+  }
+  const mobMood=s.dirty[s.equip.top]?'얼룩!':!s.fed?'배고픔':'든든함';
+  const mobAv='<button type="button" class="mob-avatar" data-c="me" aria-label="Character & outfit">'+drawAvatar(s,34,44)+'<span class="ma-tag">'+mobMood+'</span></button>';
+  return '<div class="room-stage'+(s.weather==='rain'?' rainy':'')+'"><div class="room-wall">'+mobAv+'<div class="wall-top">'+top+'</div><div class="sprite-row">'+sprites+'</div></div>'+renderDrawer()+'</div>';
+}
+
+function equipSheetHTML(){
+  const eqRow=(ic,ko,en)=>'<div class="eq-row">'+icon(ic,18)+'<div class="eq-val"><strong lang="ko">'+ko+'</strong><span class="eq-en">'+en+'</span></div></div>';
+  return '<div class="equip-list">'+
+    eqRow(s.equip.top||'shirt',s.equip.top?K(s.equip.top)+(s.dirty[s.equip.top]?' !':''):'실내복',s.equip.top?E(s.equip.top):'indoor tee')+
+    eqRow('jeans',s.equip.bottom?K(s.equip.bottom):'실내복',s.equip.bottom?'jeans':'shorts')+
+    eqRow('socks',s.equip.socks?'양말':'맨발',s.equip.socks?'socks':'barefoot')+
+    eqRow('umbrella',s.equip.gear?K(s.equip.gear):'—',s.equip.gear?'umbrella':'empty')+
+  '</div>';
+}
+
+function draw(){
+  const w=WEATHERS[s.weather];
+  const enLabel={on:'EN: On',peek:'EN: Peek',off:'EN: Off'}[enMode];
+
+  document.getElementById('bar').innerHTML=
+    '<button type="button" data-c="menu">'+icon('home',19)+'<strong>302호</strong></button>'+
+    '<button type="button" data-c="words">Words'+(Object.keys(words).length?' ('+Object.keys(words).length+')':'')+'</button>'+
+    '<button type="button" class="desk-only" data-c="voice">Voice: '+(voiceOn?'On':'Off')+'</button>'+
+    '<button type="button" class="desk-only" data-c="speed">'+(slowSpeech?'Slow':'Normal')+'</button>'+
+    '<button type="button" data-c="enmode" title="Switch English mode (or hold Tab to peek)">'+enLabel+'</button>'+
+    '<div class="right-bar"><button type="button" data-c="weather" title="Change weather">'+icon(w.icon,17)+'<span>'+w.ko+'</span></button></div>';
+
+  const cmds=getCommands();
+  const slots=cmds.length<=2?[0,1]:[0,1,2,3];
+  const padded=slots.map(i=>{
+    const c=cmds[i];
+    if(!c)return '<div class="cmd empty" aria-hidden="true"></div>';
+    return '<button type="button" class="cmd'+(c.primary?' primary':'')+'" data-c="cmd:'+i+'" '+(c.disabled?'disabled':'')+'>'+
+      '<span class="cur">▶</span>'+
+      '<span class="txt"><span lang="ko">'+c.ko+'</span><span class="en">'+c.en+'</span></span>'+
+      '<span class="hk">'+(i+1)+'</span>'+
+    '</button>';
+  }).join('');
+
+  const chunksHTML=s.msg.chunks.map((c,i)=>{
+    const act=s.peek&&s.peek[0]===c[0]?' active':'';
+    const showSub=breakdown&&enMode!=='off';
+    return '<button type="button" class="chunk'+act+'" data-c="chunk:'+i+'" title="'+c[1]+'">'+
+      '<span class="ck" lang="ko">'+c[0]+'</span>'+
+      (showSub?'<span class="cg">'+c[1]+'</span>':'')+
+    '</button>';
+  }).join('');
+
+  const peekNote=s.peek
+    ? '<div class="peek-note"><strong>'+s.peek[0]+'</strong> — '+s.peek[1]+(s.peek[2]&&s.peek[2]!==s.peek[0]?' <span style="opacity:.75">('+s.peek[2]+')</span>':'')+'</div>'
+    : '';
+
+  const mood=s.dirty[s.equip.top]?'Stained · 얼룩':!s.fed?'Hungry · 배고픔':'Full · 든든함';
+  const hasDirty=Object.values(s.dirty).some(Boolean);
+  const pins={bedroom:'',living:s.tv?'TV':'',kitchen:s.flame?'ON':s.dish?'!':'',laundry:s.washed?'✓':hasDirty?'!':'',entry:(s.weather==='rain'&&s.equip.gear!=='umbrella')?'☂':''};
+
+  const mbtn=(id,wide=false)=>
+    '<button type="button" class="mroom'+(wide?' wide':'')+'" data-c="room:'+id+'" aria-pressed="'+(s.room===id)+'">'+
+      (wide?icon('door',16):'')+
+      '<span lang="ko">'+K(id)+'</span><span class="en">'+E(id)+'</span>'+
+      (pins[id]?'<span class="pin">'+pins[id]+'</span>':'')+
+    '</button>';
+
+  const mobDock=['bedroom','living','kitchen','laundry','entry'].map(id=>
+    '<button type="button" class="mob-r" data-c="room:'+id+'" aria-pressed="'+(s.room===id)+'">'+
+      '<span lang="ko">'+(id==='laundry'?'세탁':K(id))+'</span>'+
+      '<span class="en">'+E(id)+'</span>'+
+      (pins[id]?'<span class="pin">'+pins[id]+'</span>':'')+
+    '</button>'
+  ).join('');
+
+  document.getElementById('stage').innerHTML=
+    '<div class="console mode-'+enMode+'">'+
+      '<section class="main-col">'+
+        '<div class="titlebar"><span class="winbox"></span><div class="stripes"><span lang="ko">'+K(s.room)+'</span>'+(enMode==='on'?'<span class="sub-en">'+E(s.room)+'</span>':'')+'</div></div>'+
+        renderRoomStage()+
+        '<div class="dialogue">'+
+          '<div class="dlg-body">'+
+            '<div class="dlg-ko">'+chunksHTML+'</div>'+
+            '<span class="dlg-en">'+s.msg.en+'</span>'+
+            peekNote+
+          '</div>'+
+          '<div class="dlg-tools">'+
+            '<button type="button" class="tool-sq" data-c="replay" aria-label="Replay Korean audio">'+icon('sound',19)+'</button>'+
+            '<button type="button" class="tool-sq'+(breakdown?' on':'')+'" data-c="breakdown" aria-label="Word-by-word gloss">A/가</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="cmd-menu" role="menu">'+padded+'</div>'+
+        '<nav class="mob-rooms" aria-label="Rooms">'+mobDock+'</nav>'+
+      '</section>'+
+      '<aside class="side-col">'+
+        '<div class="titlebar"><div class="stripes"><span lang="ko">나</span><span class="sub-en">Me</span></div></div>'+
+        '<div class="char-box">'+
+          '<div class="avatar-stage"><span class="avatar-mood">'+mood+'</span>'+drawAvatar(s)+'</div>'+
+          equipSheetHTML()+
+        '</div>'+
+        '<div class="map-box">'+
+          '<div class="map-label"><span>Apt. 302</span><span style="font-weight:400;font-size:11px">Hold Tab: Peek</span></div>'+
+          '<div class="map-grid">'+
+            mbtn('bedroom')+mbtn('living')+mbtn('kitchen')+mbtn('laundry')+mbtn('entry',true)+
+          '</div>'+
+        '</div>'+
+      '</aside>'+
+    '</div>';
+  save();
+  updateRainAudio();
+}
+
+const modal=document.getElementById('modal');
+function openModal(type){
+  let title='',body='';
+  if(type==='me'){
+    const mood=s.dirty[s.equip.top]?'Stained · 얼룩':!s.fed?'Hungry · 배고픔':'Full · 든든함';
+    title='나 · Me';
+    body='<div class="avatar-stage" style="margin-bottom:10px"><span class="avatar-mood">'+mood+'</span>'+drawAvatar(s,88,112)+'</div>'+equipSheetHTML();
+  }else if(type==='words'){
+    const entries=Object.entries(words).reverse();
+    title='Words · 단어장';
+    body=entries.length
+      ? '<div class="booktop"><span>'+entries.length+' words</span><button type="button" class="flatbtn" data-c="hidemean">'+(hideMeanings?'Show English':'Hide English')+'</button></div>'+
+        entries.map(([k,en],i)=>{
+          const ic=Object.keys(NAMES).find(x=>K(x)===k);
+          return '<button type="button" class="word" data-c="wrow:'+i+'"><span class="wleft">'+(ic?icon(ic,22):'')+'<span lang="ko">'+k+'</span></span><span>'+(hideMeanings?'···':en)+'</span></button>';
+        }).join('')
+      : '<p>Tap any item, action, or Korean word to collect it here.</p>';
+  }else if(type==='help'){
+    title='How to Play · 302호';
+    body='<p><strong>Translations:</strong> Switch <strong>EN: On / Peek / Off</strong> in the top bar anytime. Tap <strong>A/가</strong> for word-by-word glosses, or tap any Korean word in a sentence to hear &amp; inspect it.</p>'+
+         '<p><strong>Audio:</strong> Korean speaks automatically on taps and actions. Toggle Voice, Slow speed, and Rain/SFX right in the <strong>302호</strong> menu.</p>'+
+         '<p><strong>iPhone Tip:</strong> Share → <em>Add to Home Screen</em> to launch 302호 full-screen like a handheld game.</p>'+
+         '<button type="button" class="flatbtn" data-c="close">Close</button>';
+  }else{
+    title='302호 · Menu';
+    body='<div class="opts">'+
+      '<button type="button" data-c="voice">Korean Voice: '+(voiceOn?'On':'Off')+'</button>'+
+      '<button type="button" data-c="speed">Voice Speed: '+(slowSpeech?'Slow (0.68×)':'Normal (0.94×)')+'</button>'+
+      '<button type="button" data-c="foley">Sound Effects &amp; Rain: '+(foleyOn?'On':'Off')+'</button>'+
+      '<button type="button" data-c="help">How to play</button>'+
+      '<button type="button" data-c="reset">Reset apartment</button>'+
+    '</div>';
+  }
+  modal.innerHTML='<div class="titlebar"><button type="button" class="close" data-c="close" aria-label="Close">×</button><div class="stripes"><span>'+title+'</span></div></div><section class="sheet">'+body+'</section>';
+  if(!modal.open)modal.showModal();
+}
+
+function runCmd(idx){
+  const c=getCommands()[idx];if(!c||c.disabled)return;
+  const msg=c.fn();if(!msg)return;
+  s.msg=msg;s.peek=null;
+  msg.chunks.forEach(ch=>{if(ch[2])rem([ch[2].split(' — ')[0],ch[1]],[msg.ko,msg.en])});
+  draw();
+  speak(msg.ko);
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');
+  if(!b||b.disabled)return;
+  ensureAudio();
+  const raw=b.dataset.c, i=raw.indexOf(':');
+  const cmd=i<0?raw:raw.slice(0,i), arg=i<0?'':raw.slice(i+1);
+
+  if(cmd==='pick'){
+    s.selected=arg;s.peek=null;
+    if(NAMES[arg]){
+      rem(NAMES[arg]);
+      s.msg=L([[K(arg),E(arg),K(arg)],['—','',''],['무엇을','what','무엇'],['할까요?','do?','하다 — do']],E(arg)+' — what will you do?');
+    }
+    sfx('step');draw();speak(K(arg));
+  }else if(cmd==='cmd'){
+    runCmd(+arg);
+  }else if(cmd==='room'){
+    s.room=arg;s.drawer=null;s.peek=null;
+    s.selected={bedroom:'robe',living:'tv',kitchen:'fridge',laundry:'washer',entry:'door'}[arg];
+    rem(NAMES[arg]);
+    s.msg=L([[K(arg)+'에','in '+E(arg),K(arg)],['왔어요.','came','오다 — come']],'Entered '+E(arg)+'.');
+    sfx('door');draw();speak(K(arg));
+  }else if(cmd==='fitem'){
+    if(arg==='milk'){
+      s.qty.milk--;s.fed=true;sfx('eat');
+      s.msg=L([['우유를','milk','우유'],['마셨어요!','drank!','마시다 — drink']],'Drank cold milk!');
+      rem(NAMES.milk,[s.msg.ko,s.msg.en]);draw();speak(s.msg.ko);
+    }else{
+      s.drawer=null;s.selected='stove';sfx('step');
+      s.msg=L([[eul(arg),E(arg),K(arg)],['꺼냈어요.','took out','꺼내다 — take out'],['요리해','cook','요리하다 — cook'],['보세요.','try!','보다 — try']],'Took out '+E(arg)+'. Cook on the stove!');
+      rem(NAMES[arg],[s.msg.ko,s.msg.en]);draw();speak(K(arg));
+    }
+  }else if(cmd==='chunk'){
+    const ch=s.msg.chunks[+arg];if(!ch||!ch[1])return;
+    s.peek=ch;rem([ch[2]?ch[2].split(' — ')[0]:ch[0],ch[1]],[s.msg.ko,s.msg.en]);
+    draw();speak(ch[0],true);
+  }else if(cmd==='breakdown'){breakdown=!breakdown;sfx('step');draw()}
+  else if(cmd==='dclose'){s.drawer=null;sfx('door');draw()}
+  else if(cmd==='replay'){speak(s.msg.ko,true)}
+  else if(cmd==='voice'){voiceOn=!voiceOn;if(!voiceOn&&'speechSynthesis' in window)window.speechSynthesis.cancel();sfx('step');draw();if(modal.open)openModal('menu')}
+  else if(cmd==='speed'){slowSpeech=!slowSpeech;sfx('step');draw();if(modal.open)openModal('menu');speak(slowSpeech?'천천히 말할게요.':'보통 속도로 말할게요.',true)}
+  else if(cmd==='enmode'){const order=['on','peek','off'];enMode=order[(order.indexOf(enMode)+1)%order.length];sfx('step');draw()}
+  else if(cmd==='weather'){
+    s.weather=WEATHER_ORDER[(WEATHER_ORDER.indexOf(s.weather)+1)%WEATHER_ORDER.length];
+    s.msg=WEATHERS[s.weather].win;s.peek=null;
+    sfx('door');draw();speak(s.msg.ko);
+  }else if(cmd==='words'||cmd==='menu'||cmd==='help'||cmd==='me'){sfx('step');openModal(cmd)}
+  else if(cmd==='foley'){foleyOn=!foleyOn;updateRainAudio();openModal('menu')}
+  else if(cmd==='hidemean'){hideMeanings=!hideMeanings;openModal('words')}
+  else if(cmd==='wrow'){
+    const [k,en]=Object.entries(words).reverse()[+arg];
+    b.lastElementChild.textContent=en;
+    modal.querySelectorAll('.example').forEach(x=>x.remove());
+    if(examples[k])b.insertAdjacentHTML('afterend','<div class="example"><span>'+examples[k][0]+'<br><small>'+examples[k][1]+'</small></span><button type="button" class="flatbtn" data-c="say:'+k+'">Play</button></div>');
+    speak(k,true);
+  }else if(cmd==='say'){speak(arg,true)}
+  else if(cmd==='reset'){modal.close();s=initial();sfx('ready');draw()}
+  else if(cmd==='close'){modal.close()}
+});
+
+document.addEventListener('keydown',e=>{
+  if(modal.open)return;
+  if(e.key==='Tab'){e.preventDefault();document.body.classList.add('xray');return}
+  if(['1','2','3','4'].includes(e.key)){e.preventDefault();runCmd(+e.key-1)}
+  else if(e.key===' '){e.preventDefault();speak(s.msg.ko,true)}
+  else if(e.key==='Escape'&&s.drawer){s.drawer=null;sfx('door');draw()}
+});
+document.addEventListener('keyup',e=>{if(e.key==='Tab')document.body.classList.remove('xray')});
+window.addEventListener('blur',()=>document.body.classList.remove('xray'));
+
+draw();
+</script>
+</body>
+</html>
