@@ -12,7 +12,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" type="image/png" href="/icon-180.png">
-<link rel="preload" as="image" href="hw/dmg-deck.png">
+<link rel="preload" as="image" href="hw/dmg-deck.png?v=2">
 <style>
 /* KR Game — Walkable 1-Bit Handheld Korean Apartment RPG
    Concept A Classic Warm Off-White DMG shell rendered in Blender 5.2 Cycles. */
@@ -420,7 +420,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   </div>
 
   <section class="deck" id="deckWrap" aria-label="Game controller">
-    <img class="deck-base" src="hw/dmg-deck.png" alt="" draggable="false">
+    <img class="deck-base" src="hw/dmg-deck.png?v=2" alt="" draggable="false">
     <canvas id="deck3d" aria-hidden="true"></canvas>
 
     <div class="hit hit-dpad" id="dpad" role="group" aria-label="Directional pad">
@@ -1459,10 +1459,10 @@ function haptic(kind='tap',triggerEl=null){
 let deck3d=null;
 window.__initDeck3D=async()=>{
   try{
-    const mod=await import('./hw/three-deck.min.js');
+    const mod=await import('./hw/three-deck.min.js?v=2');
     const c3d=document.getElementById('deck3d');
     const wrap=document.getElementById('deckWrap');
-    deck3d=mod.mountDmgDeck3D(c3d,'hw/dmg-deck.glb',()=>{wrap.classList.add('ready3d')});
+    deck3d=mod.mountDmgDeck3D(c3d,'hw/dmg-deck.glb?v=2',()=>{wrap.classList.add('ready3d')});
     window.__deck3d=deck3d;
   }catch(e){}
 };
