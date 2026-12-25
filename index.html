@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#d2cfcb">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="KR Game">
@@ -289,18 +290,30 @@ svg{display:block;flex-shrink:0}
   position:absolute;inset:0;width:100%;height:100%;
   display:block;pointer-events:none;z-index:2;
 }
-/* Hidden off-screen iOS 17.4+/18+ native Taptic Engine switch element */
-.haptic-io{
-  position:fixed;left:-9999px;top:0;width:1px;height:1px;
-  opacity:.001;pointer-events:none;
-}
-
-/* Invisible ergonomic touch hitboxes aligned right over the 3D hardware */
+/* Invisible ergonomic direct-tap iOS Taptic switch hitboxes over every 3D button! */
 .hit{
   position:absolute;z-index:5;background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.hap-in{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;
+  opacity:.001;cursor:pointer;
+  transform:scale(2.2);transform-origin:center;
+  touch-action:manipulation;
+}
+.hit-dpad{left:1%;top:8%;width:45%;height:61%;border-radius:50%;touch-action:none}
+.dpad-arm-hit{
+  position:absolute;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:transparent;cursor:pointer;
   touch-action:none;-webkit-tap-highlight-color:transparent;
 }
-.hit-dpad{left:1%;top:8%;width:45%;height:61%;border-radius:50%}
+.da-up{left:30%;top:0;width:40%;height:42%}
+.da-down{left:30%;bottom:0;width:40%;height:42%}
+.da-left{left:0;top:30%;width:42%;height:40%}
+.da-right{right:0;top:30%;width:42%;height:40%}
 .hit-b{left:52%;top:30%;width:24%;height:34%;border-radius:50%}
 .hit-a{left:72%;top:14%;width:24%;height:34%;border-radius:50%}
 .hit-sel{left:27%;top:66%;width:19%;height:24%;border-radius:10px}
@@ -333,9 +346,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 }
 .wrow:active{background:#000;color:#eef0e8}
 
-/* Full-bleed edge-to-edge on iPhone / Mobile */
+/* Full-bleed edge-to-edge on iPhone / Mobile (and Home Screen Standalone Full-Screen!) */
 @media(max-width:520px){
-  body{background:linear-gradient(90deg,#d2d0cb 0%,#d2cfcb 50%,#d1cfcb 100%)}
+  html,body{background:linear-gradient(90deg,#d2d0cb 0%,#d2cfcb 50%,#d1cfcb 100%)}
   .handheld{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
   .bezel-wrap{padding:6px 10px 2px}
   .bezel{padding:8px 8px 10px;border-radius:8px 8px 22px 8px}
@@ -410,16 +423,19 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <img class="deck-base" src="hw/dmg-deck.png" alt="" draggable="false">
     <canvas id="deck3d" aria-hidden="true"></canvas>
 
-    <div class="hit hit-dpad" id="dpad" role="group" aria-label="Directional pad"></div>
-    <button type="button" class="hit hit-b" id="btnB" aria-label="B button (Peek English / Back)"></button>
-    <button type="button" class="hit hit-a" id="btnA" aria-label="A button (Act / Talk)"></button>
-    <button type="button" class="hit hit-sel" id="btnSel" data-c="breakdown" aria-label="SELECT (Word breakdown A/가)"></button>
-    <button type="button" class="hit hit-sta" id="btnSta" data-c="menu" aria-label="START (Menu)"></button>
+    <div class="hit hit-dpad" id="dpad" role="group" aria-label="Directional pad">
+      <label class="dpad-arm-hit da-up" aria-label="Up"><input type="checkbox" switch class="hap-in" data-hdir="up" tabindex="-1"></label>
+      <label class="dpad-arm-hit da-down" aria-label="Down"><input type="checkbox" switch class="hap-in" data-hdir="down" tabindex="-1"></label>
+      <label class="dpad-arm-hit da-left" aria-label="Left"><input type="checkbox" switch class="hap-in" data-hdir="left" tabindex="-1"></label>
+      <label class="dpad-arm-hit da-right" aria-label="Right"><input type="checkbox" switch class="hap-in" data-hdir="right" tabindex="-1"></label>
+    </div>
+    <label class="hit hit-b" id="btnB" aria-label="B button (Peek English / Back)"><input type="checkbox" switch class="hap-in" id="hapB" tabindex="-1"></label>
+    <label class="hit hit-a" id="btnA" aria-label="A button (Act / Talk)"><input type="checkbox" switch class="hap-in" id="hapA" tabindex="-1"></label>
+    <label class="hit hit-sel" id="btnSel" data-c="breakdown" aria-label="SELECT (Word breakdown A/가)"><input type="checkbox" switch class="hap-in" id="hapSel" tabindex="-1"></label>
+    <label class="hit hit-sta" id="btnSta" data-c="menu" aria-label="START (Menu)"><input type="checkbox" switch class="hap-in" id="hapSta" tabindex="-1"></label>
   </section>
 </div>
 
-<input type="checkbox" switch id="hapticSwitch" class="haptic-io" aria-hidden="true" tabindex="-1">
-<label for="hapticSwitch" id="hapticLabel" class="haptic-io" aria-hidden="true"></label>
 <dialog id="modal"></dialog>
 
 <script>
@@ -1421,17 +1437,20 @@ function stepLoop(){
   requestAnimationFrame(stepLoop);
 }
 
-/* Real iPhone Taptic Engine (<input switch>) + Android Vibration + Silicone Switch Micro-Thock */
-const hapticLbl=document.getElementById('hapticLabel');
-function haptic(kind='tap'){
+/* Real Direct-Tap iPhone Taptic Engine (<input type="checkbox" switch>) + Android Vibrate + Tactile Switch Thock */
+function syncHapticSwitches(){
+  document.querySelectorAll('.hap-in').forEach(el=>{el.disabled=!hapticsOn});
+}
+function haptic(kind='tap',triggerEl=null){
   if(kind!=='release')sfx('switch');
   else sfx('switchUp');
   if(!hapticsOn||kind==='release')return;
   try{
     if(navigator.vibrate){
       navigator.vibrate(kind==='heavy'?14:8);
-    }else if(hapticLbl){
-      hapticLbl.click();
+    }else if(triggerEl){
+      // Slide-across fallback pulse on iOS when dragging from one D-pad arm to another
+      triggerEl.click();
     }
   }catch(e){}
 }
@@ -1459,7 +1478,7 @@ function syncKeyboard3dDpad(){
   set3dDpad(nx,ny);
 }
 
-/* Tactile D-Pad Pointer + Continuous 360-deg 3D Rocker Thumb-Slide Handling */
+/* Tactile D-Pad Pointer + Continuous 360-deg 3D Rocker Thumb-Slide (NO preventDefault/setPointerCapture so iOS native switch haptics fire!) */
 const dpad=document.getElementById('dpad');
 let dpadPointer=null, lastPadDir=null;
 function padSample(clientX,clientY){
@@ -1470,10 +1489,13 @@ function padSample(clientX,clientY){
   const dir=Math.hypot(dx,dy)<10?null:(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
   return {nx,ny,dir};
 }
-function setPadDir(dir,nx=0,ny=0){
+function setPadDir(dir,nx=0,ny=0,isSlide=false){
   heldDirs.clear();
   set3dDpad(nx,ny);
-  if(dir&&dir!==lastPadDir)haptic('tap');
+  if(dir&&dir!==lastPadDir){
+    const dirInp=isSlide?dpad.querySelector('[data-hdir="'+dir+'"]'):null;
+    haptic('tap',dirInp);
+  }
   lastPadDir=dir;
   if(dir){
     if(G.menu){
@@ -1483,24 +1505,25 @@ function setPadDir(dir,nx=0,ny=0){
   }
 }
 dpad.addEventListener('pointerdown',e=>{
-  e.preventDefault();ensureAudio();dpadPointer=e.pointerId;
-  dpad.setPointerCapture(e.pointerId);
+  ensureAudio();dpadPointer=e.pointerId;
   const s=padSample(e.clientX,e.clientY);
-  setPadDir(s.dir,s.nx,s.ny);
+  setPadDir(s.dir,s.nx,s.ny,false);
 });
-dpad.addEventListener('pointermove',e=>{
+window.addEventListener('pointermove',e=>{
   if(e.pointerId!==dpadPointer||G.menu)return;
   const s=padSample(e.clientX,e.clientY);
-  setPadDir(s.dir,s.nx,s.ny);
+  setPadDir(s.dir,s.nx,s.ny,true);
 });
-function releasePad(){
+function releasePad(e){
+  if(e&&e.pointerId!==dpadPointer)return;
   if(lastPadDir)haptic('release');
-  dpadPointer=null;setPadDir(null,0,0);
+  dpadPointer=null;setPadDir(null,0,0,false);
 }
-dpad.addEventListener('pointerup',releasePad);
-dpad.addEventListener('pointercancel',releasePad);
+window.addEventListener('pointerup',releasePad);
+window.addEventListener('pointercancel',releasePad);
 
-/* Tactile 3D Berry-Plum A & B Buttons + Silicone SELECT / START Pills */
+/* Tactile 3D Berry-Plum A & B Buttons + Silicone SELECT / START Pills
+   No e.preventDefault() on pointerdown -> direct user tap reaches native <input type="checkbox" switch> -> real Apple Taptic Engine! */
 const btnA=document.getElementById('btnA'), btnB=document.getElementById('btnB');
 const btnSel=document.getElementById('btnSel'), btnSta=document.getElementById('btnSta');
 function thumbOffset(el,e){
@@ -1511,7 +1534,7 @@ function thumbOffset(el,e){
   ];
 }
 btnA.addEventListener('pointerdown',e=>{
-  e.preventDefault();ensureAudio();haptic('heavy');
+  ensureAudio();haptic('heavy');
   const [ox,oy]=thumbOffset(btnA,e);
   if(deck3d)deck3d.setA(true,ox,oy);
   interact();
@@ -1521,7 +1544,7 @@ btnA.addEventListener('pointerup',releaseA);
 btnA.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setA(false)});
 
 btnB.addEventListener('pointerdown',e=>{
-  e.preventDefault();ensureAudio();haptic('tap');
+  ensureAudio();haptic('tap');
   const [ox,oy]=thumbOffset(btnB,e);
   if(deck3d)deck3d.setB(true,ox,oy);
   if(G.menu){sfx('door');closeRpgMenu();return}
@@ -1532,10 +1555,10 @@ function releaseB(){if(deck3d)deck3d.setB(false);document.body.classList.remove(
 btnB.addEventListener('pointerup',()=>{releaseB();haptic('release')});
 btnB.addEventListener('pointercancel',releaseB);
 
-btnSel.addEventListener('pointerdown',()=>{haptic('tap');if(deck3d)deck3d.setSelect(true)});
+btnSel.addEventListener('pointerdown',()=>{ensureAudio();haptic('tap');if(deck3d)deck3d.setSelect(true)});
 btnSel.addEventListener('pointerup',()=>{if(deck3d)deck3d.setSelect(false)});
 btnSel.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setSelect(false)});
-btnSta.addEventListener('pointerdown',()=>{haptic('tap');if(deck3d)deck3d.setStart(true)});
+btnSta.addEventListener('pointerdown',()=>{ensureAudio();haptic('tap');if(deck3d)deck3d.setStart(true)});
 btnSta.addEventListener('pointerup',()=>{if(deck3d)deck3d.setStart(false)});
 btnSta.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setStart(false)});
 
@@ -1543,11 +1566,13 @@ btnSta.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setStart(false)});
 canvas.addEventListener('click',()=>{if(facingObject()||G.dlg)interact()});
 
 document.addEventListener('click',e=>{
+  // Prevent double-fire when tapping a <label> wrapping a native iOS haptic <input switch>
+  if(e.target&&e.target.classList&&e.target.classList.contains('hap-in'))return;
   const chBtn=e.target.closest('[data-chunk]');
   if(chBtn&&G.dlg){showWordPop(G.dlg.chunks[+chBtn.dataset.chunk]);return}
   const mopt=e.target.closest('[data-mopt]');
   if(mopt&&G.menu){G.menuSel=+mopt.dataset.mopt;G.menu.options[G.menuSel].fn();return}
-  const b=e.target.closest('button[data-c]');if(!b)return;
+  const b=e.target.closest('[data-c]');if(!b)return;
   ensureAudio();
   if(b.classList.contains('chip'))haptic('tap');
   const c=b.dataset.c;
@@ -1560,11 +1585,11 @@ document.addEventListener('click',e=>{
     sfx('door');updateTopBar();updateRainAudio();
     showDialogue('날씨 · Weather',L([['날씨가','weather','날씨'],[G.weather==='rain'?'비로':G.weather==='chilly'?'쌀쌀하게':'맑게',G.weather==='rain'?'to rain':G.weather==='chilly'?'chilly':'sunny','날씨'],['바뀌었어요.','changed','바뀌다 — change']],'Weather changed to '+G.weather+'.'));
   }
-  else if(c==='words'||c==='menu'||c==='help'){sfx('blip');openModal(c)}
+  else if(c==='words'||c==='menu'||c==='help'||c==='fullscreen'){sfx('blip');openModal(c)}
   else if(c==='voice'){voiceOn=!voiceOn;if(!voiceOn)stopVoice();openModal('menu')}
   else if(c==='speed'){slowSpeech=!slowSpeech;openModal('menu');speak(slowSpeech?'천천히 말할게요.':'보통 속도로 말할게요.',true,'m')}
   else if(c==='foley'){foleyOn=!foleyOn;updateRainAudio();openModal('menu')}
-  else if(c==='haptics'){hapticsOn=!hapticsOn;if(hapticsOn)haptic('heavy');openModal('menu')}
+  else if(c==='haptics'){hapticsOn=!hapticsOn;syncHapticSwitches();openModal('menu')}
   else if(c==='wrow'){
     const idx=+b.dataset.idx;const [k]=Object.entries(G.words).reverse()[idx];
     speak(k,true,'m');
@@ -1618,18 +1643,24 @@ function openModal(type){
     body=entries.length
       ? entries.map(([k,en],i)=>'<button type="button" class="wrow" data-c="wrow" data-idx="'+i+'"><strong lang="ko">'+k+'</strong><span>'+en+'</span></button>').join('')
       : '<p>Walk around and press <strong>A</strong> on furniture or talk to Minji to collect Korean words here.</p>';
+  }else if(type==='fullscreen'){
+    title='Full Screen on iPhone';
+    body='<p>iOS Safari blocks websites from hiding its navigation bar inside normal browser tabs, but installing KR Game to your Home Screen opens it <strong>100% full-screen</strong> with zero Safari bar:</p>'+
+         '<p>1. Tap Safari&rsquo;s <strong>Share</strong> button (box with up arrow) at the bottom.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Open <strong>KR Game</strong> from your Home Screen icon.</p>';
   }else if(type==='help'){
     title='How to Play · KR Game';
     body='<p><strong>Move:</strong> Hold or slide the thumb D-pad (or Arrow/WASD keys) to walk between all 5 rooms: Bedroom, Living Room, Kitchen, Laundry, and Entryway.</p>'+
          '<p><strong>A Button:</strong> Interact with furniture or talk to your roommate <strong>민지 (Minji)</strong> in the living room for fun spoken Korean requests.</p>'+
          '<p><strong>B Button &amp; SELECT:</strong> Hold <strong>B</strong> to peek English, press <strong>SELECT</strong> for word-by-word glosses, or tap any Korean word in dialogue to hear &amp; inspect it.</p>';
   }else{
+    const standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
     title='KR Game · Menu';
     body='<div class="opt-list">'+
       '<button type="button" data-c="voice"><span>Korean Voice</span><span>'+(voiceOn?'On':'Off')+'</span></button>'+
       '<button type="button" data-c="speed"><span>Voice Speed</span><span>'+(slowSpeech?'Slow':'Normal')+'</span></button>'+
       '<button type="button" data-c="foley"><span>SFX &amp; Rain</span><span>'+(foleyOn?'On':'Off')+'</span></button>'+
       '<button type="button" data-c="haptics"><span>Button Haptics</span><span>'+(hapticsOn?'On':'Off')+'</span></button>'+
+      (!standalone?'<button type="button" data-c="fullscreen"><span>Hide Safari Bar (Full Screen)</span><span>→</span></button>':'')+
       '<button type="button" data-c="help"><span>How to Play</span><span>→</span></button>'+
       '<button type="button" data-c="reset"><span>Reset Position &amp; Items</span><span>↺</span></button>'+
     '</div>';
