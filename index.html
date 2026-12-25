@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#bcbab7">
+<meta name="theme-color" content="#d2cfcb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="KR Game">
@@ -21,7 +21,7 @@
   --mono:ui-monospace,Menlo,Monaco,monospace;
   --paper:#eef0e8;
   --ink:#000000;
-  --putty:#bcbab7;
+  --putty:#d2cfcb;
   --bezel:#72757c;
   --navy:#25336d;
 }
@@ -53,7 +53,7 @@ svg{display:block;flex-shrink:0}
 .handheld{
   width:min(404px,94vw);
   height:min(820px,calc(100dvh - 26px));
-  background:linear-gradient(90deg,#bbb9b6 0%,#bbb9b7 50%,#bdbcba 100%);
+  background:linear-gradient(90deg,#d2d0cb 0%,#d2cfcb 50%,#d1cfcb 100%);
   border-radius:18px 18px 54px 18px;
   box-shadow:
     inset 1.5px 1.5px 0 rgba(255,255,255,.34),
@@ -268,8 +268,7 @@ svg{display:block;flex-shrink:0}
 .xray .dlg-en,.xray .men{display:block!important}
 
 /* ============================================================================
-   BLENDER 5.2 RAY-TRACED CONCEPT A DMG CONTROL DECK (ZERO CSS-DRAWN BUTTONS!)
-   Exact orthographic coordinates exported from kr_case_A_dmg.blend (800x575)
+   LIVE 60FPS BLENDER 5.2 -> THREE.JS 3D DMG CONTROL DECK (REAL 3D SPRING PHYSICS!)
    ============================================================================ */
 .deck{
   position:relative;
@@ -281,21 +280,20 @@ svg{display:block;flex-shrink:0}
 }
 .deck-base{
   position:absolute;inset:0;width:100%;height:100%;
-  display:block;pointer-events:none;
+  display:block;pointer-events:none;z-index:1;
   user-select:none;-webkit-user-drag:none;
+  transition:opacity 180ms ease;
 }
-.hw-patch{
-  position:absolute;display:block;pointer-events:none;
-  visibility:hidden;z-index:2;
-  user-select:none;-webkit-user-drag:none;
+.deck.ready3d .deck-base{opacity:0}
+#deck3d{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:2;
 }
-.hw-patch.on{visibility:visible}
-/* Sub-pixel exact Blender orthographic crop coordinates (hw/layout.json) */
-.p-dpad{left:3.625%;top:11.1304%;width:39.25%;height:54.6087%}
-.p-b{left:53.875%;top:32%;width:20.625%;height:28.6957%}
-.p-a{left:73.75%;top:16.1739%;width:20.625%;height:28.6957%}
-.p-sel{left:28.625%;top:69.0435%;width:16.5%;height:14.7826%}
-.p-sta{left:46.875%;top:69.0435%;width:16.5%;height:14.7826%}
+/* Hidden off-screen iOS 17.4+/18+ native Taptic Engine switch element */
+.haptic-io{
+  position:fixed;left:-9999px;top:0;width:1px;height:1px;
+  opacity:.001;pointer-events:none;
+}
 
 /* Invisible ergonomic touch hitboxes aligned right over the 3D hardware */
 .hit{
@@ -337,7 +335,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 /* Full-bleed edge-to-edge on iPhone / Mobile */
 @media(max-width:520px){
-  body{background:linear-gradient(90deg,#bbb9b6 0%,#bbb9b7 50%,#bdbcba 100%)}
+  body{background:linear-gradient(90deg,#d2d0cb 0%,#d2cfcb 50%,#d1cfcb 100%)}
   .handheld{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
   .bezel-wrap{padding:6px 10px 2px}
   .bezel{padding:8px 8px 10px;border-radius:8px 8px 22px 8px}
@@ -408,16 +406,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     </section>
   </div>
 
-  <section class="deck" aria-label="Game controller">
+  <section class="deck" id="deckWrap" aria-label="Game controller">
     <img class="deck-base" src="hw/dmg-deck.png" alt="" draggable="false">
-    <img class="hw-patch p-dpad" id="patchUp" src="hw/dpad-up.png" alt="" draggable="false">
-    <img class="hw-patch p-dpad" id="patchDown" src="hw/dpad-down.png" alt="" draggable="false">
-    <img class="hw-patch p-dpad" id="patchLeft" src="hw/dpad-left.png" alt="" draggable="false">
-    <img class="hw-patch p-dpad" id="patchRight" src="hw/dpad-right.png" alt="" draggable="false">
-    <img class="hw-patch p-b" id="patchB" src="hw/btn-b-down.png" alt="" draggable="false">
-    <img class="hw-patch p-a" id="patchA" src="hw/btn-a-down.png" alt="" draggable="false">
-    <img class="hw-patch p-sel" id="patchSel" src="hw/sys-select-down.png" alt="" draggable="false">
-    <img class="hw-patch p-sta" id="patchSta" src="hw/sys-start-down.png" alt="" draggable="false">
+    <canvas id="deck3d" aria-hidden="true"></canvas>
 
     <div class="hit hit-dpad" id="dpad" role="group" aria-label="Directional pad"></div>
     <button type="button" class="hit hit-b" id="btnB" aria-label="B button (Peek English / Back)"></button>
@@ -427,6 +418,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   </section>
 </div>
 
+<input type="checkbox" switch id="hapticSwitch" class="haptic-io" aria-hidden="true" tabindex="-1">
+<label for="hapticSwitch" id="hapticLabel" class="haptic-io" aria-hidden="true"></label>
 <dialog id="modal"></dialog>
 
 <script>
@@ -435,7 +428,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
    Silence-trimmed SunHi (f) & InJoon (m) sprites decoded once into RAM (< 3ms play!)
    ============================================================================ */
 let ac=null, noiseBuf=null, rainNode=null, rainGain=null, rainFilter=null, audioUnlocked=false;
-let voiceOn=true, foleyOn=true, slowSpeech=false;
+let voiceOn=true, foleyOn=true, hapticsOn=true, slowSpeech=false;
 const AUDIO_CUES={"f|와, 정말 맛있어요!":["f",0.06,1.6714],"f|따뜻해요!":["f",1.8114,0.7799],"f|배고파요! 주방에서 달걀 부쳐 줘요!":["f",2.6713,3.6721],"f|우산":["f",6.4234,0.6155],"f|맛있어요!":["f",7.119,0.8693],"f|비가":["f",8.0683,0.5506],"f|심심해요! 텔레비전 좀 켜 줘요!":["f",8.6988,3.333],"f|창문":["f",12.1119,0.6373],"f|우산 고마워요! 이제 괜찮아요.":["f",12.8292,3.2206],"f|정말":["f",16.1298,0.6118],"f|오늘 쌀쌀해요! 옷장에서 스웨터 입어 봐요!":["f",16.8216,3.7268],"f|추워요! 창문 좀 닫아 줘요!":["f",20.6283,2.9268],"f|와요!":["f",23.6351,0.5558],"f|와, 재밌어요! 고마워요!":["f",24.2709,3.2178],"f|어울려요!":["f",27.5687,0.7901],"f|배고파요!":["f",28.4388,0.8494],"f|부쳐":["f",29.3682,0.6613],"f|아,":["f",30.1095,0.3843],"f|우와,":["f",30.5738,0.4565],"f|가져다줘요!":["f",31.1103,0.8625],"f|옷장에서":["f",32.0528,0.828],"f|재밌어요!":["f",32.9607,0.7913],"f|고마워요!":["f",33.8321,0.7927],"f|괜찮아요.":["f",34.7047,0.8085],"f|비가 와요! 현관에서 우산 가져다줘요!":["f",35.5933,3.7131],"f|현관에서":["f",39.3864,0.8959],"f|좀":["f",40.3623,0.4653],"f|쌀쌀해요!":["f",40.9076,0.8236],"f|아, 따뜻해요! 고마워요!":["f",41.8113,3.0841],"f|스웨터":["f",44.9754,0.8203],"f|주방에서":["f",45.8757,0.7991],"f|봐요!":["f",46.7548,0.5335],"f|이제":["f",47.3683,0.4673],"f|텔레비전":["f",47.9157,0.8492],"f|추워요!":["f",48.8448,0.6121],"f|와,":["f",49.537,0.3542],"f|켜":["f",49.9711,0.4023],"f|줘요!":["f",50.4535,0.5542],"f|닫아":["f",51.0876,0.5231],"f|심심해요!":["f",51.6908,0.7882],"f|달걀":["f",52.559,0.6621],"f|우와, 스웨터 잘 어울려요!":["f",53.301,2.2368],"f|입어":["f",55.6179,0.5282],"f|잘":["f",56.2261,0.5639],"f|오늘":["f",56.87,0.5321],"m|따뜻하다":["m",0.06,0.7463],"m|빗소리":["m",0.8863,0.567],"m|식탁이":["m",1.5333,0.6302],"m|소파":["m",2.2435,0.5602],"m|끝!":["m",2.8837,0.224],"m|가요.":["m",3.1877,0.448],"m|김치볶음밥":["m",3.7157,0.9677],"m|민지":["m",4.7634,0.5492],"m|일기 예보: 오늘 비가 와요!":["m",5.3926,1.6603],"m|지글지글!":["m",7.1329,0.7104],"m|걷다":["m",7.9233,0.5257],"m|우와":["m",8.529,0.3932],"m|괜찮다":["m",9.0022,0.743],"m|TV를":["m",9.8252,0.5417],"m|오다":["m",10.4469,0.4366],"m|김치를 꺼냈어요!":["m",10.9635,1.2422],"m|켰어요.":["m",12.2857,0.5735],"m|일기 예보: 오늘 날씨가 맑아요!":["m",12.9392,2.0156],"m|부쳤어요!":["m",15.0348,0.8093],"m|건조대가 비었어요.":["m",15.9241,1.3745],"m|식탁이 비었어요. 요리해서 먹어요!":["m",17.3786,3.9217],"m|밖":["m",21.3803,0.2253],"m|양말":["m",21.6856,0.5627],"m|놓다":["m",22.3283,0.5364],"m|입다":["m",22.9447,0.5298],"m|길":["m",23.5544,0.3542],"m|맑다":["m",23.9886,0.543],"m|먼저 세제를 넣어요!":["m",24.6115,1.43],"m|요리해서":["m",26.1215,0.6821],"m|우유":["m",26.8837,0.3833],"m|세제예요.":["m",27.347,0.7515],"m|달걀 프라이":["m",28.1785,0.9753],"m|심심하다":["m",29.2338,0.7479],"m|와":["m",30.0617,0.2555],"m|지글지글! 달걀을 부쳤어요!":["m",30.3972,3.3884],"m|소파에 잠깐 쉬었어요.":["m",33.8656,1.6965],"m|든든하다":["m",35.6421,0.7296],"m|넣어요!":["m",36.4517,0.5912],"m|아":["m",37.1229,0.2797],"m|셔츠":["m",37.4826,0.533],"m|마시다":["m",38.0956,0.5744],"m|김치볶음밥을":["m",38.75,1.1548],"m|다녀오겠습니다!":["m",39.9848,1.0005],"m|시원하다":["m",41.0653,0.7015],"m|아직":["m",41.8468,0.4452],"m|깨끗한 옷을 꺼냈어요!":["m",42.372,1.6558],"m|창문을 열었어요. 빗소리가 들려요!":["m",44.1078,3.7659],"m|부치다":["m",47.9537,0.5965],"m|불":["m",48.6302,0.3416],"m|막혀요.":["m",49.0519,0.5864],"m|옷을":["m",49.7183,0.5226],"m|세제를":["m",50.3209,0.6327],"m|주방":["m",51.0336,0.4763],"m|우산":["m",51.5898,0.4548],"m|불을":["m",52.1246,0.4367],"m|김치볶음밥 다 먹었어요! 든든해요!":["m",52.6413,4.1078],"m|가득해요.":["m",56.8291,0.6839],"m|가스레인지":["m",57.593,0.8536],"m|날씨가 맑게 바뀌었어요.":["m",58.5265,1.7585],"m|달걀":["m",60.365,0.4962],"m|창문을 열었어요.":["m",60.9412,1.1474],"m|쉬다":["m",62.1687,0.478],"m|스웨터":["m",62.7267,0.652],"m|일기":["m",63.4587,0.4549],"m|비다":["m",63.9935,0.4234],"m|끝났어요!":["m",64.497,0.7568],"m|먼저":["m",65.3338,0.5315],"m|갈아입다":["m",65.9453,0.7519],"m|마셨어요!":["m",66.7772,0.8032],"m|잘":["m",67.6604,0.3911],"m|젖은 옷":["m",68.1315,0.7029],"m|건조대에":["m",68.9144,0.7117],"m|따뜻한 스웨터를 입었어요!":["m",69.7061,1.7565],"m|빗소리가":["m",71.5426,0.6687],"m|비가":["m",72.2913,0.4169],"m|우산을 놓았어요.":["m",72.7882,1.164],"m|뉴스":["m",74.0322,0.5568],"m|세탁이":["m",74.669,0.6588],"m|뉴스:":["m",75.4078,0.5568],"m|껐어요.":["m",76.0446,0.5603],"m|끝나다":["m",76.6849,0.5532],"m|청바지를 입었어요!":["m",77.3181,1.3458],"m|놓았어요.":["m",78.7439,0.7047],"m|차갑다":["m",79.5286,0.6612],"m|세탁":["m",80.2698,0.5266],"m|TV를 껐어요.":["m",80.8764,0.9618],"m|가져와요!":["m",81.9183,0.5938],"m|막히다":["m",82.592,0.5889],"m|바람":["m",83.261,0.4481],"m|먹어요!":["m",83.789,0.5832],"m|드라마: 내 우산 어디 있어요?":["m",84.4522,1.9216],"m|쉬었어요.":["m",86.4538,0.7252],"m|좀":["m",87.259,0.4251],"m|일기 예보":["m",87.7642,0.7624],"m|드라마:":["m",88.6066,0.52],"m|예보":["m",89.2066,0.4692],"m|배고프다":["m",89.7558,0.7266],"m|널다":["m",90.5624,0.5645],"m|다":["m",91.2069,0.2526],"m|들려요!":["m",91.5395,0.5575],"m|끄다":["m",92.177,0.3665],"m|우산을":["m",92.6235,0.5617],"m|방향키로 걸어 보세요! 거실에 민지가 있어요.":["m",93.2651,4.5176],"m|비로":["m",97.8627,0.4455],"m|탁자":["m",98.3882,0.4825],"m|정말":["m",98.9507,0.5802],"m|춥다":["m",99.6109,0.5334],"m|볶았어요!":["m",100.2242,0.7786],"m|밖에 비가 와요! 우산을 챙겨요!":["m",101.0829,3.5829],"m|다녀오겠습니다":["m",104.7458,1.0598],"m|길이":["m",105.8856,0.4061],"m|가져다주다":["m",106.3717,0.796],"m|시원한 우유를 마셨어요!":["m",107.2476,1.709],"m|양말을":["m",109.0367,0.6282],"m|깨끗한":["m",109.7448,0.6421],"m|창문을 닫았어요.":["m",110.467,1.1001],"m|현관문":["m",111.647,0.6581],"m|달걀 프라이 다 먹었어요! 든든해요!":["m",112.3852,4.0346],"m|텔레비전":["m",116.4998,0.703],"m|청바지":["m",117.2827,0.6325],"m|차가워요!":["m",117.9952,0.6992],"m|옷장":["m",118.7744,0.5486],"m|건조대가 가득해요.":["m",119.403,1.38],"m|챙겼어요!":["m",120.8631,0.7777],"m|신었어요!":["m",121.7207,0.7873],"m|넣었어요.":["m",122.588,0.7647],"m|시원한":["m",123.4327,0.6059],"m|옷":["m",124.1186,0.3937],"m|불을 켰어요.":["m",124.5924,0.8745],"m|실내복이에요!":["m",125.5469,0.9795],"m|보통 속도로 말할게요.":["m",126.6064,1.5387],"m|김치":["m",128.2251,0.5857],"m|방향키":["m",128.8908,0.6566],"m|든든해요!":["m",129.6274,0.6435],"m|켜다":["m",130.3509,0.4218],"m|김치볶음밥을 볶았어요!":["m",130.8527,1.7951],"m|민지가":["m",132.7279,0.6035],"m|준비":["m",133.4114,0.4846],"m|준비 끝! 다녀오겠습니다!":["m",133.976,2.9754],"m|비었어요.":["m",137.0314,0.695],"m|보세요!":["m",137.8064,0.5492],"m|있어요.":["m",138.4356,0.5626],"m|건조대":["m",139.0782,0.6327],"m|스웨터를":["m",139.7909,0.7291],"m|먹다":["m",140.6,0.5539],"m|창문":["m",141.2339,0.506],"m|널었어요!":["m",141.82,0.7747],"m|거실에":["m",142.6746,0.5908],"m|천천히 말할게요.":["m",143.3455,1.1808],"m|챙기다":["m",144.6063,0.6116],"m|맛있다":["m",145.2979,0.6489],"m|신다":["m",146.0268,0.5828],"m|가다":["m",146.6896,0.4597],"m|넣었어요!":["m",147.2293,0.7818],"m|세탁기에 세제를 넣었어요!":["m",148.0912,1.8235],"m|세탁이 끝났어요!":["m",149.9946,1.2315],"m|빨래":["m",151.3061,0.4287],"m|재밌다":["m",151.8148,0.6828],"m|빨래를":["m",152.5776,0.5458],"m|벗다":["m",153.2034,0.5227],"m|현관":["m",153.8061,0.5192],"m|걸어":["m",154.4053,0.431],"m|꺼냈어요!":["m",154.9162,0.7223],"m|오늘":["m",155.7185,0.444],"m|서울":["m",156.2425,0.5192],"m|양말을 신었어요!":["m",156.8417,1.2554],"m|예보:":["m",158.1772,0.4692],"m|김치를":["m",158.7264,0.6232],"m|따뜻한":["m",159.4296,0.6512],"m|가스레인지로":["m",160.1608,0.8554],"m|달걀을":["m",161.0962,0.6051],"m|주다":["m",161.7813,0.4177],"m|우산을 챙겼어요!":["m",162.279,1.2068],"m|건조대가":["m",163.5658,0.7456],"m|볶다":["m",164.3915,0.5287],"m|세제":["m",165.0002,0.5182],"m|어울리다":["m",165.5984,0.6499],"m|양말을 벗었어요.":["m",166.3283,1.1993],"m|내":["m",167.6076,0.3202],"m|넣다":["m",168.0078,0.5663],"m|가져오다":["m",168.6541,0.6941],"m|와요!":["m",169.4282,0.4317],"m|침대가":["m",169.9399,0.6323],"m|닫다":["m",170.6522,0.5425],"m|세탁기":["m",171.2747,0.7095],"m|소파에":["m",172.0642,0.6027],"m|우유를":["m",172.747,0.6098],"m|거실":["m",173.4367,0.5519],"m|닫았어요.":["m",174.0686,0.6796],"m|있다":["m",174.8282,0.4828],"m|날씨가 비로 바뀌었어요.":["m",175.391,1.7448],"m|고맙다":["m",177.2159,0.6178],"m|세탁기에":["m",177.9136,0.7233],"m|실내복":["m",178.717,0.6093],"m|방향키로":["m",179.4062,0.7455],"m|셔츠를 입었어요!":["m",180.2318,1.2577],"m|침실에서":["m",181.5695,0.7248],"m|이제":["m",182.3742,0.425],"m|포근하다":["m",182.8792,0.6595],"m|포근해요!":["m",183.6187,0.5926],"m|일기 예보: 오늘 바람이 차가워요!":["m",184.2913,1.9641],"m|지글지글":["m",186.3354,0.7451],"m|보다":["m",187.1605,0.4487],"m|있어요?":["m",187.6892,0.6282],"m|깨끗하다":["m",188.3975,0.7413],"m|건조대에 옷을 널었어요!":["m",189.2188,1.6263],"m|날씨가":["m",190.9252,0.6446],"m|챙겨요!":["m",191.6498,0.648],"m|쌀쌀하게":["m",192.3777,0.7405],"m|입었어요!":["m",193.1983,0.7282],"m|들리다":["m",194.0064,0.5243],"m|날씨":["m",194.6107,0.5888],"m|바뀌다":["m",195.2795,0.5959],"m|바람이":["m",195.9554,0.4949],"m|침대":["m",196.5303,0.5513],"m|청바지를":["m",197.1615,0.7103],"m|셔츠를":["m",197.9518,0.6291],"m|먹었어요!":["m",198.6609,0.7665],"m|빨래를 넣었어요. 세제를 가져와요!":["m",199.5074,3.7311],"m|열었어요.":["m",203.3185,0.7183],"m|끝":["m",204.1168,0.2215],"m|식탁":["m",204.4183,0.5149],"m|어디":["m",205.0132,0.4013],"m|열다":["m",205.4945,0.5391],"m|불을 껐어요.":["m",206.1136,0.9179],"m|비":["m",207.1115,0.2825],"m|아직 실내복이에요! 침실에서 갈아입어요.":["m",207.474,4.2266],"m|갈아입어요.":["m",211.7807,0.821],"m|밖에":["m",212.6817,0.493],"m|벗었어요.":["m",213.2547,0.819],"m|달걀을 꺼냈어요! 가스레인지로 가요.":["m",214.1537,3.9295],"m|창문을":["m",218.1632,0.6066],"m|바뀌었어요.":["m",218.8498,0.8441],"m|침대가 포근해요!":["m",219.7739,1.1754],"m|맑아요!":["m",221.0293,0.5868],"m|날씨가 쌀쌀하게 바뀌었어요.":["m",221.6962,2.0727],"m|드라마":["m",223.8489,0.52],"m|요리하다":["m",224.4489,0.7008],"m|맑게":["m",225.2297,0.5632],"m|세탁실":["m",225.873,0.7714],"m|세탁 세제예요.":["m",226.7243,1.0335],"m|꺼내다":["m",227.8378,0.5739],"m|침실":["m",228.4917,0.6274],"m|뉴스: 오늘 서울 길이 막혀요.":["m",229.1991,1.88],"m|쌀쌀하다":["m",231.1591,0.7987],"m|냉장고":["m",232.0378,0.7067],"m|잠깐":["m",232.8246,0.561]};
 const SPRITE_URLS={f:'audio/voices-f.m4a',m:'audio/voices-m.m4a'};
 const voiceBuf={f:null,m:null};
@@ -578,6 +571,8 @@ function sfx(kind){
   if(!foleyOn)return;
   try{
     if(kind==='walk')playNoise(0.025,520,1.2,0.028,'lowpass');
+    else if(kind==='switch'){playTone('triangle',210,82,0.016,0.036);playNoise(0.008,1800,1.6,0.016,'bandpass')}
+    else if(kind==='switchUp'){playTone('triangle',165,115,0.011,0.018)}
     else if(kind==='blip')playTone('square',560,340,0.03,0.03);
     else if(kind==='cloth'){playNoise(0.11,1350,1.2,0.085,'bandpass')}
     else if(kind==='door'){playTone('triangle',170,88,0.09,0.08);playNoise(0.05,600,1.4,0.04,'bandpass',0.02)}
@@ -1426,31 +1421,60 @@ function stepLoop(){
   requestAnimationFrame(stepLoop);
 }
 
-/* Blender 5.2 3D Hardware Patch Visual State Controllers */
-const patchDir={
-  up:document.getElementById('patchUp'),
-  down:document.getElementById('patchDown'),
-  left:document.getElementById('patchLeft'),
-  right:document.getElementById('patchRight')
-};
-const patchA=document.getElementById('patchA'), patchB=document.getElementById('patchB');
-const patchSel=document.getElementById('patchSel'), patchSta=document.getElementById('patchSta');
-function showDpadTilt(dir){
-  for(const k of ['up','down','left','right'])patchDir[k].classList.toggle('on',k===dir);
+/* Real iPhone Taptic Engine (<input switch>) + Android Vibration + Silicone Switch Micro-Thock */
+const hapticLbl=document.getElementById('hapticLabel');
+function haptic(kind='tap'){
+  if(kind!=='release')sfx('switch');
+  else sfx('switchUp');
+  if(!hapticsOn||kind==='release')return;
+  try{
+    if(navigator.vibrate){
+      navigator.vibrate(kind==='heavy'?14:8);
+    }else if(hapticLbl){
+      hapticLbl.click();
+    }
+  }catch(e){}
 }
 
-/* Tactile D-Pad Pointer + Thumb-Slide Handling */
-const dpad=document.getElementById('dpad');
-let dpadPointer=null;
-function dirFromPoint(clientX,clientY){
-  const r=dpad.getBoundingClientRect();
-  const dx=clientX-(r.left+r.width/2), dy=clientY-(r.top+r.height/2);
-  if(Math.hypot(dx,dy)<10)return null;
-  return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+/* Live 60 FPS Blender 5.2 -> Three.js 3D Control Deck Controller */
+let deck3d=null;
+window.__initDeck3D=async()=>{
+  try{
+    const mod=await import('./hw/three-deck.min.js');
+    const c3d=document.getElementById('deck3d');
+    const wrap=document.getElementById('deckWrap');
+    deck3d=mod.mountDmgDeck3D(c3d,'hw/dmg-deck.glb',()=>{wrap.classList.add('ready3d')});
+    window.__deck3d=deck3d;
+  }catch(e){}
+};
+window.__initDeck3D();
+
+function set3dDpad(nx,ny){if(deck3d)deck3d.setDpad(nx,ny)}
+function syncKeyboard3dDpad(){
+  let nx=0, ny=0;
+  if(heldDirs.has('left'))nx-=1;
+  if(heldDirs.has('right'))nx+=1;
+  if(heldDirs.has('up'))ny-=1;
+  if(heldDirs.has('down'))ny+=1;
+  set3dDpad(nx,ny);
 }
-function setPadDir(dir){
+
+/* Tactile D-Pad Pointer + Continuous 360-deg 3D Rocker Thumb-Slide Handling */
+const dpad=document.getElementById('dpad');
+let dpadPointer=null, lastPadDir=null;
+function padSample(clientX,clientY){
+  const r=dpad.getBoundingClientRect();
+  const rx=r.width*0.42, ry=r.height*0.42;
+  const dx=clientX-(r.left+r.width/2), dy=clientY-(r.top+r.height/2);
+  const nx=Math.max(-1,Math.min(1,dx/rx)), ny=Math.max(-1,Math.min(1,dy/ry));
+  const dir=Math.hypot(dx,dy)<10?null:(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+  return {nx,ny,dir};
+}
+function setPadDir(dir,nx=0,ny=0){
   heldDirs.clear();
-  showDpadTilt(dir);
+  set3dDpad(nx,ny);
+  if(dir&&dir!==lastPadDir)haptic('tap');
+  lastPadDir=dir;
   if(dir){
     if(G.menu){
       if(dir==='up'){G.menuSel=(G.menuSel-1+G.menu.options.length)%G.menu.options.length;sfx('blip');renderRpgMenu()}
@@ -1461,39 +1485,59 @@ function setPadDir(dir){
 dpad.addEventListener('pointerdown',e=>{
   e.preventDefault();ensureAudio();dpadPointer=e.pointerId;
   dpad.setPointerCapture(e.pointerId);
-  setPadDir(dirFromPoint(e.clientX,e.clientY));
+  const s=padSample(e.clientX,e.clientY);
+  setPadDir(s.dir,s.nx,s.ny);
 });
 dpad.addEventListener('pointermove',e=>{
   if(e.pointerId!==dpadPointer||G.menu)return;
-  setPadDir(dirFromPoint(e.clientX,e.clientY));
+  const s=padSample(e.clientX,e.clientY);
+  setPadDir(s.dir,s.nx,s.ny);
 });
-function releasePad(){dpadPointer=null;setPadDir(null)}
+function releasePad(){
+  if(lastPadDir)haptic('release');
+  dpadPointer=null;setPadDir(null,0,0);
+}
 dpad.addEventListener('pointerup',releasePad);
 dpad.addEventListener('pointercancel',releasePad);
 
-/* Tactile Berry-Plum A & B Buttons + Silicone SELECT / START Pills */
+/* Tactile 3D Berry-Plum A & B Buttons + Silicone SELECT / START Pills */
 const btnA=document.getElementById('btnA'), btnB=document.getElementById('btnB');
 const btnSel=document.getElementById('btnSel'), btnSta=document.getElementById('btnSta');
-btnA.addEventListener('pointerdown',e=>{e.preventDefault();patchA.classList.add('on');interact()});
-btnA.addEventListener('pointerup',()=>patchA.classList.remove('on'));
-btnA.addEventListener('pointercancel',()=>patchA.classList.remove('on'));
+function thumbOffset(el,e){
+  const r=el.getBoundingClientRect();
+  return [
+    Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2))),
+    Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height/2)))
+  ];
+}
+btnA.addEventListener('pointerdown',e=>{
+  e.preventDefault();ensureAudio();haptic('heavy');
+  const [ox,oy]=thumbOffset(btnA,e);
+  if(deck3d)deck3d.setA(true,ox,oy);
+  interact();
+});
+function releaseA(){if(deck3d)deck3d.setA(false);haptic('release')}
+btnA.addEventListener('pointerup',releaseA);
+btnA.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setA(false)});
 
 btnB.addEventListener('pointerdown',e=>{
-  e.preventDefault();ensureAudio();patchB.classList.add('on');
+  e.preventDefault();ensureAudio();haptic('tap');
+  const [ox,oy]=thumbOffset(btnB,e);
+  if(deck3d)deck3d.setB(true,ox,oy);
   if(G.menu){sfx('door');closeRpgMenu();return}
   if(G.dlg&&G.enMode==='on'){closeDialogue();sfx('blip');return}
   document.body.classList.add('xray');
 });
-function releaseB(){patchB.classList.remove('on');document.body.classList.remove('xray')}
-btnB.addEventListener('pointerup',releaseB);
+function releaseB(){if(deck3d)deck3d.setB(false);document.body.classList.remove('xray')}
+btnB.addEventListener('pointerup',()=>{releaseB();haptic('release')});
 btnB.addEventListener('pointercancel',releaseB);
 
-btnSel.addEventListener('pointerdown',()=>{patchSel.classList.add('on')});
-btnSel.addEventListener('pointerup',()=>patchSel.classList.remove('on'));
-btnSel.addEventListener('pointercancel',()=>patchSel.classList.remove('on'));
-btnSta.addEventListener('pointerdown',()=>{patchSta.classList.add('on')});
-btnSta.addEventListener('pointerup',()=>patchSta.classList.remove('on'));
-btnSta.addEventListener('pointercancel',()=>patchSta.classList.remove('on'));
+btnSel.addEventListener('pointerdown',()=>{haptic('tap');if(deck3d)deck3d.setSelect(true)});
+btnSel.addEventListener('pointerup',()=>{if(deck3d)deck3d.setSelect(false)});
+btnSel.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setSelect(false)});
+btnSta.addEventListener('pointerdown',()=>{haptic('tap');if(deck3d)deck3d.setStart(true)});
+btnSta.addEventListener('pointerup',()=>{if(deck3d)deck3d.setStart(false)});
+btnSta.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setStart(false)});
 
 /* Tap on canvas interacts if facing an object; tap on word chunk opens Wagotabi gloss card */
 canvas.addEventListener('click',()=>{if(facingObject()||G.dlg)interact()});
@@ -1505,6 +1549,7 @@ document.addEventListener('click',e=>{
   if(mopt&&G.menu){G.menuSel=+mopt.dataset.mopt;G.menu.options[G.menuSel].fn();return}
   const b=e.target.closest('button[data-c]');if(!b)return;
   ensureAudio();
+  if(b.classList.contains('chip'))haptic('tap');
   const c=b.dataset.c;
   if(c==='replay'&&G.dlg)speak(G.dlg.ko,true,G.dlgVoice||'m');
   else if(c==='pingreq'&&G.reqActive){sfx('blip');showDialogue('민지 · Minji',REQUESTS[G.reqIdx].ask)}
@@ -1519,6 +1564,7 @@ document.addEventListener('click',e=>{
   else if(c==='voice'){voiceOn=!voiceOn;if(!voiceOn)stopVoice();openModal('menu')}
   else if(c==='speed'){slowSpeech=!slowSpeech;openModal('menu');speak(slowSpeech?'천천히 말할게요.':'보통 속도로 말할게요.',true,'m')}
   else if(c==='foley'){foleyOn=!foleyOn;updateRainAudio();openModal('menu')}
+  else if(c==='haptics'){hapticsOn=!hapticsOn;if(hapticsOn)haptic('heavy');openModal('menu')}
   else if(c==='wrow'){
     const idx=+b.dataset.idx;const [k]=Object.entries(G.words).reverse()[idx];
     speak(k,true,'m');
@@ -1537,16 +1583,18 @@ document.addEventListener('keydown',e=>{
   const dir=keyMap[e.key];
   if(dir){
     e.preventDefault();ensureAudio();
-    showDpadTilt(dir);
+    if(!heldDirs.has(dir))haptic('tap');
     if(G.menu){
+      set3dDpad(0,dir==='up'?-1:dir==='down'?1:0);
       if(dir==='up'){G.menuSel=(G.menuSel-1+G.menu.options.length)%G.menu.options.length;sfx('blip');renderRpgMenu()}
       if(dir==='down'){G.menuSel=(G.menuSel+1)%G.menu.options.length;sfx('blip');renderRpgMenu()}
-    }else heldDirs.add(dir);
+    }else{heldDirs.add(dir);syncKeyboard3dDpad()}
     return;
   }
-  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' '){e.preventDefault();patchA.classList.add('on');interact()}
+  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat){haptic('heavy');if(deck3d)deck3d.setA(true);interact()}}
   if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Tab'){
-    e.preventDefault();patchB.classList.add('on');
+    e.preventDefault();if(!e.repeat)haptic('tap');
+    if(deck3d)deck3d.setB(true);
     if(G.menu){sfx('door');closeRpgMenu()}
     else if(e.key==='Escape'&&G.dlg){closeDialogue()}
     else document.body.classList.add('xray');
@@ -1554,11 +1602,11 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('keyup',e=>{
   const dir=keyMap[e.key];
-  if(dir){heldDirs.delete(dir);showDpadTilt(activeDir())}
-  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' ')patchA.classList.remove('on');
-  if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Tab'){patchB.classList.remove('on');document.body.classList.remove('xray')}
+  if(dir){heldDirs.delete(dir);syncKeyboard3dDpad()}
+  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' '){if(deck3d)deck3d.setA(false)}
+  if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Tab'){if(deck3d)deck3d.setB(false);document.body.classList.remove('xray')}
 });
-window.addEventListener('blur',()=>{heldDirs.clear();showDpadTilt(null);patchA.classList.remove('on');patchSel.classList.remove('on');patchSta.classList.remove('on');releaseB()});
+window.addEventListener('blur',()=>{heldDirs.clear();set3dDpad(0,0);if(deck3d){deck3d.setA(false);deck3d.setSelect(false);deck3d.setStart(false)}releaseB()});
 
 /* Modal (Words / Pause Menu / Help) */
 const modal=document.getElementById('modal');
@@ -1581,6 +1629,7 @@ function openModal(type){
       '<button type="button" data-c="voice"><span>Korean Voice</span><span>'+(voiceOn?'On':'Off')+'</span></button>'+
       '<button type="button" data-c="speed"><span>Voice Speed</span><span>'+(slowSpeech?'Slow':'Normal')+'</span></button>'+
       '<button type="button" data-c="foley"><span>SFX &amp; Rain</span><span>'+(foleyOn?'On':'Off')+'</span></button>'+
+      '<button type="button" data-c="haptics"><span>Button Haptics</span><span>'+(hapticsOn?'On':'Off')+'</span></button>'+
       '<button type="button" data-c="help"><span>How to Play</span><span>→</span></button>'+
       '<button type="button" data-c="reset"><span>Reset Position &amp; Items</span><span>↺</span></button>'+
     '</div>';
