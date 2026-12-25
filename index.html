@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="302호">
-<title>302호</title>
+<meta name="apple-mobile-web-app-title" content="KR Game">
+<title>KR Game</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" type="image/png" href="/icon-180.png">
 <style>
-/* 302호 — Walkable 1-Bit Handheld Apartment RPG
+/* KR Game — Walkable 1-Bit Handheld Korean Apartment RPG
    Pure black & white 1-bit pixel craft. Zero AI raster art, zero web-app chrome. */
 :root{
   color-scheme:light;
@@ -404,7 +404,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <header class="top-strip">
     <button type="button" class="brand" data-c="menu">
       <svg width="16" height="16" viewBox="0 0 32 32" shape-rendering="crispEdges"><g stroke="#000" stroke-width="1.5" fill="#fff"><polygon points="2,14 16,3 30,14" fill="#000"/><rect x="6" y="14" width="20" height="14"/><rect x="14" y="18" width="6" height="10" fill="#000"/></g></svg>
-      <span>302호</span>
+      <span>KR Game</span>
     </button>
     <button type="button" class="chip" id="btnWords" data-c="words">Words</button>
     <button type="button" class="chip" id="btnEn" data-c="enmode">EN: On</button>
@@ -442,7 +442,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
       <div class="dlg-overlay" id="dlgBox">
         <div class="dlg-head">
-          <span class="dlg-speaker" id="dlgSpeaker">302호</span>
+          <span class="dlg-speaker" id="dlgSpeaker">KR Game</span>
           <span style="font:700 10px var(--mono);opacity:.65">Tap word · A: OK</span>
         </div>
         <div class="dlg-body">
@@ -456,7 +456,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
         </div>
       </div>
     </div>
-    <div class="bezel-label"><span>POCKET 302 · 1-BIT</span><span id="bezelHint">D-PAD WALK · A ACT · B PEEK</span></div>
+    <div class="bezel-label"><span>KR GAME · 1-BIT</span><span id="bezelHint">D-PAD WALK · A ACT · B PEEK</span></div>
   </section>
 
   <section class="deck" aria-label="Game controller">
@@ -494,10 +494,29 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <script>
 /* ============================================================================
-   1. iOS-SAFE AUDIO ENGINE (Footsteps + Foley + Rain Ambience + Sync Korean TTS)
+   1. iOS-SAFE AUDIO ENGINE (Neural Korean MP3 Voices + Foley + Rain Ambience)
    ============================================================================ */
 let ac=null, noiseBuf=null, rainNode=null, rainGain=null, rainFilter=null, audioUnlocked=false;
-let voiceOn=true, foleyOn=true, slowSpeech=false, koVoice=null;
+let voiceOn=true, foleyOn=true, slowSpeech=false;
+const AUDIO_MAP={"f|추워요! 창문 좀 닫아 줘요!":"f_345adebf28.mp3","f|추워요!":"f_a74ca7a9b1.mp3","m|춥다":"m_6c5de784ba.mp3","f|창문":"f_29ebb85de2.mp3","m|창문":"m_8efcbb55c6.mp3","f|좀":"f_7886720bc2.mp3","m|좀":"m_5bc466754f.mp3","f|닫아":"f_b794b052a7.mp3","m|닫다":"m_b802fd8029.mp3","f|줘요!":"f_b321d6954f.mp3","m|주다":"m_ad6bee1c7e.mp3","f|아, 따뜻해요! 고마워요!":"f_87a2d1c844.mp3","f|아,":"f_4ab792a2a9.mp3","m|아":"m_225fc06dce.mp3","f|따뜻해요!":"f_137b414ac4.mp3","m|따뜻하다":"m_00d7a94a22.mp3","f|고마워요!":"f_589d1e05b6.mp3","m|고맙다":"m_c40e3af1dd.mp3","f|비가 와요! 현관에서 우산 가져다줘요!":"f_64d5e026fd.mp3","f|비가":"f_18759fb49f.mp3","m|비":"m_e862f7f3e9.mp3","f|와요!":"f_3cc96694a6.mp3","m|오다":"m_1370814260.mp3","f|현관에서":"f_74a5ec44a1.mp3","m|현관":"m_a4dd064d47.mp3","f|우산":"f_14a22728f7.mp3","m|우산":"m_3635583bb4.mp3","f|가져다줘요!":"f_515a21a76d.mp3","m|가져다주다":"m_6e364796cf.mp3","f|우산 고마워요! 이제 괜찮아요.":"f_2a660c4db5.mp3","f|이제":"f_9db1cbcc09.mp3","m|이제":"m_c7e6db194d.mp3","f|괜찮아요.":"f_5d4976847e.mp3","m|괜찮다":"m_0e7593e584.mp3","f|심심해요! 텔레비전 좀 켜 줘요!":"f_2902616998.mp3","f|심심해요!":"f_c016924025.mp3","m|심심하다":"m_1f4a3b862d.mp3","f|텔레비전":"f_a3714e4527.mp3","m|텔레비전":"m_78bd6b54d2.mp3","f|켜":"f_af97378564.mp3","m|켜다":"m_863a1ad1dd.mp3","f|와, 재밌어요! 고마워요!":"f_4288184170.mp3","f|와,":"f_a775c83b9c.mp3","m|와":"m_1f8a5de0ba.mp3","f|재밌어요!":"f_5435217b09.mp3","m|재밌다":"m_a02f7eb519.mp3","f|배고파요! 주방에서 달걀 부쳐 줘요!":"f_148cf17258.mp3","f|배고파요!":"f_49754031aa.mp3","m|배고프다":"m_6304a487db.mp3","f|주방에서":"f_99ae21676f.mp3","m|주방":"m_358be99d10.mp3","f|달걀":"f_cf76ee2610.mp3","m|달걀":"m_3cec948d38.mp3","f|부쳐":"f_49b89dc293.mp3","m|부치다":"m_3070d3fe12.mp3","f|와, 정말 맛있어요!":"f_052bf61139.mp3","f|정말":"f_2b1bb3cc73.mp3","m|정말":"m_6b6d7eab5b.mp3","f|맛있어요!":"f_160569555b.mp3","m|맛있다":"m_9356e0281c.mp3","f|오늘 쌀쌀해요! 옷장에서 스웨터 입어 봐요!":"f_2b5eb761fc.mp3","f|오늘":"f_feca3df168.mp3","m|오늘":"m_a8da606e61.mp3","f|쌀쌀해요!":"f_7e257fcf36.mp3","m|쌀쌀하다":"m_fbcc71cbf6.mp3","f|옷장에서":"f_53c6387867.mp3","m|옷장":"m_7ab5699a0d.mp3","f|스웨터":"f_891194f228.mp3","m|스웨터":"m_4229c9442a.mp3","f|입어":"f_f6c03822ea.mp3","m|입다":"m_1981bce661.mp3","f|봐요!":"f_9b0e83a16f.mp3","m|보다":"m_cb30c15eb7.mp3","f|우와, 스웨터 잘 어울려요!":"f_d939413fcd.mp3","f|우와,":"f_4b9b31f292.mp3","m|우와":"m_0dd127881d.mp3","f|잘":"f_fdf746b00d.mp3","m|잘":"m_4728ce5147.mp3","f|어울려요!":"f_48c076ed88.mp3","m|어울리다":"m_b33dcfbf09.mp3","m|방향키로 걸어 보세요! 거실에 민지가 있어요.":"m_68972b4ddc.mp3","m|방향키로":"m_c4a9ad45a6.mp3","m|방향키":"m_82f12925d4.mp3","m|걸어":"m_a75e11a785.mp3","m|걷다":"m_0dbbb1fb4d.mp3","m|보세요!":"m_8962c2518e.mp3","m|거실에":"m_902fb8daca.mp3","m|거실":"m_bdaec63106.mp3","m|민지가":"m_869c6b27af.mp3","m|민지":"m_0ba7487cc8.mp3","m|있어요.":"m_8a0be0aaf0.mp3","m|있다":"m_c1742ebb4c.mp3","m|창문을 열었어요. 빗소리가 들려요!":"m_2c92fefeac.mp3","m|창문을":"m_ee956f513f.mp3","m|열었어요.":"m_dcb3f55a9c.mp3","m|열다":"m_e489d4a25b.mp3","m|빗소리가":"m_4c3ca64081.mp3","m|빗소리":"m_0395f10378.mp3","m|들려요!":"m_64aab7ae91.mp3","m|들리다":"m_d3c0dcd4f6.mp3","m|창문을 열었어요.":"m_3cfa279986.mp3","m|창문을 닫았어요.":"m_7322866dc3.mp3","m|닫았어요.":"m_c09f395419.mp3","m|셔츠를 입었어요!":"m_c693c65deb.mp3","m|셔츠를":"m_d67359e931.mp3","m|셔츠":"m_25e0f780a3.mp3","m|입었어요!":"m_d39637e063.mp3","m|따뜻한 스웨터를 입었어요!":"m_4b58906dba.mp3","m|따뜻한":"m_ac143559b8.mp3","m|스웨터를":"m_8d5e950a20.mp3","m|청바지를 입었어요!":"m_5030dfa04b.mp3","m|청바지를":"m_d5fbcf63a7.mp3","m|청바지":"m_78e370d163.mp3","m|양말을 신었어요!":"m_a9a250d2aa.mp3","m|양말을":"m_70f874666c.mp3","m|양말":"m_18e065578e.mp3","m|신었어요!":"m_7d1f20d670.mp3","m|신다":"m_949ad77cf3.mp3","m|양말을 벗었어요.":"m_b3eebd7330.mp3","m|벗었어요.":"m_ec4fe476d0.mp3","m|벗다":"m_a43cb7d5c8.mp3","m|침대가 포근해요!":"m_ef4133cc23.mp3","m|침대가":"m_b6835bc09a.mp3","m|침대":"m_d4e24e5b02.mp3","m|포근해요!":"m_ca0a5adbfd.mp3","m|포근하다":"m_c83ebb8b0d.mp3","m|소파에 잠깐 쉬었어요.":"m_1fada870d4.mp3","m|소파에":"m_ba12c6b113.mp3","m|소파":"m_05d4f813aa.mp3","m|잠깐":"m_fecc34bdfb.mp3","m|쉬었어요.":"m_597a69cf7e.mp3","m|쉬다":"m_3fd1a63e6d.mp3","m|일기 예보: 오늘 비가 와요!":"m_0c3b63c1c6.mp3","m|일기":"m_440b603bdb.mp3","m|일기 예보":"m_5e306842f6.mp3","m|예보:":"m_aa502cdc95.mp3","m|예보":"m_6057528d75.mp3","m|비가":"m_4c94d236fb.mp3","m|와요!":"m_b5af874b14.mp3","m|일기 예보: 오늘 바람이 차가워요!":"m_cace61fefe.mp3","m|바람이":"m_d4d4bdaada.mp3","m|바람":"m_57178ae714.mp3","m|차가워요!":"m_79372314dd.mp3","m|차갑다":"m_53c4de5927.mp3","m|일기 예보: 오늘 날씨가 맑아요!":"m_173badc1fc.mp3","m|날씨가":"m_ce719cf6b2.mp3","m|날씨":"m_d3f3a1a763.mp3","m|맑아요!":"m_f40514a068.mp3","m|맑다":"m_1aa5064aed.mp3","m|드라마: 내 우산 어디 있어요?":"m_58edaf2f64.mp3","m|드라마:":"m_60382f1b1c.mp3","m|드라마":"m_f57b0aab44.mp3","m|내":"m_b4ffc57018.mp3","m|어디":"m_e405e60049.mp3","m|있어요?":"m_cbcf231587.mp3","m|뉴스: 오늘 서울 길이 막혀요.":"m_fb23492d2f.mp3","m|뉴스:":"m_4f1019d8fc.mp3","m|뉴스":"m_4e2102db8e.mp3","m|서울":"m_a926f3848a.mp3","m|길이":"m_6d9aa9cd77.mp3","m|길":"m_1a9b9e9340.mp3","m|막혀요.":"m_31863383e3.mp3","m|막히다":"m_561d088336.mp3","m|TV를 껐어요.":"m_549dc84dc9.mp3","m|TV를":"m_1298e15962.mp3","m|껐어요.":"m_4f88fefe35.mp3","m|끄다":"m_65f11bd4a4.mp3","m|시원한 우유를 마셨어요!":"m_70c7c6c6cc.mp3","m|시원한":"m_7f93287b3a.mp3","m|시원하다":"m_29a8702b70.mp3","m|우유를":"m_baae5b7d5a.mp3","m|우유":"m_1c11da8b5b.mp3","m|마셨어요!":"m_45f7ab10eb.mp3","m|마시다":"m_265f9e18ac.mp3","m|달걀을 꺼냈어요! 가스레인지로 가요.":"m_ecf4b5b5f3.mp3","m|달걀을":"m_ac8daa37f6.mp3","m|꺼냈어요!":"m_a8804449c2.mp3","m|꺼내다":"m_f85fe3ea7d.mp3","m|가스레인지로":"m_ac8247f36b.mp3","m|가스레인지":"m_3c45ffefa0.mp3","m|가요.":"m_0840596d5e.mp3","m|가다":"m_955fa8a9bc.mp3","m|김치를 꺼냈어요!":"m_1553abcad2.mp3","m|김치를":"m_aa50658ec2.mp3","m|김치":"m_827d891f28.mp3","m|지글지글! 달걀을 부쳤어요!":"m_1f9b200aab.mp3","m|지글지글!":"m_0c51627cbb.mp3","m|지글지글":"m_cb1c60cc54.mp3","m|부쳤어요!":"m_174995cf9c.mp3","m|김치볶음밥을 볶았어요!":"m_8665b5f395.mp3","m|김치볶음밥을":"m_2727b5be66.mp3","m|김치볶음밥":"m_0943860482.mp3","m|볶았어요!":"m_6cad34bc79.mp3","m|볶다":"m_b1ef459997.mp3","m|불을 켰어요.":"m_814fea9807.mp3","m|불을":"m_36530d89c9.mp3","m|불":"m_317e6b2891.mp3","m|켰어요.":"m_169c0a1156.mp3","m|불을 껐어요.":"m_e5d036b490.mp3","m|달걀 프라이 다 먹었어요! 든든해요!":"m_76a5adf349.mp3","m|달걀 프라이":"m_1f3e063368.mp3","m|다":"m_6493ec6789.mp3","m|먹었어요!":"m_d95d8fb5c7.mp3","m|먹다":"m_8d76532a18.mp3","m|든든해요!":"m_863620831e.mp3","m|든든하다":"m_1fdd44e452.mp3","m|김치볶음밥 다 먹었어요! 든든해요!":"m_38ebaf9aee.mp3","m|식탁이 비었어요. 요리해서 먹어요!":"m_1801a18dbf.mp3","m|식탁이":"m_03fce2b8f9.mp3","m|식탁":"m_e28f166821.mp3","m|비었어요.":"m_893154ac24.mp3","m|비다":"m_4438bf9029.mp3","m|요리해서":"m_1adf52510f.mp3","m|요리하다":"m_f6fb7bed15.mp3","m|먹어요!":"m_579b01d21d.mp3","m|빨래를 넣었어요. 세제를 가져와요!":"m_dc607ff99d.mp3","m|빨래를":"m_a03ce67d5e.mp3","m|빨래":"m_9f0cad3ff9.mp3","m|넣었어요.":"m_7e16f8351c.mp3","m|넣다":"m_b510dce060.mp3","m|세제를":"m_34dc4468a1.mp3","m|세제":"m_b2fe4b050e.mp3","m|가져와요!":"m_554a1cc478.mp3","m|가져오다":"m_b575a2d95d.mp3","m|먼저 세제를 넣어요!":"m_1acc699faa.mp3","m|먼저":"m_45cde642e5.mp3","m|넣어요!":"m_201ee5239d.mp3","m|세탁이 끝났어요!":"m_9d43f1ad17.mp3","m|세탁이":"m_4e6c555eb2.mp3","m|세탁":"m_543be6afa7.mp3","m|끝났어요!":"m_4571f36519.mp3","m|끝나다":"m_4fe9dc98af.mp3","m|깨끗한 옷을 꺼냈어요!":"m_2bdd4c2185.mp3","m|깨끗한":"m_711d1ff632.mp3","m|깨끗하다":"m_cc70e166df.mp3","m|옷을":"m_32bf1c17eb.mp3","m|옷":"m_80dd0dd94e.mp3","m|세탁 세제예요.":"m_f7e976b575.mp3","m|세제예요.":"m_1d1db00cc7.mp3","m|세탁기에 세제를 넣었어요!":"m_97ba24885b.mp3","m|세탁기에":"m_c466d0249f.mp3","m|세탁기":"m_b80cb2c26e.mp3","m|넣었어요!":"m_9672453a7b.mp3","m|건조대에 옷을 널었어요!":"m_ccf7de7c11.mp3","m|건조대에":"m_4a72c6ac63.mp3","m|건조대":"m_8d05f777be.mp3","m|널었어요!":"m_8f491ea33a.mp3","m|널다":"m_630727aafc.mp3","m|건조대가 가득해요.":"m_7b26c5834d.mp3","m|건조대가":"m_b1d3694a69.mp3","m|가득해요.":"m_3a57bceb70.mp3","m|건조대가 비었어요.":"m_17ee71b062.mp3","m|우산을 놓았어요.":"m_4dc70cddca.mp3","m|우산을":"m_67869e2d82.mp3","m|놓았어요.":"m_52a7e91881.mp3","m|놓다":"m_192669c721.mp3","m|우산을 챙겼어요!":"m_b07efb71f5.mp3","m|챙겼어요!":"m_7b4b623c81.mp3","m|챙기다":"m_920d621acc.mp3","m|아직 실내복이에요! 침실에서 갈아입어요.":"m_e97f5e63e4.mp3","m|아직":"m_2b665f86ef.mp3","m|실내복이에요!":"m_81b181e81a.mp3","m|실내복":"m_c475105847.mp3","m|침실에서":"m_c7485f40d5.mp3","m|침실":"m_fa7d282c59.mp3","m|갈아입어요.":"m_e9a22b854f.mp3","m|갈아입다":"m_45df85f82d.mp3","m|밖에 비가 와요! 우산을 챙겨요!":"m_6cc6578bce.mp3","m|밖에":"m_eabb315fb8.mp3","m|밖":"m_18d55a5232.mp3","m|챙겨요!":"m_d181d664c7.mp3","m|준비 끝! 다녀오겠습니다!":"m_887edc91a9.mp3","m|준비":"m_87206e9179.mp3","m|끝!":"m_06b9c4eae0.mp3","m|끝":"m_ddd040fac1.mp3","m|다녀오겠습니다!":"m_29364b016e.mp3","m|다녀오겠습니다":"m_6d2104588a.mp3","m|날씨가 비로 바뀌었어요.":"m_c3183ba72a.mp3","m|비로":"m_69eba8c545.mp3","m|바뀌었어요.":"m_ef2489f5b1.mp3","m|바뀌다":"m_d4ce85abe1.mp3","m|날씨가 쌀쌀하게 바뀌었어요.":"m_f45d7e1434.mp3","m|쌀쌀하게":"m_d2add944a5.mp3","m|날씨가 맑게 바뀌었어요.":"m_3c5070b20f.mp3","m|맑게":"m_f72d989cf5.mp3","m|천천히 말할게요.":"m_912a0f9eb2.mp3","m|보통 속도로 말할게요.":"m_821eb4874b.mp3","m|세탁실":"m_f7e0db217e.mp3","m|탁자":"m_6b0d7a6355.mp3","m|냉장고":"m_fdf2d2bdf7.mp3","m|현관문":"m_75d09259c5.mp3","m|젖은 옷":"m_494f56f948.mp3"};
+const voicePlayer=new Audio();
+voicePlayer.preload='auto';
+voicePlayer.playsInline=true;
+function applyPlaybackRate(){
+  const r=slowSpeech?0.78:1.0;
+  try{
+    voicePlayer.playbackRate=r;
+    voicePlayer.defaultPlaybackRate=r;
+    if('preservesPitch' in voicePlayer)voicePlayer.preservesPitch=true;
+    if('webkitPreservesPitch' in voicePlayer)voicePlayer.webkitPreservesPitch=true;
+  }catch(e){}
+}
+voicePlayer.addEventListener('loadedmetadata',applyPlaybackRate);
+voicePlayer.addEventListener('play',()=>{const s=document.getElementById('dlgSpk');if(s)s.classList.add('speaking')});
+const clearSpk=()=>{const s=document.getElementById('dlgSpk');if(s)s.classList.remove('speaking')};
+voicePlayer.addEventListener('ended',clearSpk);
+voicePlayer.addEventListener('pause',clearSpk);
+voicePlayer.addEventListener('error',clearSpk);
 
 function ensureAudio(){
   if(!ac){
@@ -559,23 +578,21 @@ function updateRainAudio(){
   rainFilter.frequency.setTargetAtTime(G.windowOpen?1850:480,ctx.currentTime,0.18);
   rainGain.gain.setTargetAtTime(G.windowOpen?0.042:0.011,ctx.currentTime,0.18);
 }
-function pickKoVoice(){
-  if(!('speechSynthesis' in window))return null;
-  const vs=window.speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'));
-  return vs.find(v=>/yuna|sora|google|premium|enhanced/i.test(v.name))||vs[0]||null;
+function stopVoice(){
+  try{voicePlayer.pause();voicePlayer.currentTime=0}catch(e){}
+  clearSpk();
 }
-if('speechSynthesis' in window){pickKoVoice();window.speechSynthesis.onvoiceschanged=()=>{koVoice=pickKoVoice()}}
-function speak(text,force=false){
-  if(!text||(!voiceOn&&!force)||!('speechSynthesis' in window))return;
+function speak(text,force=false,voice='m'){
+  if(!text||(!voiceOn&&!force))return;
+  const clean=String(text).trim();
+  const file=AUDIO_MAP[voice+'|'+clean]||AUDIO_MAP['m|'+clean]||AUDIO_MAP['f|'+clean];
+  if(!file)return;
   try{
-    const eng=window.speechSynthesis;eng.cancel();eng.resume();
-    koVoice=koVoice||pickKoVoice();
-    const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=slowSpeech?0.68:0.94;
-    if(koVoice)u.voice=koVoice;
-    const spk=document.getElementById('dlgSpk');
-    u.onstart=()=>{if(spk)spk.classList.add('speaking')};
-    u.onend=u.onerror=()=>{if(spk)spk.classList.remove('speaking')};
-    eng.speak(u);
+    voicePlayer.pause();
+    voicePlayer.src='audio/'+file;
+    applyPlaybackRate();
+    const p=voicePlayer.play();
+    if(p&&p.catch)p.catch(()=>{});
   }catch(e){}
 }
 
@@ -596,7 +613,7 @@ const NAMES={
 };
 
 /* ============================================================================
-   3. CONTINUOUS WALKABLE 22x16 APARTMENT 302 TILEMAP
+   3. CONTINUOUS WALKABLE 22x16 APARTMENT TILEMAP
    Tile codes: '#' wall, '.' wood floor, ',' kitchen/laundry tile, '=' entry tile,
                'w' window on wall, 'd' front door
    ============================================================================ */
@@ -698,7 +715,7 @@ const REQUESTS=[
 /* ============================================================================
    4. GAME STATE
    ============================================================================ */
-const DB='room302.rpg.v5';
+const DB='krgame.rpg.v1';
 const G={
   px:3*TS, py:4*TS, dir:'down', walkFrame:0, moving:false, stepDist:0, lastRoom:'bedroom',
   weather:'rain', windowOpen:true, tv:false, channel:0, flame:false,
@@ -707,7 +724,7 @@ const G={
   reqIdx:0, reqActive:false,
   enMode:'on', breakdown:false,
   words:{}, examples:{},
-  dlg:null, dlgSpeaker:'302호',
+  dlg:null, dlgSpeaker:'KR Game', dlgVoice:'m',
   menu:null, menuSel:0
 };
 
@@ -754,10 +771,10 @@ function facingObject(){
    6. DIALOGUE & RPG MENU UI
    ============================================================================ */
 function showDialogue(speaker,msg,autoSpeak=true){
-  G.dlg=msg;G.dlgSpeaker=speaker;
+  G.dlg=msg;G.dlgSpeaker=speaker;G.dlgVoice=speaker.startsWith('민지')?'f':'m';
   msg.chunks.forEach(c=>{if(c[2])rem(c[2].split(' — ')[0],c[1],[msg.ko,msg.en])});
   renderDialogue();
-  if(autoSpeak)speak(msg.ko);
+  if(autoSpeak)speak(msg.ko,false,G.dlgVoice);
 }
 function closeDialogue(){
   G.dlg=null;
@@ -784,7 +801,7 @@ function showWordPop(chunk){
   pop.innerHTML='<div><strong lang="ko">'+chunk[0]+'</strong><span class="wp-sub">'+chunk[1]+(chunk[2]&&chunk[2]!==chunk[0]?' · '+chunk[2]:'')+'</span></div>';
   pop.classList.add('open');
   rem(chunk[2]?chunk[2].split(' — ')[0]:chunk[0],chunk[1],[G.dlg.ko,G.dlg.en]);
-  speak(chunk[0],true);
+  speak(chunk[0],true,G.dlgVoice||'m');
   clearTimeout(showWordPop.t);
   showWordPop.t=setTimeout(()=>pop.classList.remove('open'),3200);
 }
@@ -890,7 +907,7 @@ function interact(){
     G.tv=!G.tv;sfx('tv');
     if(G.tv){
       const lines=[
-        L([['일기','weather','일기 예보'],['예보:','forecast:','예보'],['오늘','today','오늘'],[G.weather==='rain'?'비가':G.weather==='chilly'?'바람이':'날씨가',G.weather==='rain'?'rain':G.weather==='chilly'?'wind':'weather',G.weather==='rain'?'비':G.weather==='chilly'?'바람':'날씨'],[G.weather==='rain'?'와요!':G.weather==='chilly'?'차가워요!':'맑아요!',G.weather==='rain'?'rains!':G.weather==='chilly'?'is cold!':'is clear!','오다/차갑다/맑다']],G.weather==='rain'?'Weather: Rain today!':G.weather==='chilly'?'Weather: Cold wind today!':'Weather: Clear sky today!'),
+        L([['일기','weather','일기 예보'],['예보:','forecast:','예보'],['오늘','today','오늘'],[G.weather==='rain'?'비가':G.weather==='chilly'?'바람이':'날씨가',G.weather==='rain'?'rain':G.weather==='chilly'?'wind':'weather',G.weather==='rain'?'비':G.weather==='chilly'?'바람':'날씨'],[G.weather==='rain'?'와요!':G.weather==='chilly'?'차가워요!':'맑아요!',G.weather==='rain'?'rains!':G.weather==='chilly'?'is cold!':'is clear!',G.weather==='rain'?'오다 — fall':G.weather==='chilly'?'차갑다 — cold':'맑다 — clear']],G.weather==='rain'?'Weather: Rain today!':G.weather==='chilly'?'Weather: Cold wind today!':'Weather: Clear sky today!'),
         L([['드라마:','Drama:','드라마'],['내','my','내'],['우산','umbrella','우산'],['어디','where','어디'],['있어요?','is it?','있다 — be']],'Drama: Where is my umbrella?'),
         L([['뉴스:','News:','뉴스'],['오늘','today','오늘'],['서울','Seoul','서울'],['길이','roads','길'],['막혀요.','jammed','막히다 — jammed']],'News: Seoul traffic is heavy.')
       ];
@@ -1422,7 +1439,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-c]');if(!b)return;
   ensureAudio();
   const c=b.dataset.c;
-  if(c==='replay'&&G.dlg)speak(G.dlg.ko,true);
+  if(c==='replay'&&G.dlg)speak(G.dlg.ko,true,G.dlgVoice||'m');
   else if(c==='pingreq'&&G.reqActive){sfx('blip');showDialogue('민지 · Minji',REQUESTS[G.reqIdx].ask)}
   else if(c==='enmode'){const o=['on','peek','off'];G.enMode=o[(o.indexOf(G.enMode)+1)%o.length];sfx('blip');updateTopBar();renderDialogue();saveMeta()}
   else if(c==='breakdown'){G.breakdown=!G.breakdown;sfx('blip');updateTopBar();renderDialogue();saveMeta()}
@@ -1432,12 +1449,12 @@ document.addEventListener('click',e=>{
     showDialogue('날씨 · Weather',L([['날씨가','weather','날씨'],[G.weather==='rain'?'비로':G.weather==='chilly'?'쌀쌀하게':'맑게',G.weather==='rain'?'to rain':G.weather==='chilly'?'chilly':'sunny','날씨'],['바뀌었어요.','changed','바뀌다 — change']],'Weather changed to '+G.weather+'.'));
   }
   else if(c==='words'||c==='menu'||c==='help'){sfx('blip');openModal(c)}
-  else if(c==='voice'){voiceOn=!voiceOn;if(!voiceOn&&'speechSynthesis' in window)window.speechSynthesis.cancel();openModal('menu')}
-  else if(c==='speed'){slowSpeech=!slowSpeech;openModal('menu');speak(slowSpeech?'천천히 말할게요.':'보통 속도로 말할게요.',true)}
+  else if(c==='voice'){voiceOn=!voiceOn;if(!voiceOn)stopVoice();openModal('menu')}
+  else if(c==='speed'){slowSpeech=!slowSpeech;openModal('menu');speak(slowSpeech?'천천히 말할게요.':'보통 속도로 말할게요.',true,'m')}
   else if(c==='foley'){foleyOn=!foleyOn;updateRainAudio();openModal('menu')}
   else if(c==='wrow'){
     const idx=+b.dataset.idx;const [k]=Object.entries(G.words).reverse()[idx];
-    speak(k,true);
+    speak(k,true,'m');
   }
   else if(c==='reset'){
     modal.close();G.px=3*TS;G.py=4*TS;G.dir='down';G.lastRoom='bedroom';G.carry=null;G.fed=false;G.equip={top:null,bottom:null,socks:false};
@@ -1483,14 +1500,14 @@ function openModal(type){
     title='Words · 단어장 ('+entries.length+')';
     body=entries.length
       ? entries.map(([k,en],i)=>'<button type="button" class="wrow" data-c="wrow" data-idx="'+i+'"><strong lang="ko">'+k+'</strong><span>'+en+'</span></button>').join('')
-      : '<p>Walk around 302호 and press <strong>A</strong> on furniture or talk to Minji to collect Korean words here.</p>';
+      : '<p>Walk around and press <strong>A</strong> on furniture or talk to Minji to collect Korean words here.</p>';
   }else if(type==='help'){
-    title='How to Play · 302호';
+    title='How to Play · KR Game';
     body='<p><strong>Move:</strong> Hold or slide the thumb D-pad (or Arrow/WASD keys) to walk between all 5 rooms: Bedroom, Living Room, Kitchen, Laundry, and Entryway.</p>'+
          '<p><strong>A Button:</strong> Interact with furniture or talk to your roommate <strong>민지 (Minji)</strong> in the living room for fun spoken Korean requests.</p>'+
          '<p><strong>B Button &amp; SELECT:</strong> Hold <strong>B</strong> to peek English, press <strong>SELECT</strong> for word-by-word glosses, or tap any Korean word in dialogue to hear &amp; inspect it.</p>';
   }else{
-    title='302호 · Menu';
+    title='KR Game · Menu';
     body='<div class="opt-list">'+
       '<button type="button" data-c="voice"><span>Korean Voice</span><span>'+(voiceOn?'On':'Off')+'</span></button>'+
       '<button type="button" data-c="speed"><span>Voice Speed</span><span>'+(slowSpeech?'Slow':'Normal')+'</span></button>'+
@@ -1505,7 +1522,7 @@ function openModal(type){
 
 updateTopBar();
 updateHUD();
-showDialogue('302호',L([['방향키로','with D-pad','방향키'],['걸어','walk','걷다 — walk'],['보세요!','try!','보다 — try'],['거실에','in living room','거실'],['민지가','Minji','민지'],['있어요.','is there','있다 — be']],'Walk around with the D-pad! Minji is in the living room right next door.'),false);
+showDialogue('KR Game',L([['방향키로','with D-pad','방향키'],['걸어','walk','걷다 — walk'],['보세요!','try!','보다 — try'],['거실에','in living room','거실'],['민지가','Minji','민지'],['있어요.','is there','있다 — be']],'Walk around with the D-pad! Minji is in the living room right next door.'),false);
 requestAnimationFrame(stepLoop);
 </script>
 </body>

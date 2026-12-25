@@ -1,7 +1,7 @@
 {
-  "name": "302호 — Apartment 302",
-  "short_name": "302호",
-  "description": "1-bit Korean sandbox apartment game.",
+  "name": "KR Game",
+  "short_name": "KR Game",
+  "description": "Walkable 1-bit Korean-learning RPG with thumb pad controls.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

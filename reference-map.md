@@ -1,6 +1,6 @@
-# Apartment 302 (`302호`) — Pure 1-Bit Handheld RPG Reference Map
+# KR Game — Pure 1-Bit Handheld RPG Reference Map
 
-Zero AI-generated raster images. Single self-contained HTML file grounded in *Wagotabi*'s walkable language-learning RPG loop, classic Game Boy / Playdate 1-bit handheld ergonomics, and the original `Apartment-302.html` craft.
+Zero AI-generated raster images. Single-page static app with pre-baked neural Korean voice clips (`audio/*.mp3`), grounded in *Wagotabi*'s walkable language-learning RPG loop, classic Game Boy / Playdate 1-bit handheld ergonomics, and the original `Apartment-302.html` craft.
 
 ## Lead References Inspected
 
