@@ -3,52 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#d2cfcb">
+<meta name="theme-color" content="#e5ebd7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="말판 · MALPAN">
-<title>말판 · MALPAN</title>
+<meta name="apple-mobile-web-app-title" content="방울 · Korean">
+<title>방울 · Korean Units</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" type="image/png" href="/icon-180.png">
-<link rel="preload" as="image" href="hw/dmg-deck.png?v=2">
-<link rel="preload" as="image" href="art/malpan-atlas.png?v=1">
+<link rel="preload" as="image" href="art/drops-icons.png?v=1">
 <link rel="preload" as="image" href="art/dmg-frame.png?v=1">
-<link rel="preload" as="image" href="art/dmg-frame-sm.png?v=1">
+<link rel="preload" as="image" href="art/dmg-spk.png?v=1">
 <style>
-/* 말판 (MALPAN) — Reality-Rewriting Korean Clause Puzzle Cartridge
-   4-Shade Game Boy DMG palette (#e5ebd7, #a8b496, #566350, #182018),
-   Blender 5.2 -> Three.js 3D Concept A DMG shell, Pokemon Crystal 9-slice frames & Galmuri pixel fonts. */
+/* 방울 (BANGUL) — Minimalist 4-Shade Game Boy DMG Full-Screen Korean Cluster App
+   Interaction structure grounded in inspected Drops iOS screens (drops-ios-2..6.jpg):
+   Unit 2-column grid, single-focus Introduce swipe, 4-Corner Drag/Tap Match,
+   True/False Swipe Card, Pair Pop, and 2-Word Korean Cluster Snap.
+   Aesthetic: 4-shade DMG olive-paper (#e5ebd7, #a8b496, #566350, #182018) + Galmuri bitmap fonts. */
 @font-face{font-family:'Galmuri11';src:url('fonts/Galmuri11.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Galmuri11';src:url('fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Galmuri9';src:url('fonts/Galmuri9.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 :root{
   color-scheme:light;
-  --type:Geneva,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --px:'Galmuri11',"Apple SD Gothic Neo","Noto Sans KR",monospace;
   --pxs:'Galmuri9','Galmuri11',"Apple SD Gothic Neo","Noto Sans KR",monospace;
   --dmg-3:#e5ebd7;
   --dmg-2:#a8b496;
   --dmg-1:#566350;
   --dmg-0:#182018;
-  --putty:#d2cfcb;
-  --navy:#25336d;
 }
 *{box-sizing:border-box}
 html,body{
   margin:0;padding:0;width:100%;height:100%;height:100dvh;
   overflow:hidden;overscroll-behavior:none;
-}
-body{
-  background:radial-gradient(circle at 30% 20%,#b6b5b0 0%,#989792 100%);
-  color:#000;
-  font-family:var(--type);
-  display:flex;align-items:center;justify-content:center;
-  -webkit-font-smoothing:antialiased;
+  background:var(--dmg-2);
+  color:var(--dmg-0);
+  font-family:var(--px);
+  -webkit-font-smoothing:none;
+  font-smooth:never;
   -webkit-user-select:none;user-select:none;
   -webkit-touch-callout:none;
-  touch-action:none;
 }
 button{
   border:none;margin:0;padding:0;cursor:pointer;
@@ -57,2352 +52,1303 @@ button{
 }
 [lang=ko]{word-break:keep-all;letter-spacing:-.02em}
 
-/* Concept A Physical DMG Handheld Shell */
-.handheld{
-  width:min(404px,94vw);
-  height:min(820px,calc(100dvh - 26px));
-  background:linear-gradient(90deg,#d2d0cb 0%,#d2cfcb 50%,#d1cfcb 100%);
-  border-radius:18px 18px 54px 18px;
-  box-shadow:
-    inset 1.5px 1.5px 0 rgba(255,255,255,.34),
-    inset -1.5px 0 0 rgba(0,0,0,.14),
-    0 24px 54px rgba(0,0,0,.38),
-    0 5px 14px rgba(0,0,0,.22);
+/* Full-screen mobile shell (centered crisp portrait frame on wide desktops) */
+.app{
+  position:relative;
+  width:100%;
+  height:100%;
+  max-width:440px;
+  margin:0 auto;
+  background:var(--dmg-3);
   display:flex;
   flex-direction:column;
   overflow:hidden;
   padding-top:env(safe-area-inset-top);
   padding-bottom:env(safe-area-inset-bottom);
 }
-
-/* Molded DMG Upper Header Groove */
-.top-strip{
-  display:flex;align-items:center;gap:6px;
-  padding:7px 14px 6px;
-  background:transparent;
-  border-bottom:1px solid rgba(255,255,255,.38);
-  box-shadow:inset 0 -1px 0 rgba(0,0,0,.16);
-  flex:none;
-  font-size:11.5px;font-weight:700;
-  color:var(--navy);
-  letter-spacing:.02em;
-}
-.top-strip .chip{
-  padding:3px 8px;
-  border-radius:4px;
-  background:rgba(0,0,0,.055);
-  box-shadow:inset 0 1px 1.5px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.35);
-  color:var(--navy);
-  font-size:11px;font-weight:700;line-height:1.15;
-  letter-spacing:.01em;
-}
-.top-strip .chip:active{
-  background:rgba(37,51,109,.16);
-  box-shadow:inset 0 1.5px 2px rgba(0,0,0,.34);
-}
-.top-strip .right{margin-left:auto;display:flex;align-items:center;gap:6px}
-
-/* Sculpted DMG Slate-Gray Screen Lens Bezel */
-.bezel-wrap{
-  flex:1;
-  min-height:0;
-  padding:10px 14px 4px;
-  display:flex;
-  flex-direction:column;
-}
-.bezel{
-  padding:10px 10px 12px;
-  background:linear-gradient(145deg,#7c7f86 0%,#6c6f76 55%,#63666d 100%);
-  border-radius:10px 10px 26px 10px;
-  box-shadow:
-    inset 0 1.5px 2px rgba(255,255,255,.22),
-    inset 0 -1.5px 2px rgba(0,0,0,.32),
-    0 1.5px 0 rgba(255,255,255,.32),
-    0 -1px 1.5px rgba(0,0,0,.2);
-  flex:1;
-  min-height:0;
-  display:flex;
-  flex-direction:column;
-}
-.lcd-frame{
-  position:relative;
-  flex:1;
-  min-height:0;
-  background:var(--dmg-3);
-  border:2px solid #2b2e33;
-  box-shadow:inset 0 2px 6px rgba(24,32,24,.34);
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  color:var(--dmg-0);
-  font-family:var(--px);
-  -webkit-font-smoothing:none;
-  font-smooth:never;
+@media(min-width:520px){
+  body{display:flex;align-items:center;justify-content:center;padding:14px}
+  .app{
+    height:min(820px,calc(100dvh - 28px));
+    border:3px solid var(--dmg-0);
+    box-shadow:6px 6px 0 var(--dmg-1);
+  }
 }
 
-/* Authentic Pokemon Crystal 9-slice pixel frames */
-.px-win{
-  border-style:solid;border-width:10px;border-color:transparent;
-  border-image:url('art/dmg-frame.png?v=1') 6 fill / 10px stretch;
-  image-rendering:pixelated;background:transparent;
-}
-.px-tag{
-  border-style:solid;border-width:8px;border-color:transparent;
-  border-image:url('art/dmg-frame-sm.png?v=1') 5 fill / 8px stretch;
-  image-rendering:pixelated;background:transparent;
-}
-
-/* ============================================================================
-   말판 (MALPAN) IN-LCD ARCHITECTURE: FIXED ZERO-SHIFT TOP DIORAMA + CLAUSE BOARD
-   ============================================================================ */
-.lcd-top{
-  flex:none;
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:4px 7px;
-  background:var(--dmg-0);
-  color:var(--dmg-3);
-  font:700 11px/1.15 var(--px);
-}
-.lcd-top .st-title{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap}
-.lcd-top .st-num{color:var(--dmg-2);font:400 10px/1 var(--pxs)}
-.lcd-top .st-goal{
-  font:400 10px/1.1 var(--pxs);
-  color:var(--dmg-3);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.lcd-top .st-goal.done{color:var(--dmg-3);font-weight:700}
-
-/* Upper Live Pixel Diorama */
-.stage-wrap{
-  position:relative;
-  flex:1 1 50%;
-  min-height:124px;
-  background:var(--dmg-3);
-  border-bottom:3px solid var(--dmg-0);
-  overflow:hidden;
-}
-#stageCanvas{
-  width:100%;height:100%;
+/* Crisp integer-scaled 48x48 pixel icon sprite renderer */
+.px-ico{
   display:block;
+  flex:none;
   image-rendering:pixelated;
   image-rendering:crisp-edges;
-}
-.audio-pill{
-  position:absolute;top:4px;right:4px;z-index:5;
-  padding:2px 5px;
-  background:var(--dmg-0);color:var(--dmg-3);
-  font:700 9px/1 var(--pxs);
-  display:none;
-}
-.comic-bubble{
-  position:absolute;z-index:6;
-  transform:translate(-50%,-100%);
-  padding:2px 6px 2px;
-  background:var(--dmg-3);
-  color:var(--dmg-0);
-  border:2px solid var(--dmg-0);
-  box-shadow:0 2px 0 rgba(24,32,24,.35);
-  font:700 11px/1.2 var(--px);
-  white-space:nowrap;
-  pointer-events:none;
-  display:none;
-}
-.comic-bubble.show{display:block;animation:popIn 120ms steps(2)}
-.comic-bubble::after{
-  content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
-  width:0;height:0;
-  border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--dmg-0);
-}
-.clear-bar{
-  position:absolute;left:6px;right:6px;top:6px;z-index:8;
-  display:none;align-items:center;justify-content:space-between;gap:6px;
-  padding:1px 6px;
-  color:var(--dmg-0);
-  cursor:pointer;
-}
-.clear-bar.show{display:flex;animation:popIn 180ms steps(3)}
-.clear-bar .cb-msg{font:700 12px/1.2 var(--px);color:var(--dmg-0)}
-.clear-bar .cb-next{
-  padding:2px 6px;background:var(--dmg-0);color:var(--dmg-3);
-  font:700 10.5px/1.2 var(--px);white-space:nowrap;
-}
-@keyframes popIn{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
-
-/* Lower 말판 Clause & Cluster Board */
-.board{
-  flex:0 0 auto;
-  display:flex;
-  flex-direction:column;
-  background:var(--dmg-3);
-  padding:6px 6px 6px;
-  gap:5px;
+  background-image:url('art/drops-icons.png?v=1');
+  background-repeat:no-repeat;
 }
 
-/* Active Rule Rows */
-.rules{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
+/* Screen Views */
+.view{
+  position:absolute;inset:0;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  display:none;flex-direction:column;
+  background:var(--dmg-3);
 }
-.rule-row{
-  display:flex;
-  align-items:center;
-  gap:3px;
-  padding:4px 5px;
-  background:var(--dmg-2);
-  border:2px solid var(--dmg-0);
-  box-shadow:inset 0 2px 0 rgba(229,235,215,.55);
-  min-height:38px;
-}
-.rule-tokens{
-  flex:1;
-  min-width:0;
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:3px 4px;
-}
-.tok-fixed{
-  font:700 12.5px/1.15 var(--px);
-  color:var(--dmg-0);
-  padding:0 1px;
-  white-space:nowrap;
-}
-.tok-part{
-  font:700 11.5px/1.1 var(--px);
-  color:var(--dmg-1);
-  margin-left:-2px;
-  padding:1px 2px;
-  white-space:nowrap;
-  transition:background 90ms steps(2),color 90ms steps(2);
-}
-.tok-part.flash{background:var(--dmg-0);color:var(--dmg-3)}
-.rule-play{
+.view.active{display:flex}
+
+/* Shared Top Header Bar */
+.topbar{
   flex:none;
-  width:24px;height:24px;
-  display:grid;place-items:center;
-  border:2px solid var(--dmg-0);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:12px 14px 10px;
+  border-bottom:2px solid var(--dmg-0);
   background:var(--dmg-3);
-  box-shadow:0 2px 0 var(--dmg-0);
 }
-.rule-play img{width:15px;height:12px;image-rendering:pixelated;display:block}
-.rule-play:active{transform:translateY(1px);box-shadow:none;background:var(--dmg-2)}
-
-/* Interactive Pixel Word Tiles (used in BOTH Rule Slots & Word Tray!) */
-.tile{
-  position:relative;
-  display:inline-flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  min-width:34px;
-  padding:3px 6px 3px;
+.brand{
+  display:flex;align-items:baseline;gap:8px;
+  font:700 20px/1.1 var(--px);color:var(--dmg-0);
+}
+.brand-sub{font:400 11px/1 var(--pxs);color:var(--dmg-1)}
+.top-acts{display:flex;align-items:center;gap:6px}
+.px-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:6px 10px;
   border:2px solid var(--dmg-0);
   background:var(--dmg-3);
   color:var(--dmg-0);
-  box-shadow:0 2px 0 var(--dmg-0),inset 0 1px 0 rgba(255,255,255,.5);
-  font:700 12px/1.15 var(--px);
+  box-shadow:0 2px 0 var(--dmg-0);
+  font:700 11px/1.1 var(--px);
   white-space:nowrap;
-  transition:transform 70ms steps(2),background 70ms steps(2);
 }
-.tile .t-ko{display:block;font:700 12px/1.15 var(--px);color:inherit}
-.tile .t-en{display:block;font:400 8.5px/1.05 var(--pxs);color:var(--dmg-1);margin-top:1px}
-/* Subtle DMG ink type markers (NO web-app neon colors!) */
-.tile[data-kind="verb"]{border-top-width:3px}
-.tile[data-kind="mod"]{border-style:dashed}
-.tile.empty-slot{
-  background:transparent;
-  border:2px dashed var(--dmg-1);
-  box-shadow:none;
-  color:var(--dmg-1);
-  min-width:32px;
-  padding:3px 5px;
+.px-btn:active,.px-btn.on{background:var(--dmg-0);color:var(--dmg-3);transform:translateY(1px);box-shadow:none}
+.px-btn.primary{
+  background:var(--dmg-0);color:var(--dmg-3);
+  padding:12px 18px;font:700 14px/1.15 var(--px);
+  box-shadow:0 3px 0 var(--dmg-1);
 }
-.tile.empty-slot .t-ko{font:700 11px/1.15 var(--pxs);color:var(--dmg-1)}
-/* Cursor focus */
-.tile.cur{
-  background:var(--dmg-0);
-  color:var(--dmg-3);
-  box-shadow:0 2px 0 var(--dmg-1);
-}
-.tile.cur .t-en{color:var(--dmg-2)}
-.tile.cur.empty-slot{background:var(--dmg-1);color:var(--dmg-3);border-color:var(--dmg-0)}
-.tile.cur.empty-slot .t-ko{color:var(--dmg-3)}
-/* Picked-up / Held tile */
-.tile.held{
-  transform:translateY(-3px);
-  background:var(--dmg-0);
-  color:var(--dmg-3);
-  box-shadow:0 4px 0 var(--dmg-1);
-  outline:2px solid var(--dmg-3);
-  outline-offset:-4px;
-}
-.tile.held .t-en{color:var(--dmg-2)}
-/* Compatible drop target pulse */
-.tile.compat{
-  background:var(--dmg-3);
-  outline:2px dashed var(--dmg-0);
-  outline-offset:1px;
-  animation:compatPulse 650ms steps(2) infinite;
-}
-.tile.compat.cur{background:var(--dmg-0);color:var(--dmg-3)}
-@keyframes compatPulse{0%,100%{box-shadow:0 2px 0 var(--dmg-0)}50%{box-shadow:0 2px 0 var(--dmg-1),inset 0 0 0 2px var(--dmg-2)}}
-/* Live Korean conjugation seam flash */
-.tile.flash{background:var(--dmg-0)!important;color:var(--dmg-3)!important}
-.tile.flash .t-en{color:var(--dmg-2)!important}
-
-/* Live Morphology / Feedback Bar */
-.info-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:3px 6px;
-  background:var(--dmg-0);
-  color:var(--dmg-3);
-  font:400 10px/1.25 var(--pxs);
-  min-height:22px;
-}
-.info-bar .ib-ko{font:700 11px/1.2 var(--px);color:var(--dmg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.info-bar .ib-en{font:400 9.5px/1.2 var(--pxs);color:var(--dmg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
-
-/* Word Cluster Tray */
-.tray-wrap{
-  padding:4px 5px 5px;
-  border:2px solid var(--dmg-1);
-  background:rgba(168,180,150,.32);
-}
-.tray-head{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:4px;
-  font:700 9px/1 var(--pxs);
-  color:var(--dmg-1);
-  letter-spacing:.02em;
-}
-.tray{
-  display:flex;
-  flex-wrap:wrap;
-  gap:4px 5px;
-  align-items:center;
-}
-
-/* EN Gloss Toggle (SELECT) */
-.en-off .t-en,.en-off .ib-en,.en-off .goal-en{display:none!important}
+.px-btn.primary:active{transform:translateY(2px);box-shadow:none;background:var(--dmg-1)}
 
 /* ============================================================================
-   LIVE 60FPS BLENDER 5.2 -> THREE.JS 3D DMG CONTROL DECK (REAL 3D SPRING PHYSICS!)
+   1. HOME — 2-COLUMN UNIT GRID (drops-ios-6.jpg structure in 4-shade DMG!)
    ============================================================================ */
-.deck{
+.hub-scroll{
+  flex:1;min-height:0;overflow-y:auto;
+  padding:14px 14px 20px;
+  -webkit-overflow-scrolling:touch;
+}
+.unit-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.unit-card{
   position:relative;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:16px 10px 14px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 4px 0 var(--dmg-0);
+  transition:transform 70ms steps(2),background 70ms steps(2);
+}
+.unit-card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--dmg-0);background:var(--dmg-2)}
+.unit-card .u-ico-box{
+  width:96px;height:96px;
+  display:grid;place-items:center;
+  margin-bottom:10px;
+}
+.unit-card .u-ko{font:700 18px/1.15 var(--px);color:var(--dmg-0)}
+.unit-card .u-en{font:400 11px/1.2 var(--pxs);color:var(--dmg-1);margin-top:3px}
+.unit-card .u-meta{
+  margin-top:8px;padding-top:6px;width:100%;
+  border-top:2px solid var(--dmg-2);
+  font:400 10px/1.2 var(--pxs);color:var(--dmg-1);
+}
+.unit-list-btn{
+  position:absolute;top:6px;right:6px;
+  padding:3px 6px;
+  border:2px solid var(--dmg-1);
+  background:var(--dmg-3);
+  color:var(--dmg-1);
+  font:700 9.5px/1 var(--pxs);
+}
+.unit-list-btn:active{background:var(--dmg-0);border-color:var(--dmg-0);color:var(--dmg-3)}
+
+/* ============================================================================
+   2. ACTIVE SESSION SCREEN (Drops 1-focus full-screen stage!)
+   ============================================================================ */
+.play-bar{
   flex:none;
-  width:100%;
-  aspect-ratio:800 / 575;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 12px;
+  border-bottom:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+}
+.prog-wrap{
+  flex:1;min-width:0;
+  height:12px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+  padding:1px;
+}
+.prog-fill{
+  height:100%;width:0%;
+  background:var(--dmg-0);
+  transition:width 180ms steps(6);
+}
+.prog-txt{font:700 11px/1 var(--pxs);color:var(--dmg-1);white-space:nowrap}
+
+.stage{
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;
+  padding:14px 16px 16px;
+  position:relative;
   overflow:hidden;
   touch-action:none;
 }
-.deck-base{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:block;pointer-events:none;z-index:1;
-  user-select:none;-webkit-user-drag:none;
-  transition:opacity 180ms ease;
-}
-.deck.ready3d .deck-base{opacity:0}
-#deck3d{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:block;pointer-events:none;z-index:2;
-}
-.hit{
-  position:absolute;z-index:5;background:transparent;
-  display:block;cursor:pointer;
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-}
-.hap-in{
-  position:absolute;left:0;top:0;width:1px;height:1px;margin:0;
-  visibility:hidden;pointer-events:none;
-}
-.hit-dpad{left:1%;top:8%;width:45%;height:61%;border-radius:50%;touch-action:none}
-.dpad-arm-hit{
-  position:absolute;display:block;background:transparent;cursor:pointer;
-  touch-action:none;-webkit-tap-highlight-color:transparent;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-}
-.da-up{left:28%;top:0;width:44%;height:42%}
-.da-down{left:28%;bottom:0;width:44%;height:42%}
-.da-left{left:0;top:28%;width:42%;height:44%}
-.da-right{right:0;top:28%;width:42%;height:44%}
-.hit-b{left:52%;top:30%;width:24%;height:34%;border-radius:50%}
-.hit-a{left:72%;top:14%;width:24%;height:34%;border-radius:50%}
-.hit-sel{left:27%;top:66%;width:19%;height:24%;border-radius:10px}
-.hit-sta{left:46%;top:66%;width:19%;height:24%;border-radius:10px}
 
-/* Authentic Game Boy DMG Sub-Screen Modals */
-dialog{
-  padding:0;color:var(--dmg-0);
-  border-style:solid;border-width:12px;border-color:transparent;
-  border-image:url('art/dmg-frame.png?v=1') 6 fill / 12px stretch;
-  image-rendering:pixelated;background:transparent;
-  width:min(368px,90vw);max-height:78dvh;
-  font-family:var(--px);-webkit-font-smoothing:none;
+/* Audio Speaker Button */
+.spk-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 2px 0 var(--dmg-0);
+  flex:none;
 }
-dialog::backdrop{background:rgba(24,32,24,.55)}
-.mhead{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:2px 4px 6px;margin-bottom:4px;
+.spk-btn img{width:20px;height:16px;image-rendering:pixelated;display:block}
+.spk-btn:active{transform:translateY(1px);box-shadow:none;background:var(--dmg-2)}
+
+/* --- DRILL 1: INTRODUCE CARD (Swipe Up or Tap Next) --- */
+.intro-wrap{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:8px 0 4px;
+}
+.intro-card{
+  width:100%;
+  margin:auto 0;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:24px 16px 20px;
+  border:3px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 5px 0 var(--dmg-0);
+  touch-action:none;
+  transition:transform 140ms ease,opacity 140ms ease;
+}
+.intro-art{
+  width:144px;height:144px;
+  display:grid;place-items:center;
+  margin-bottom:14px;
+}
+.intro-word-row{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.intro-ko{font:700 30px/1.15 var(--px);color:var(--dmg-0)}
+.intro-pol{font:400 13px/1.2 var(--px);color:var(--dmg-1);margin-top:4px}
+.intro-en{font:700 15px/1.2 var(--px);color:var(--dmg-1);margin-top:8px}
+.intro-cluster{
+  margin-top:16px;width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 12px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-2);
+  text-align:left;
+}
+.intro-cluster:active{background:var(--dmg-0);color:var(--dmg-3)}
+.intro-cluster:active .ic-en{color:var(--dmg-2)}
+.ic-ko{display:block;font:700 15px/1.2 var(--px)}
+.ic-en{display:block;font:400 11px/1.2 var(--pxs);color:var(--dmg-0);margin-top:2px}
+.intro-foot{
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.swipe-cue{font:400 10.5px/1.2 var(--pxs);color:var(--dmg-1)}
+
+/* --- DRILL 2: 4-CORNER VISUAL MATCH (Drops drops-ios-4.jpg!) --- */
+.match4-wrap{
+  flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  position:relative;
+}
+.m4-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.m4-slot{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:14px 8px;
+  min-height:132px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 4px 0 var(--dmg-0);
+  transition:transform 80ms steps(2),background 80ms steps(2);
+}
+.m4-slot:active,.m4-slot.hover{background:var(--dmg-2);transform:scale(1.03)}
+.m4-slot.ok{background:var(--dmg-0);color:var(--dmg-3)}
+.m4-slot.ok .m4-lbl{color:var(--dmg-3)}
+.m4-slot.bad{animation:shake 260ms steps(4)}
+.m4-lbl{font:400 10.5px/1.2 var(--pxs);color:var(--dmg-1);margin-top:6px}
+.m4-center{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:4px 0;
+  z-index:10;
+}
+.drag-chip{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 18px;
+  border:3px solid var(--dmg-0);
+  background:var(--dmg-0);
+  color:var(--dmg-3);
+  box-shadow:0 4px 0 var(--dmg-1);
+  font:700 22px/1.15 var(--px);
+  touch-action:none;
+  cursor:grab;
+  position:relative;
+}
+.drag-chip.dragging{
+  cursor:grabbing;
+  box-shadow:0 8px 0 rgba(24,32,24,.32);
+  z-index:50;
+}
+.drag-chip .dc-en{font:400 11px/1 var(--pxs);color:var(--dmg-2);display:block;margin-top:2px;text-align:center}
+.m4-hint{font:400 10.5px/1 var(--pxs);color:var(--dmg-1)}
+
+/* --- DRILL 3: SWIPE TRUE / FALSE (Drops drops-ios-5.jpg!) --- */
+.tf-wrap{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:8px 0 4px;
+}
+.tf-card{
+  width:100%;
+  margin:auto 0;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:26px 16px 22px;
+  border:3px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 5px 0 var(--dmg-0);
+  touch-action:none;
+  position:relative;
+}
+.tf-card.ok{background:var(--dmg-2)}
+.tf-card.bad{animation:shake 260ms steps(4)}
+.tf-badge{
+  position:absolute;top:12px;
+  padding:4px 10px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-0);color:var(--dmg-3);
+  font:700 14px/1 var(--px);
+  opacity:0;pointer-events:none;
+}
+.tf-badge.left{left:12px}
+.tf-badge.right{right:12px}
+.tf-ko{font:700 28px/1.15 var(--px);color:var(--dmg-0);margin-top:8px}
+.tf-sub{font:400 12px/1.2 var(--pxs);color:var(--dmg-1);margin-top:5px}
+.tf-reveal{
+  margin-top:12px;padding:6px 12px;
+  background:var(--dmg-0);color:var(--dmg-3);
+  font:700 13px/1.2 var(--px);
+  min-height:28px;display:flex;align-items:center;justify-content:center;
+  opacity:0;
+}
+.tf-reveal.show{opacity:1}
+.tf-btns{
+  width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.tf-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 10px;
+  border:3px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 4px 0 var(--dmg-0);
+  font:700 18px/1 var(--px);
+}
+.tf-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--dmg-0);background:var(--dmg-0);color:var(--dmg-3)}
+
+/* --- DRILL 4: PAIR POP (Drops drops-ios-5.jpg bottom-right!) --- */
+.pairs-wrap{
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;
+}
+.pairs-head{text-align:center;font:700 13px/1.2 var(--px);color:var(--dmg-1)}
+.pairs-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;
+}
+.pair-col{display:flex;flex-direction:column;gap:10px}
+.pair-item{
+  min-height:76px;
+  padding:8px 10px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 3px 0 var(--dmg-0);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font:700 17px/1.15 var(--px);
+  transition:transform 70ms steps(2),background 70ms steps(2),opacity 140ms ease;
+}
+.pair-item.sel{background:var(--dmg-0);color:var(--dmg-3);transform:translateY(-2px)}
+.pair-item.sel .p-en{color:var(--dmg-2)}
+.pair-item.done{
+  background:var(--dmg-2);border-style:dashed;box-shadow:none;
+  opacity:.35;pointer-events:none;
+}
+.pair-item.bad{animation:shake 240ms steps(4)}
+.p-en{font:400 10px/1.1 var(--pxs);color:var(--dmg-1);margin-top:3px}
+
+/* --- DRILL 5: 2-WORD CLUSTER SNAP (Korean Noun + Verb + Auto-Conjugation!) --- */
+.snap-wrap{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.snap-hero{
+  width:100%;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:16px 12px 14px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+}
+.snap-prompt{font:700 17px/1.2 var(--px);color:var(--dmg-0);margin-top:8px}
+.snap-sub{font:400 11px/1.2 var(--pxs);color:var(--dmg-1);margin-top:3px}
+.snap-slots{
+  width:100%;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 8px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-2);
+  min-height:58px;
+}
+.snap-slot{
+  min-width:96px;min-height:40px;
+  padding:6px 12px;
+  border:2px dashed var(--dmg-1);
+  background:var(--dmg-3);
+  display:inline-flex;align-items:center;justify-content:center;
+  font:700 18px/1.15 var(--px);color:var(--dmg-1);
+}
+.snap-slot.filled{border-style:solid;border-color:var(--dmg-0);color:var(--dmg-0);box-shadow:0 2px 0 var(--dmg-0)}
+.snap-result{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:100%;min-height:54px;padding:6px 10px;
+  background:var(--dmg-0);color:var(--dmg-3);
+  text-align:center;
+  visibility:hidden;opacity:0;
+}
+.snap-result.show{visibility:visible;opacity:1;animation:popIn 150ms steps(3)}
+.snap-result .sr-ko{font:700 20px/1.2 var(--px)}
+.snap-result .sr-seam{font:400 11px/1.2 var(--pxs);color:var(--dmg-2)}
+.snap-bank{
+  width:100%;margin-top:auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.snap-tile{
+  padding:12px 8px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 3px 0 var(--dmg-0);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font:700 18px/1.15 var(--px);
+}
+.snap-tile .st-en{font:400 10.5px/1.1 var(--pxs);color:var(--dmg-1);margin-top:3px}
+.snap-tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--dmg-0);background:var(--dmg-2)}
+.snap-tile.used{opacity:.3;pointer-events:none;box-shadow:none}
+.snap-tile.bad{animation:shake 240ms steps(4)}
+
+/* ============================================================================
+   3. UNIT SUMMARY / WORD LIST SCREEN (drops-ios-6.jpg bottom card!)
+   ============================================================================ */
+.list-scroll{
+  flex:1;min-height:0;overflow-y:auto;
+  padding:12px 14px 16px;
+  -webkit-overflow-scrolling:touch;
+}
+.list-sec{
+  font:700 11px/1.2 var(--pxs);color:var(--dmg-1);
+  padding:6px 2px 6px;
   border-bottom:2px solid var(--dmg-2);
-  color:var(--dmg-0);font:700 13px/1.2 var(--px);
-  position:sticky;top:0;background:var(--dmg-3);
+  margin-bottom:8px;
 }
-.mclose{border:2px solid var(--dmg-0);color:var(--dmg-0);background:var(--dmg-3);padding:0 6px;font:700 12px/1.3 var(--px)}
-.mclose:active{background:var(--dmg-0);color:var(--dmg-3)}
-.mbody{padding:4px 4px 6px;font:400 12px/1.55 var(--px);background:var(--dmg-3)}
-.mbody p:first-child{margin-top:0}
-.opt-list button{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  width:100%;padding:8px 6px;border-bottom:2px solid var(--dmg-2);
-  font:700 12px/1.2 var(--px);text-align:left;color:var(--dmg-0);
+.w-row{
+  width:100%;
+  display:flex;align-items:center;gap:12px;
+  padding:8px 10px;
+  margin-bottom:8px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 2px 0 var(--dmg-0);
+  text-align:left;
 }
-.opt-list button:last-child{border-bottom:0}
-.opt-list button:active,.opt-list button.active{background:var(--dmg-2)}
-.opt-sub{font:400 10px/1.1 var(--pxs);color:var(--dmg-1);display:block;margin-top:2px}
+.w-row:active{background:var(--dmg-2);transform:translateY(1px);box-shadow:none}
+.w-row .wr-txt{flex:1;min-width:0}
+.w-row .wr-ko{display:block;font:700 16px/1.2 var(--px);color:var(--dmg-0)}
+.w-row .wr-sub{display:block;font:400 11px/1.2 var(--pxs);color:var(--dmg-1);margin-top:2px}
+.w-row .wr-spk{width:18px;height:15px;image-rendering:pixelated;flex:none}
+.list-foot{
+  flex:none;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:10px 14px 14px;
+  border-top:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+}
 
-/* Full-bleed edge-to-edge on iPhone / Mobile */
-@media(max-width:520px){
-  html,body{background:linear-gradient(90deg,#d2d0cb 0%,#d2cfcb 50%,#d1cfcb 100%)}
-  .handheld{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
-  .bezel-wrap{padding:6px 10px 2px}
-  .bezel{padding:8px 8px 10px;border-radius:8px 8px 22px 8px}
+/* EN toggle hides English helper labels cleanly */
+.en-off .intro-en,.en-off .ic-en,.en-off .m4-lbl,.en-off .dc-en,.en-off .p-en,.en-off .st-en{display:none!important}
+
+/* Hidden native iOS haptic switch inside interactive labels */
+.hap-in{position:absolute;left:0;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-7px)}
+  75%{transform:translateX(7px)}
 }
-@media(max-height:700px){
-  .top-strip{padding:4px 12px}
-  .bezel-wrap{padding:4px 10px 0}
-  .bezel{padding:6px 6px 8px}
-  .board{padding:4px 5px;gap:4px}
-  .tile{padding:2px 5px}
+@keyframes popIn{
+  from{transform:scale(.94);opacity:0}
+  to{transform:scale(1);opacity:1}
 }
 </style>
 </head>
 <body>
-<div class="handheld" id="handheld">
-  <header class="top-strip">
-    <button type="button" class="chip" id="btnStages" data-c="stages">Stages · 1/6</button>
-    <button type="button" class="chip" id="btnEn" data-c="en">EN: On</button>
-    <div class="right">
-      <button type="button" class="chip" id="btnReset" data-c="reset">Reset</button>
-    </div>
-  </header>
+<div class="app" id="app">
 
-  <div class="bezel-wrap">
-    <section class="bezel">
-      <div class="lcd-frame" id="lcd">
-        <div class="lcd-top">
-          <div class="st-title">
-            <span class="st-num" id="stNum">1/6</span>
-            <span id="stTitle" lang="ko">고양이와 쥐</span>
-          </div>
-          <div class="st-goal" id="stGoal"></div>
-        </div>
-
-        <div class="stage-wrap" id="stageWrap">
-          <canvas id="stageCanvas" width="240" height="160"></canvas>
-          <div class="comic-bubble" id="comicBubble" lang="ko"></div>
-          <span class="audio-pill" id="audioPill">AUDIO 0%</span>
-          <div class="clear-bar px-tag" id="clearBar" data-c="next">
-            <span class="cb-msg" id="clearMsg" lang="ko">★ 성공했어요!</span>
-            <span class="cb-next" id="clearNext">다음 STAGE ▶</span>
-          </div>
-        </div>
-
-        <div class="board" id="board">
-          <div class="rules" id="rulesEl"></div>
-          <div class="info-bar" id="infoBar">
-            <span class="ib-ko" id="infoKo" lang="ko"></span>
-            <span class="ib-en" id="infoEn"></span>
-          </div>
-          <div class="tray-wrap">
-            <div class="tray-head">
-              <span id="trayLabel" lang="ko">말판 카드 · WORD CLUSTER</span>
-              <span id="trayHint">A/Tap: Swap</span>
-            </div>
-            <div class="tray" id="trayEl"></div>
-          </div>
-        </div>
+  <!-- ==================== VIEW 1: UNIT HUB ==================== -->
+  <section class="view active" id="hubView">
+    <header class="topbar">
+      <div class="brand">
+        <span lang="ko">방울</span>
+        <span class="brand-sub">Korean Units</span>
       </div>
-    </section>
-  </div>
-
-  <section class="deck" id="deckWrap" aria-label="Game controller">
-    <img class="deck-base" src="hw/dmg-deck.png?v=2" alt="" draggable="false">
-    <canvas id="deck3d" aria-hidden="true"></canvas>
-
-    <div class="hit hit-dpad" id="dpad" role="group" aria-label="Directional pad">
-      <label class="dpad-arm-hit da-up" aria-label="Up"><input type="checkbox" switch class="hap-in" tabindex="-1"></label>
-      <label class="dpad-arm-hit da-down" aria-label="Down"><input type="checkbox" switch class="hap-in" tabindex="-1"></label>
-      <label class="dpad-arm-hit da-left" aria-label="Left"><input type="checkbox" switch class="hap-in" tabindex="-1"></label>
-      <label class="dpad-arm-hit da-right" aria-label="Right"><input type="checkbox" switch class="hap-in" tabindex="-1"></label>
+      <div class="top-acts">
+        <button type="button" class="px-btn" id="btnEnHub" data-act="toggleEn">EN: On</button>
+        <button type="button" class="px-btn" id="btnSlowHub" data-act="toggleSlow">1.0×</button>
+      </div>
+    </header>
+    <div class="hub-scroll">
+      <div class="unit-grid" id="unitGrid"></div>
     </div>
-    <label class="hit hit-b" id="btnB" aria-label="B button (Cancel / Replay)"><input type="checkbox" switch class="hap-in" id="hapB" tabindex="-1"></label>
-    <label class="hit hit-a" id="btnA" aria-label="A button (Pick / Swap)"><input type="checkbox" switch class="hap-in" id="hapA" tabindex="-1"></label>
-    <label class="hit hit-sel" id="btnSel" aria-label="SELECT (Toggle English Gloss)"><input type="checkbox" switch class="hap-in" id="hapSel" tabindex="-1"></label>
-    <label class="hit hit-sta" id="btnSta" aria-label="START (Stages & Menu)"><input type="checkbox" switch class="hap-in" id="hapSta" tabindex="-1"></label>
   </section>
-</div>
 
-<dialog id="modal"></dialog>
+  <!-- ==================== VIEW 2: ACTIVE DRILL SESSION ==================== -->
+  <section class="view" id="playView">
+    <header class="play-bar">
+      <button type="button" class="px-btn" data-act="goHub">←</button>
+      <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
+      <span class="prog-txt" id="progTxt">1/12</span>
+      <button type="button" class="px-btn" data-act="openUnitList" lang="ko">단어</button>
+      <button type="button" class="px-btn" id="btnEnPlay" data-act="toggleEn">EN</button>
+    </header>
+    <main class="stage" id="stage"></main>
+  </section>
+
+  <!-- ==================== VIEW 3: UNIT WORDS & SUMMARY ==================== -->
+  <section class="view" id="listView">
+    <header class="topbar">
+      <div class="brand">
+        <span id="listTitleKo" lang="ko">옷</span>
+        <span class="brand-sub" id="listTitleEn">Clothes</span>
+      </div>
+      <div class="top-acts">
+        <button type="button" class="px-btn" data-act="goHub">Units</button>
+      </div>
+    </header>
+    <div class="list-scroll" id="listScroll"></div>
+    <footer class="list-foot">
+      <button type="button" class="px-btn" data-act="goHub">단원 · Units</button>
+      <button type="button" class="px-btn primary" data-act="startCurrentUnit">연습 · Practice</button>
+    </footer>
+  </section>
+
+</div>
 
 <script>
 /* ============================================================================
-   1. ZERO-LATENCY NEURAL KOREAN VOICE SPRITE & RETRO DMG CHIPTUNE SFX
+   1. ZERO-LATENCY NEURAL KOREAN VOICE ENGINE (135 Cues, Cache API + Web Audio)
    ============================================================================ */
-let ac=null, noiseBuf=null, audioUnlocked=false;
-let voiceOn=true, foleyOn=true, hapticsOn=true, slowSpeech=false;
-const MALPAN_CUES={"가":[0.06,0.3569],"강아지":[0.4969,0.6557],"강아지가 잤어요!":[1.2326,1.1626],"개다":[2.4752,0.4501],"경비":[3.0054,0.5812],"경비가 끄고 싶어요.":[3.6665,1.1615],"경비가 마시고 싶어요.":[4.9081,1.2853],"경비가 열고 싶어요.":[6.2733,1.2303],"경비가 자고 싶어요.":[7.5836,1.226],"경비가 잤어요!":[8.8897,1.0415],"경비가 지키고 싶어요.":[10.0112,1.343],"경비가 켜고 싶어요.":[11.4342,1.2006],"고양이":[12.7148,0.6337],"고양이가 나를 잡아요.":[13.4286,1.3473],"고양이가 나를 쫓아요!":[14.8558,1.4092],"고양이가 내려와요.":[16.345,1.2184],"고양이가 열쇠를 잡아요.":[17.6434,1.5461],"고양이가 열쇠를 쫓아요.":[19.2695,1.6307],"고양이가 올라가요!":[20.9801,1.2095],"고양이가 옷을 개요!":[22.2696,1.2058],"고양이가 옷을 벗어요.":[23.5554,1.3753],"고양이가 옷을 입어요!":[25.0107,1.21],"고양이가 자고 싶어요.":[26.3007,1.3624],"고양이가 자요.":[27.7431,0.9741],"고양이가 쥐를 잡아요.":[28.7972,1.4129],"고양이가 쥐를 쫓아요.":[30.2901,1.46],"깨끗해졌어요!":[31.8301,0.9438],"끄다":[32.8539,0.4415],"나":[33.3754,0.331],"나오다":[33.7863,0.6654],"내가 고양이를 잡아요.":[34.5318,1.2747],"내가 고양이를 쫓아요.":[35.8865,1.3386],"내가 나와요.":[37.3051,0.894],"내가 내려와요.":[38.279,0.9474],"내가 냉장고를 꺼요.":[39.3064,1.3078],"내가 냉장고를 닫아요.":[40.6943,1.3558],"내가 냉장고를 먹어요.":[42.1301,1.4202],"내가 냉장고를 열어요.":[43.6303,1.4136],"내가 냉장고를 켜요.":[45.1239,1.3427],"내가 들어가요.":[46.5466,0.8785],"내가 라디오를 꺼요.":[47.5051,1.1511],"내가 라디오를 마셔요.":[48.7361,1.2883],"내가 라디오를 열어요.":[50.1045,1.2785],"내가 라디오를 자요.":[51.463,1.1565],"내가 라디오를 지켜요.":[52.6995,1.3672],"내가 라디오를 켜요.":[54.1467,1.218],"내가 문을 꺼요.":[55.4447,0.9589],"내가 문을 마셔요.":[56.4836,1.107],"내가 문을 열어요!":[57.6706,1.064],"내가 문을 자요.":[58.8146,1.0068],"내가 문을 지켜요.":[59.9014,1.1883],"내가 문을 켜요.":[61.1696,1.0338],"내가 불을 꺼요.":[62.2834,0.9603],"내가 불을 닫아요.":[63.3237,1.0815],"내가 불을 먹어요.":[64.4853,1.0673],"내가 불을 열어요.":[65.6325,1.057],"내가 불을 켜요.":[66.7695,0.9987],"내가 빵을 꺼요.":[67.8482,1.0663],"내가 빵을 닫아요.":[68.9945,1.0985],"내가 빵을 먹어요!":[70.173,1.0954],"내가 빵을 열어요.":[71.3484,1.1253],"내가 빵을 켜요.":[72.5537,1.0406],"내가 열쇠를 잡아요!":[73.6743,1.2976],"내가 열쇠를 쫓아요.":[75.0519,1.3837],"내가 올라가요.":[76.5156,0.9596],"내가 옷을 개요!":[77.5552,0.9729],"내가 옷을 널어요.":[78.6081,0.9966],"내가 옷을 벗어요.":[79.6846,1.1003],"내가 옷을 봐요.":[80.8649,0.959],"내가 옷을 빨아요.":[81.9039,1.0317],"내가 옷을 입어요.":[83.0156,1.0296],"내가 자고 싶어요.":[84.1252,1.1017],"내가 자요.":[85.3069,0.716],"내가 쥐를 잡아요.":[86.1029,1.1372],"내가 쥐를 쫓아요.":[87.3201,1.2078],"내가 창문을 꺼요.":[88.6079,1.1907],"내가 창문을 닫아요.":[89.8787,1.2406],"내가 창문을 먹어요.":[91.1993,1.2697],"내가 창문을 열어요.":[92.5489,1.2639],"내가 창문을 켜요.":[93.8928,1.1718],"내려오다":[95.1446,0.7024],"냉장고":[95.927,0.7325],"널다":[96.7395,0.5535],"닫다":[97.373,0.5633],"들어가다":[98.0162,0.6557],"라디오":[98.7519,0.5447],"라디오가 시끄러워요!":[99.3766,1.2876],"를":[100.7442,0.4356],"마시다":[101.2599,0.6161],"먹다":[101.956,0.5794],"멍멍!":[102.6154,0.582],"문":[103.2774,0.4389],"문이 닫혔어요!":[103.7963,0.9233],"문이 열렸어요!":[104.7995,0.9813],"문이 잠겼어요!":[105.8608,1.0234],"민지":[106.9643,0.5914],"민지가 고양이를 쫓아요!":[107.6357,1.4751],"민지가 나와요.":[109.1908,1.0613],"민지가 내려와요.":[110.3321,1.1464],"민지가 들어가요.":[111.5585,1.0887],"민지가 올라가요.":[112.7272,1.1271],"민지가 옷을 개요.":[113.9343,1.1186],"민지가 옷을 벗어요.":[115.1329,1.2865],"민지가 옷을 입어요.":[116.4995,1.242],"민지가 자고 싶어요.":[117.8215,1.2492],"민지가 자요.":[119.1506,0.8818],"벗다":[120.1124,0.5234],"보다":[120.7158,0.4262],"보석":[121.222,0.4112],"보석을 찾았어요!":[121.7132,1.0817],"보통 속도로 말할게요.":[122.8749,1.4698],"불":[124.4247,0.4503],"비":[124.955,0.3553],"비가 안 와요!":[125.3903,0.8553],"비가 안 와요.":[126.3257,0.8349],"비가 와요.":[127.2406,0.7024],"빨다":[128.023,0.4982],"빵":[128.6012,0.3414],"성공했어요!":[129.0226,0.8403],"아직 더러워요!":[129.9429,0.9879],"아직 젖었어요!":[131.0108,1.064],"안":[132.1549,0.4815],"열다":[132.7163,0.54],"열쇠":[133.3363,0.6024],"열쇠가 고양이를 잡아요.":[134.0188,1.494],"열쇠가 고양이를 쫓아요.":[135.5927,1.5839],"열쇠가 나를 잡아요.":[137.2567,1.351],"열쇠가 나를 쫓아요.":[138.6877,1.4051],"열쇠가 쥐를 잡아요.":[140.1728,1.375],"열쇠가 쥐를 쫓아요.":[141.6278,1.4059],"오다":[143.1137,0.4755],"올라가다":[143.6692,0.7475],"옷":[144.4966,0.2151],"옷을 입고 있어요!":[144.7918,1.0737],"옷이 말랐어요!":[145.9455,0.9938],"을":[147.0193,0.3965],"이":[147.4958,0.3562],"입다":[147.932,0.4954],"자다":[148.5074,0.4897],"잡다":[149.0771,0.633],"쥐":[149.7901,0.3996],"쥐가 고양이를 쫓아요!":[150.2697,1.4146],"쥐가 나를 잡아요.":[151.7643,1.1231],"쥐가 나를 쫓아요!":[152.9674,1.2228],"쥐가 열쇠를 잡아요.":[154.2702,1.3505],"지키다":[155.7007,0.6376],"쫓다":[156.4183,0.5562],"창문":[157.0545,0.5763],"천천히 말할게요.":[157.7108,1.2121],"커피":[159.0029,0.5498],"커피가 없어요!":[159.6326,0.9572],"켜다":[160.6698,0.468]};
-const VOICE_URL='audio/malpan-voices.m4a?v=1';
-let voiceBuf=null, activeVoiceNode=null, slowUrl=null, pendingSpeak=null, voiceReady=false;
+let ac=null, audioUnlocked=false, voiceBuf=null, activeVoice=null, slowUrl=null, pendingSpeak=null;
+let voiceReady=false, slowSpeech=false, enOn=true;
+const VOICE_URL='audio/drops-voices.m4a?v=1';
+const VOICE_CUES={"가고 싶어요":[0.06,0.7983],"가다":[0.9383,0.4861],"가요":[1.5044,0.4351],"개다":[2.0195,0.4683],"개요":[2.5678,0.5033],"걷다":[3.151,0.5789],"걸어요":[3.8099,0.6024],"꺼요":[4.4924,0.4395],"끄다":[5.0119,0.4468],"나오다":[5.5387,0.6882],"나와요":[6.3068,0.6107],"내려가다":[6.9976,0.6723],"내려가요":[7.7499,0.6536],"냉장고":[8.4835,0.7413],"냉장고를 닫아요":[9.3048,1.1519],"냉장고를 열어요":[10.5367,1.1637],"널다":[11.7804,0.5701],"닫다":[12.4304,0.5716],"닫아요":[13.082,0.6388],"듣다":[13.8009,0.4955],"들어가다":[14.3764,0.6694],"들어가요":[15.1258,0.6305],"들어요":[15.8362,0.5212],"뛰다":[16.4375,0.4699],"뛰어요":[16.9873,0.5151],"마셔요":[17.5825,0.6453],"마시고 싶어요":[18.3078,0.911],"마시다":[19.2988,0.6304],"만들고 먹어요":[20.0093,1.0144],"만들다":[21.1037,0.7282],"만들어요":[21.9119,0.6541],"맛있다":[22.646,0.6556],"맛있어요":[23.3817,0.8074],"먹고 싶어요":[24.2691,0.8149],"먹다":[25.1639,0.5883],"먹어요":[25.8322,0.6126],"모자":[26.5248,0.5275],"모자를 써요":[27.1322,0.8729],"문":[28.0851,0.4463],"문을 닫아요":[28.6115,0.8599],"문을 열어요":[29.5513,0.8844],"물":[30.5157,0.4488],"물을 마셔요":[31.0445,0.9142],"밖":[32.0387,0.2426],"밖으로 나와요":[32.3613,0.9813],"밥":[33.4226,0.2426],"밥을 먹어요":[33.7452,0.8457],"밥이 맛있어요":[34.6708,1.0539],"벗다":[35.8047,0.5282],"벗어요":[36.4129,0.6102],"보다":[37.1031,0.4409],"봐요":[37.6239,0.4605],"불":[38.1644,0.4561],"불을 꺼요":[38.7005,0.7472],"불을 켜요":[39.5278,0.7463],"빨고 널어요":[40.3541,0.8826],"빨다":[41.3167,0.5123],"빨리":[41.909,0.5164],"빨리 뛰어요":[42.5054,0.8558],"빨아요":[43.4412,0.5306],"빵":[44.0518,0.3447],"빵을 만들어요":[44.4765,0.9149],"빵을 먹어요":[45.4714,0.8188],"서다":[46.3702,0.5234],"서요":[46.9736,0.4741],"셔츠":[47.5277,0.6716],"셔츠를 입어요":[48.2793,0.9305],"쉬고 싶어요":[49.2898,0.8483],"쉬다":[50.2181,0.5724],"신다":[50.8706,0.6473],"신발":[51.5979,0.6297],"신발을 신어요":[52.3076,0.9978],"신어요":[53.3854,0.5915],"써요":[54.0569,0.5196],"쓰다":[54.6565,0.5231],"씻고 자요":[55.2596,0.882],"씻다":[56.2216,0.5931],"아래":[56.8946,0.5005],"아래로 내려가요":[57.4752,1.0649],"안":[58.6201,0.4849],"안 가요":[59.185,0.6403],"안 먹어요":[59.9053,0.7309],"안 열어요":[60.7162,0.7707],"안 자요":[61.5669,0.653],"안으로 들어가요":[62.2999,1.0343],"앉다":[63.4142,0.6341],"앉아요":[64.1283,0.6174],"여기":[64.8257,0.5289],"여기에 서요":[65.4346,0.8357],"여기에 와요":[66.3503,0.8714],"열고 들어가요":[67.3017,0.9672],"열다":[68.3489,0.5553],"열어요":[68.9842,0.6299],"오다":[69.6941,0.4818],"올라가다":[70.2559,0.77],"올라가요":[71.1059,0.6803],"옷":[71.8662,0.2181],"옷을 개요":[72.1643,0.7838],"옷을 벗어요":[73.0281,0.919],"옷을 빨아요":[74.0271,0.8185],"옷을 안 입어요":[74.9257,0.9365],"옷을 입어요":[75.9421,0.8479],"와요":[76.8701,0.5356],"위":[77.4856,0.3158],"위로 올라가요":[77.8814,0.9616],"음악":[78.923,0.4],"음악을 들어요":[79.403,0.9109],"의자":[80.3939,0.5187],"의자에 앉아요":[80.9926,1.0599],"일어나다":[82.1325,0.6843],"일어나요":[82.8968,0.613],"일찍":[83.5898,0.5309],"일찍 일어나요":[84.2007,0.9865],"입고 가요":[85.2672,0.7761],"입다":[86.1232,0.5015],"입어요":[86.7047,0.5542],"자고 싶어요":[87.3389,0.8128],"자다":[88.2317,0.4949],"자요":[88.8066,0.4501],"지금":[89.3366,0.4656],"지금 자요":[89.8822,0.8105],"집":[90.7727,0.2848],"집에 가요":[91.1375,0.6767],"창문":[91.8942,0.5902],"창문을 닫아요":[92.5644,0.9916],"창문을 열어요":[93.636,0.9785],"책":[94.6945,0.3232],"책을 봐요":[95.0977,0.7459],"천천히":[95.9235,0.6531],"천천히 걸어요":[96.6566,1.0146],"커피":[97.7512,0.5732],"커피가 맛있어요":[98.4044,1.1282],"커피를 마셔요":[99.6126,0.9796],"켜다":[100.6722,0.4842],"켜요":[101.2363,0.4698]};
 
-const slowPlayer=new Audio();
-slowPlayer.preload='auto';
-slowPlayer.playsInline=true;
-function applySlowRate(){
-  try{
-    slowPlayer.playbackRate=0.78;
-    slowPlayer.defaultPlaybackRate=0.78;
-    if('preservesPitch' in slowPlayer)slowPlayer.preservesPitch=true;
-    if('webkitPreservesPitch' in slowPlayer)slowPlayer.webkitPreservesPitch=true;
-  }catch(e){}
-}
-slowPlayer.addEventListener('loadedmetadata',applySlowRate);
+const slowAudio=new Audio();
+slowAudio.playsInline=true;
+slowAudio.addEventListener('loadedmetadata',()=>{
+  try{slowAudio.playbackRate=0.76;slowAudio.defaultPlaybackRate=0.76;slowAudio.preservesPitch=true;slowAudio.webkitPreservesPitch=true}catch(e){}
+});
 
 function getCtx(){
-  if(!ac){
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx)return null;
-    ac=new Ctx();
-    noiseBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
-    const d=noiseBuf.getChannelData(0);
-    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  }
+  if(!ac){const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx)ac=new Ctx()}
   return ac;
 }
 function ensureAudio(){
-  const ctx=getCtx();
-  if(!ctx)return null;
+  const ctx=getCtx();if(!ctx)return null;
   if(ctx.state==='suspended')ctx.resume();
   if(!audioUnlocked){
-    try{const b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(0);audioUnlocked=true}catch(e){}
+    try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0);audioUnlocked=true}catch(e){}
   }
   return ctx;
 }
-window.addEventListener('touchstart',()=>{ensureAudio()},{once:true,passive:true});
-window.addEventListener('pointerdown',()=>{ensureAudio()},{once:true,passive:true});
+window.addEventListener('pointerdown',ensureAudio,{once:true,passive:true});
+window.addEventListener('touchstart',ensureAudio,{once:true,passive:true});
 
-function sliceBufferToWavBlob(buf,startSec,durSec){
-  const sr=buf.sampleRate;
-  const s0=Math.max(0,Math.floor(startSec*sr));
+function sliceWav(buf,startSec,durSec){
+  const sr=buf.sampleRate, s0=Math.max(0,Math.floor(startSec*sr));
   const len=Math.max(1,Math.min(buf.length-s0,Math.ceil(durSec*sr)));
-  const ch=buf.getChannelData(0);
-  const ab=new ArrayBuffer(44+len*2), dv=new DataView(ab);
+  const ch=buf.getChannelData(0), ab=new ArrayBuffer(44+len*2), dv=new DataView(ab);
   const wr=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
   wr(0,'RIFF');dv.setUint32(4,36+len*2,true);wr(8,'WAVE');
   wr(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);
   dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);
   wr(36,'data');dv.setUint32(40,len*2,true);
-  for(let i=0;i<len;i++){
-    const v=Math.max(-1,Math.min(1,ch[s0+i]));
-    dv.setInt16(44+i*2,v<0?v*0x8000:v*0x7fff,true);
-  }
+  for(let i=0;i<len;i++){const v=Math.max(-1,Math.min(1,ch[s0+i]));dv.setInt16(44+i*2,v<0?v*0x8000:v*0x7fff,true)}
   return new Blob([ab],{type:'audio/wav'});
 }
 
-async function initVoiceSprite(){
-  const pill=document.getElementById('audioPill');
+async function initVoice(){
   try{
-    if(pill){pill.style.display='block';pill.textContent='VOICE...'}
     let cache=null;
-    try{if('caches' in window)cache=await caches.open('malpan-audio-v1')}catch(e){}
+    try{if('caches' in window)cache=await caches.open('bangul-audio-v1')}catch(e){}
     let res=cache?await cache.match(VOICE_URL):null;
     if(!res){
       res=await fetch(VOICE_URL);
-      if(!res.ok)throw new Error('HTTP '+res.status);
+      if(!res.ok)return;
       if(cache){try{await cache.put(VOICE_URL,res.clone())}catch(e){}}
     }
     const ab=await res.arrayBuffer();
     const ctx=getCtx();
     if(ctx)voiceBuf=await ctx.decodeAudioData(ab.slice(0));
     voiceReady=true;
-    if(pill)pill.style.display='none';
     if(pendingSpeak){const t=pendingSpeak;pendingSpeak=null;speak(t)}
-  }catch(e){
-    if(pill)pill.style.display='none';
-  }
-}
-
-function stopVoice(){
-  if(activeVoiceNode){try{activeVoiceNode.stop()}catch(e){}activeVoiceNode=null}
-  try{slowPlayer.pause()}catch(e){}
-  if(window.speechSynthesis){try{window.speechSynthesis.cancel()}catch(e){}}
-}
-
-function findCue(text){
-  if(!text)return null;
-  const clean=text.trim();
-  if(MALPAN_CUES[clean])return MALPAN_CUES[clean];
-  const bare=clean.replace(/[.!?]+$/,'');
-  return MALPAN_CUES[bare]||MALPAN_CUES[bare+'.']||MALPAN_CUES[bare+'!']||null;
+  }catch(e){}
 }
 
 function speak(text){
-  if(!voiceOn||!text)return;
-  const cue=findCue(text);
-  if(!cue){
-    if(window.speechSynthesis){
-      try{
-        window.speechSynthesis.cancel();
-        const u=new SpeechSynthesisUtterance(text);
-        u.lang='ko-KR';u.rate=slowSpeech?0.78:0.98;
-        window.speechSynthesis.speak(u);
-      }catch(e){}
-    }
-    return;
-  }
-  if(!voiceReady||!voiceBuf){pendingSpeak=text;return}
-  stopVoice();
-  const [startSec,durSec]=cue;
+  if(!text)return;
+  const clean=text.trim().replace(/[.!?]+$/,'');
+  const cue=VOICE_CUES[clean];
+  if(!cue)return;
+  if(!voiceReady||!voiceBuf){pendingSpeak=clean;return}
+  if(activeVoice){try{activeVoice.stop()}catch(e){}activeVoice=null}
+  try{slowAudio.pause()}catch(e){}
+  const [st,du]=cue;
   if(slowSpeech){
     try{
       if(slowUrl)URL.revokeObjectURL(slowUrl);
-      const blob=sliceBufferToWavBlob(voiceBuf,startSec,durSec);
-      slowUrl=URL.createObjectURL(blob);
-      slowPlayer.src=slowUrl;
-      applySlowRate();
-      slowPlayer.play().catch(()=>{});
+      slowUrl=URL.createObjectURL(sliceWav(voiceBuf,st,du));
+      slowAudio.src=slowUrl;slowAudio.play().catch(()=>{});
     }catch(e){}
     return;
   }
-  const ctx=ensureAudio();
-  if(!ctx)return;
+  const ctx=ensureAudio();if(!ctx)return;
   try{
-    const src=ctx.createBufferSource();
-    src.buffer=voiceBuf;
-    src.connect(ctx.destination);
-    activeVoiceNode=src;
-    src.onended=()=>{if(activeVoiceNode===src)activeVoiceNode=null};
-    src.start(0,startSec,durSec);
+    const src=ctx.createBufferSource();src.buffer=voiceBuf;src.connect(ctx.destination);
+    activeVoice=src;src.onended=()=>{if(activeVoice===src)activeVoice=null};
+    src.start(0,st,du);
   }catch(e){}
 }
 
 function sfx(kind){
-  if(!foleyOn)return;
   const ctx=ensureAudio();if(!ctx)return;
   const t=ctx.currentTime;
-  const tone=(f1,f2,dur,type='square',vol=0.055,delay=0)=>{
+  const tone=(f1,f2,dur,type='square',vol=0.04,d=0)=>{
     const o=ctx.createOscillator(), g=ctx.createGain();
-    o.type=type;o.frequency.setValueAtTime(f1,t+delay);
-    if(f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(40,f2),t+delay+dur);
-    g.gain.setValueAtTime(vol,t+delay);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+delay+dur);
-    o.connect(g);g.connect(ctx.destination);
-    o.start(t+delay);o.stop(t+delay+dur+0.02);
+    o.type=type;o.frequency.setValueAtTime(f1,t+d);
+    if(f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(40,f2),t+d+dur);
+    g.gain.setValueAtTime(vol,t+d);g.gain.exponentialRampToValueAtTime(0.0001,t+d+dur);
+    o.connect(g);g.connect(ctx.destination);o.start(t+d);o.stop(t+d+dur+0.02);
   };
-  const burst=(dur,hp,lp,vol=0.07,delay=0)=>{
-    if(!noiseBuf)return;
-    const s=ctx.createBufferSource();s.buffer=noiseBuf;
-    const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=(hp+lp)/2;f.Q.value=1.2;
-    const g=ctx.createGain();g.gain.setValueAtTime(vol,t+delay);g.gain.exponentialRampToValueAtTime(0.0001,t+delay+dur);
-    s.connect(f);f.connect(g);g.connect(ctx.destination);
-    s.start(t+delay);s.stop(t+delay+dur+0.02);
-  };
-  if(kind==='switch'){tone(135,58,0.022,'triangle',0.045);burst(0.012,1800,3200,0.028)}
-  else if(kind==='switchUp'){tone(210,130,0.015,'triangle',0.022)}
-  else if(kind==='blip'){tone(640,760,0.035,'square',0.032)}
-  else if(kind==='pick'){tone(440,660,0.065,'square',0.042)}
-  else if(kind==='drop'){tone(520,780,0.05,'square',0.045);tone(780,980,0.06,'square',0.038,0.045)}
-  else if(kind==='cancel'){tone(380,260,0.06,'square',0.036)}
-  else if(kind==='bonk'){tone(190,95,0.12,'triangle',0.085);burst(0.07,200,700,0.05)}
-  else if(kind==='splash'){burst(0.22,900,2600,0.07);tone(320,560,0.08,'sine',0.04,0.05)}
-  else if(kind==='door'){tone(240,180,0.09,'square',0.05);tone(360,420,0.08,'square',0.04,0.07)}
-  else if(kind==='bark'){tone(280,140,0.08,'sawtooth',0.06);tone(300,150,0.09,'sawtooth',0.06,0.11)}
-  else if(kind==='clear'){
-    [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,f,i===3?0.24:0.09,'square',0.05,i*0.085));
-  }
+  if(kind==='tap'){tone(560,640,0.025,'square',0.025)}
+  else if(kind==='ok'){tone(523,659,0.06,'square',0.04);tone(784,784,0.09,'square',0.04,0.055)}
+  else if(kind==='bad'){tone(210,130,0.11,'triangle',0.06)}
+  else if(kind==='swoosh'){tone(320,580,0.06,'triangle',0.035)}
+  else if(kind==='done'){[523,659,784,1046].forEach((f,i)=>tone(f,f,i===3?0.22:0.08,'square',0.045,i*0.075))}
+  try{if(navigator.vibrate)navigator.vibrate(kind==='ok'?12:kind==='bad'?20:6)}catch(e){}
 }
 
 /* ============================================================================
-   2. KOREAN MORPHOLOGY ENGINE (Live Batchim Particles + Verb Conjugation!)
+   2. 48x48 4-SHADE DMG PIXEL ICON SPRITE HELPER
    ============================================================================ */
-function hasBatchim(word){
-  if(!word)return false;
-  const code=word.charCodeAt(word.length-1);
-  if(code<0xAC00||code>0xD7A3)return false;
-  return (code-0xAC00)%28!==0;
-}
-function subjectParticle(noun){
-  if(noun==='나')return {base:'내',part:'가',fused:true};
-  return {base:noun,part:hasBatchim(noun)?'이':'가',fused:false};
-}
-function objectParticle(noun){
-  return hasBatchim(noun)?'을':'를';
-}
+const ICON_SHEET_W=402, ICON_SHEET_H=302;
+const ICONS={"clothes":[2,2,48,48],"shirt":[52,2,48,48],"shoes":[102,2,48,48],"hat":[152,2,48,48],"wear":[202,2,48,48],"takeoff":[252,2,48,48],"fold":[302,2,48,48],"wash":[352,2,48,48],"up":[2,52,48,48],"down":[52,52,48,48],"inside":[102,52,48,48],"outside":[152,52,48,48],"go":[202,52,48,48],"come":[252,52,48,48],"go_up":[302,52,48,48],"go_down":[352,52,48,48],"go_in":[2,102,48,48],"come_out":[52,102,48,48],"door":[102,102,48,48],"window":[152,102,48,48],"light":[202,102,48,48],"fridge":[252,102,48,48],"open":[302,102,48,48],"close":[352,102,48,48],"turn_on":[2,152,48,48],"turn_off":[52,152,48,48],"rice":[102,152,48,48],"water":[152,152,48,48],"bread":[202,152,48,48],"coffee":[252,152,48,48],"eat":[302,152,48,48],"drink":[352,152,48,48],"make":[2,202,48,48],"delicious":[52,202,48,48],"sleep":[102,202,48,48],"wakeup":[152,202,48,48],"sit":[202,202,48,48],"stand":[252,202,48,48],"walk":[302,202,48,48],"run":[352,202,48,48],"see":[2,252,48,48],"listen":[52,252,48,48],"not":[102,252,48,48],"want":[152,252,48,48],"and_then":[202,252,48,48],"grammar":[252,252,48,48]};
 
-const WORDS={
-  // Nouns
-  '고양이':{kind:'noun',en:'cat',obj:'cat'},
-  '쥐':{kind:'noun',en:'mouse',obj:'mouse'},
-  '열쇠':{kind:'noun',en:'key',obj:'key'},
-  '나':{kind:'noun',en:'I / me',obj:'me'},
-  '민지':{kind:'noun',en:'Minji',obj:'minji'},
-  '옷':{kind:'noun',en:'clothes',obj:'cloth'},
-  '비':{kind:'noun',en:'rain',obj:'weather'},
-  '불':{kind:'noun',en:'light',obj:'lamp'},
-  '창문':{kind:'noun',en:'window',obj:'window'},
-  '냉장고':{kind:'noun',en:'fridge',obj:'fridge'},
-  '빵':{kind:'noun',en:'bread',obj:'bread'},
-  '경비':{kind:'noun',en:'guard',obj:'guard'},
-  '라디오':{kind:'noun',en:'radio',obj:'radio'},
-  '문':{kind:'noun',en:'door',obj:'door'},
-  // Modifiers / Grammar
-  '안':{kind:'mod',en:'not',desc:'안 · not (negates the verb!)'},
-  // Verbs (with polite ~아/어요 + desire ~고 싶어요 forms + morphology seam!)
-  '쫓다':{kind:'verb',en:'chase',polite:'쫓아요',want:'쫓고 싶어요',seam:'쫓+아요'},
-  '잡다':{kind:'verb',en:'grab',polite:'잡아요',want:'잡고 싶어요',seam:'잡+아요'},
-  '보다':{kind:'verb',en:'look',polite:'봐요',want:'보고 싶어요',seam:'보+아요→봐요'},
-  '빨다':{kind:'verb',en:'wash',polite:'빨아요',want:'빨고 싶어요',seam:'빨+아요'},
-  '널다':{kind:'verb',en:'hang dry',polite:'널어요',want:'널고 싶어요',seam:'널+어요'},
-  '개다':{kind:'verb',en:'fold',polite:'개요',want:'개고 싶어요',seam:'개+요'},
-  '입다':{kind:'verb',en:'wear',polite:'입어요',want:'입고 싶어요',seam:'입+어요'},
-  '벗다':{kind:'verb',en:'take off',polite:'벗어요',want:'벗고 싶어요',seam:'벗+어요'},
-  '올라가다':{kind:'verb',en:'go up',polite:'올라가요',want:'올라가고 싶어요',seam:'올라가+요'},
-  '내려오다':{kind:'verb',en:'come down',polite:'내려와요',want:'내려오고 싶어요',seam:'내려오+아요'},
-  '들어가다':{kind:'verb',en:'go in',polite:'들어가요',want:'들어가고 싶어요',seam:'들어가+요'},
-  '나오다':{kind:'verb',en:'come out',polite:'나와요',want:'나오고 싶어요',seam:'나오+아요'},
-  '켜다':{kind:'verb',en:'turn on',polite:'켜요',want:'켜고 싶어요',seam:'켜+요'},
-  '끄다':{kind:'verb',en:'turn off',polite:'꺼요',want:'끄고 싶어요',seam:'끄+어요→꺼요'},
-  '열다':{kind:'verb',en:'open',polite:'열어요',want:'열고 싶어요',seam:'열+어요'},
-  '닫다':{kind:'verb',en:'close',polite:'닫아요',want:'닫고 싶어요',seam:'닫+아요'},
-  '먹다':{kind:'verb',en:'eat',polite:'먹어요',want:'먹고 싶어요',seam:'먹+어요'},
-  '지키다':{kind:'verb',en:'guard',polite:'지켜요',want:'지키고 싶어요',seam:'지키+어요'},
-  '자다':{kind:'verb',en:'sleep',polite:'자요',want:'자고 싶어요',seam:'자+요'},
-  '마시다':{kind:'verb',en:'drink',polite:'마셔요',want:'마시고 싶어요',seam:'마시+어요'},
-  '오다':{kind:'verb',en:'fall/come',polite:'와요',want:'오고 싶어요',seam:'오+아요→와요'},
-};
-
-function conjugate(word,form){
-  const w=WORDS[word];
-  if(!w)return word||'···';
-  if(w.kind!=='verb')return word;
-  return form==='want'?w.want:w.polite;
+function iconHtml(name,scale=2){
+  const m=ICONS[name]||ICONS.clothes;
+  const px=48*scale;
+  const bx=-m[0]*scale, by=-m[1]*scale;
+  const bw=ICON_SHEET_W*scale, bh=ICON_SHEET_H*scale;
+  return '<span class="px-ico" style="width:'+px+'px;height:'+px+'px;background-size:'+bw+'px '+bh+'px;background-position:'+bx+'px '+by+'px"></span>';
 }
 
 /* ============================================================================
-   3. SIX HANDCRAFTED STAGES (Vocabulary Clusters + Core Korean Grammar!)
+   3. SIX CONNECTED CLUSTER UNITS (Nouns + Verbs + Opposites + 2-Word Snaps!)
    ============================================================================ */
-const STAGE_DEFS=[
+const UNITS=[
   {
-    id:'catmouse',
-    titleKo:'고양이와 쥐',
-    titleEn:'Cat & Mouse',
-    goalKo:'열쇠 잡기',
-    goalEn:'Get the key',
-    clusterLabel:'이/가 vs 을/를 · SUBJECT & OBJECT',
-    rules:[
-      {
-        id:'r0',
-        tokens:[
-          {slot:'subj',kind:'noun',role:'subj',init:'고양이'},
-          {slot:'obj',kind:'noun',role:'obj',init:'쥐'},
-          {slot:'verb',kind:'verb',form:'polite',init:'쫓다'},
-        ]
-      }
+    id:'clothes', ko:'옷', en:'Clothes', icon:'fold',
+    preview:'입다 · 벗다 · 개다 · 빨다',
+    words:[
+      {ko:'옷',en:'clothes',icon:'clothes',pair:'옷을 입어요',pairEn:'wear clothes'},
+      {ko:'입다',pol:'입어요',en:'to wear',icon:'wear',pair:'옷을 입어요',pairEn:'wear clothes'},
+      {ko:'벗다',pol:'벗어요',en:'to take off',icon:'takeoff',pair:'옷을 벗어요',pairEn:'take off clothes'},
+      {ko:'개다',pol:'개요',en:'to fold',icon:'fold',pair:'옷을 개요',pairEn:'fold clothes'},
+      {ko:'빨다',pol:'빨아요',en:'to wash',icon:'wash',pair:'옷을 빨아요',pairEn:'wash clothes'},
+      {ko:'셔츠',en:'shirt',icon:'shirt',pair:'셔츠를 입어요',pairEn:'wear a shirt'},
+      {ko:'신발',en:'shoes',icon:'shoes',pair:'신발을 신어요',pairEn:'wear shoes'},
+      {ko:'모자',en:'hat',icon:'hat',pair:'모자를 써요',pairEn:'wear a hat'},
     ],
-    tray:['열쇠','나','잡다'],
-    introKo:'고양이가 쥐를 쫓아요.',
-    introEn:'Cat chases mouse — swap who chases who!',
+    snaps:[
+      {icon:'wear',en:'Wear clothes',ans:['옷','입다'],ko:'옷을 입어요',seam:'옷+을 · 입+어요',bank:['옷','신발','입다','개다']},
+      {icon:'fold',en:'Fold clothes',ans:['옷','개다'],ko:'옷을 개요',seam:'옷+을 · 개+요',bank:['옷','모자','개다','벗다']},
+      {icon:'wash',en:'Wash clothes',ans:['옷','빨다'],ko:'옷을 빨아요',seam:'옷+을 · 빨+아요',bank:['옷','셔츠','빨다','입다']},
+      {icon:'takeoff',en:'Take off clothes',ans:['옷','벗다'],ko:'옷을 벗어요',seam:'옷+을 · 벗+어요',bank:['옷','신발','벗다','개다']},
+    ]
   },
   {
-    id:'laundry',
-    titleKo:'비 오는 빨래',
-    titleEn:'Rainy Laundry',
-    goalKo:'깨끗한 옷 개기',
-    goalEn:'Fold clean dry clothes',
-    clusterLabel:'옷 동사 + 안 · CLOTHES CLUSTER & NOT',
-    rules:[
-      {
-        id:'r0',
-        tokens:[
-          {fixed:'비가'},
-          {slot:'neg',kind:'mod',allowEmpty:true,init:null},
-          {fixed:'와요'},
-        ]
-      },
-      {
-        id:'r1',
-        tokens:[
-          {fixed:'내가'},
-          {fixed:'옷을'},
-          {slot:'verb',kind:'verb',form:'polite',init:'보다'},
-        ]
-      }
+    id:'motion', ko:'방향', en:'Go & Come', icon:'go_up',
+    preview:'위 · 아래 · 가다 · 오다',
+    words:[
+      {ko:'위',en:'up / above',icon:'up',pair:'위로 올라가요',pairEn:'go up'},
+      {ko:'아래',en:'down / below',icon:'down',pair:'아래로 내려가요',pairEn:'go down'},
+      {ko:'가다',pol:'가요',en:'to go',icon:'go',pair:'집에 가요',pairEn:'go home'},
+      {ko:'오다',pol:'와요',en:'to come',icon:'come',pair:'여기에 와요',pairEn:'come here'},
+      {ko:'올라가다',pol:'올라가요',en:'to go up',icon:'go_up',pair:'위로 올라가요',pairEn:'go up'},
+      {ko:'내려가다',pol:'내려가요',en:'to go down',icon:'go_down',pair:'아래로 내려가요',pairEn:'go down'},
+      {ko:'들어가다',pol:'들어가요',en:'to go in',icon:'go_in',pair:'안으로 들어가요',pairEn:'go inside'},
+      {ko:'나오다',pol:'나와요',en:'to come out',icon:'come_out',pair:'밖으로 나와요',pairEn:'come outside'},
     ],
-    tray:['안','빨다','널다','개다','입다','벗다'],
-    introKo:'비가 와요. 옷을 빨고 말려서 개 봐요!',
-    introEn:'Wash → stop rain (안) → hang dry → fold!',
+    snaps:[
+      {icon:'go_up',en:'Go up',ans:['위','올라가다'],ko:'위로 올라가요',seam:'위+로 · 올라가+요',bank:['위','아래','올라가다','내려가다']},
+      {icon:'go_down',en:'Go down',ans:['아래','내려가다'],ko:'아래로 내려가요',seam:'아래+로 · 내려가+요',bank:['위','아래','내려가다','나오다']},
+      {icon:'go_in',en:'Go inside',ans:['안','들어가다'],ko:'안으로 들어가요',seam:'안+으로 · 들어가+요',bank:['안','밖','들어가다','나오다']},
+      {icon:'come_out',en:'Come outside',ans:['밖','나오다'],ko:'밖으로 나와요',seam:'밖+으로 · 나오+아요',bank:['안','밖','나오다','올라가다']},
+    ]
   },
   {
-    id:'floors',
-    titleKo:'2층과 1층',
-    titleEn:'Up & Down',
-    goalKo:'보석 꺼내서 내려오기',
-    goalEn:'Get gem & return to 1F',
-    clusterLabel:'방향 동사 · UP / DOWN / IN / OUT',
-    rules:[
-      {
-        id:'r0',
-        tokens:[
-          {fixed:'민지가'},
-          {slot:'vMinji',kind:'verb',form:'polite',allowEmpty:true,init:null},
-        ]
-      },
-      {
-        id:'r1',
-        tokens:[
-          {fixed:'내가'},
-          {slot:'vMe',kind:'verb',form:'polite',allowEmpty:true,init:null},
-        ]
-      }
+    id:'home', ko:'집', en:'Open & Switch', icon:'open',
+    preview:'열다 · 닫다 · 켜다 · 끄다',
+    words:[
+      {ko:'문',en:'door',icon:'door',pair:'문을 열어요',pairEn:'open the door'},
+      {ko:'열다',pol:'열어요',en:'to open',icon:'open',pair:'문을 열어요',pairEn:'open the door'},
+      {ko:'닫다',pol:'닫아요',en:'to close',icon:'close',pair:'문을 닫아요',pairEn:'close the door'},
+      {ko:'불',en:'light',icon:'light',pair:'불을 켜요',pairEn:'turn on light'},
+      {ko:'켜다',pol:'켜요',en:'to turn on',icon:'turn_on',pair:'불을 켜요',pairEn:'turn on light'},
+      {ko:'끄다',pol:'꺼요',en:'to turn off',icon:'turn_off',pair:'불을 꺼요',pairEn:'turn off light'},
+      {ko:'창문',en:'window',icon:'window',pair:'창문을 열어요',pairEn:'open window'},
+      {ko:'냉장고',en:'fridge',icon:'fridge',pair:'냉장고를 열어요',pairEn:'open fridge'},
     ],
-    tray:['올라가다','내려오다','들어가다','나오다'],
-    introKo:'2층 스위치로 문을 열고 보석을 꺼내요!',
-    introEn:'Step on 2F switch, go in, come out, reunite!',
+    snaps:[
+      {icon:'open',en:'Open the door',ans:['문','열다'],ko:'문을 열어요',seam:'문+을 · 열+어요',bank:['문','불','열다','닫다']},
+      {icon:'close',en:'Close the window',ans:['창문','닫다'],ko:'창문을 닫아요',seam:'창문+을 · 닫+아요',bank:['창문','불','닫다','열다']},
+      {icon:'turn_on',en:'Turn on the light',ans:['불','켜다'],ko:'불을 켜요',seam:'불+을 · 켜+요',bank:['불','문','켜다','끄다']},
+      {icon:'turn_off',en:'Turn off the light',ans:['불','끄다'],ko:'불을 꺼요',seam:'불+을 · 끄+어요→꺼요',bank:['불','냉장고','끄다','열다']},
+    ]
   },
   {
-    id:'midnight',
-    titleKo:'밤의 간식',
-    titleEn:'Midnight Snack',
-    goalKo:'몰래 빵 먹기',
-    goalEn:'Sneak the bread',
-    clusterLabel:'반대말 짝 · ON/OFF & OPEN/CLOSE',
-    rules:[
-      {
-        id:'r0',
-        tokens:[
-          {fixed:'내가'},
-          {slot:'obj',kind:'noun',role:'obj',init:'불'},
-          {slot:'verb',kind:'verb',form:'polite',init:'켜다'},
-        ]
-      }
+    id:'food', ko:'음식', en:'Eat & Drink', icon:'rice',
+    preview:'밥 · 물 · 먹다 · 마시다',
+    words:[
+      {ko:'밥',en:'rice / meal',icon:'rice',pair:'밥을 먹어요',pairEn:'eat a meal'},
+      {ko:'먹다',pol:'먹어요',en:'to eat',icon:'eat',pair:'밥을 먹어요',pairEn:'eat a meal'},
+      {ko:'물',en:'water',icon:'water',pair:'물을 마셔요',pairEn:'drink water'},
+      {ko:'마시다',pol:'마셔요',en:'to drink',icon:'drink',pair:'물을 마셔요',pairEn:'drink water'},
+      {ko:'빵',en:'bread',icon:'bread',pair:'빵을 먹어요',pairEn:'eat bread'},
+      {ko:'커피',en:'coffee',icon:'coffee',pair:'커피를 마셔요',pairEn:'drink coffee'},
+      {ko:'만들다',pol:'만들어요',en:'to make',icon:'make',pair:'빵을 만들어요',pairEn:'make bread'},
+      {ko:'맛있다',pol:'맛있어요',en:'delicious',icon:'delicious',pair:'밥이 맛있어요',pairEn:'meal is delicious'},
     ],
-    tray:['창문','냉장고','빵','끄다','열다','닫다','먹다'],
-    introKo:'불이 켜지고 창문이 열려서 강아지가 깨어 있어요!',
-    introEn:'Turn off light & close window to hush the dog!',
+    snaps:[
+      {icon:'eat',en:'Eat rice / meal',ans:['밥','먹다'],ko:'밥을 먹어요',seam:'밥+을 · 먹+어요',bank:['밥','물','먹다','마시다']},
+      {icon:'drink',en:'Drink water',ans:['물','마시다'],ko:'물을 마셔요',seam:'물+을 · 마시+어요',bank:['물','빵','마시다','먹다']},
+      {icon:'make',en:'Make bread',ans:['빵','만들다'],ko:'빵을 만들어요',seam:'빵+을 · 만들+어요',bank:['빵','커피','만들다','마시다']},
+      {icon:'delicious',en:'Coffee is delicious',ans:['커피','맛있다'],ko:'커피가 맛있어요',seam:'커피+가 · 맛있+어요',bank:['커피','물','맛있다','만들다']},
+    ]
   },
   {
-    id:'guard',
-    titleKo:'경비의 마음',
-    titleEn:"Guard's Mind",
-    goalKo:'문 열고 나가기',
-    goalEn:'Open door & exit',
-    clusterLabel:'~고 싶어요 · WANT TO + ACTION',
-    rules:[
-      {
-        id:'r0',
-        tokens:[
-          {fixed:'경비가'},
-          {slot:'wantVerb',kind:'verb',form:'want',init:'지키다'},
-        ]
-      },
-      {
-        id:'r1',
-        tokens:[
-          {fixed:'내가'},
-          {slot:'obj',kind:'noun',role:'obj',init:'라디오'},
-          {slot:'actVerb',kind:'verb',form:'polite',init:'켜다'},
-        ]
-      }
+    id:'daily', ko:'하루', en:'Daily Verbs', icon:'run',
+    preview:'자다 · 일어나다 · 앉다 · 서다',
+    words:[
+      {ko:'자다',pol:'자요',en:'to sleep',icon:'sleep',pair:'지금 자요',pairEn:'sleep now'},
+      {ko:'일어나다',pol:'일어나요',en:'to wake up',icon:'wakeup',pair:'일찍 일어나요',pairEn:'wake up early'},
+      {ko:'앉다',pol:'앉아요',en:'to sit',icon:'sit',pair:'의자에 앉아요',pairEn:'sit on chair'},
+      {ko:'서다',pol:'서요',en:'to stand',icon:'stand',pair:'여기에 서요',pairEn:'stand here'},
+      {ko:'걷다',pol:'걸어요',en:'to walk',icon:'walk',pair:'천천히 걸어요',pairEn:'walk slowly'},
+      {ko:'뛰다',pol:'뛰어요',en:'to run',icon:'run',pair:'빨리 뛰어요',pairEn:'run fast'},
+      {ko:'보다',pol:'봐요',en:'to see / watch',icon:'see',pair:'책을 봐요',pairEn:'read a book'},
+      {ko:'듣다',pol:'들어요',en:'to listen',icon:'listen',pair:'음악을 들어요',pairEn:'listen to music'},
     ],
-    tray:['문','끄다','열다','자다','마시다'],
-    introKo:'경비가 문을 지키고 싶어요. 마음을 바꿔 봐요!',
-    introEn:'Rewrite what the guard wants (~고 싶어요)!',
+    snaps:[
+      {icon:'sleep',en:'Sleep now',ans:['지금','자다'],ko:'지금 자요',seam:'지금 · 자+요',bank:['지금','일찍','자다','일어나다']},
+      {icon:'run',en:'Run fast',ans:['빨리','뛰다'],ko:'빨리 뛰어요',seam:'빨리 · 뛰+어요',bank:['빨리','천천히','뛰다','걷다']},
+      {icon:'sit',en:'Sit on the chair',ans:['의자','앉다'],ko:'의자에 앉아요',seam:'의자+에 · 앉+아요',bank:['의자','책','앉다','서다']},
+      {icon:'listen',en:'Listen to music',ans:['음악','듣다'],ko:'음악을 들어요',seam:'음악+을 · 듣→들어요',bank:['음악','책','듣다','보다']},
+    ]
   },
   {
-    id:'sandbox',
-    titleKo:'302호 마법판',
-    titleEn:'Room 302 Sandbox',
-    goalKo:'자유 문장 놀이',
-    goalEn:'Free grammar playground',
-    clusterLabel:'자유 조합 · MIX ALL CLUSTERS',
-    rules:[
-      {
-        id:'r0',
-        tokens:[
-          {slot:'subj',kind:'noun',role:'subj',init:'고양이'},
-          {fixed:'옷을'},
-          {slot:'verb',kind:'verb',form:'polite',init:'입다'},
-        ]
-      },
-      {
-        id:'r1',
-        tokens:[
-          {fixed:'비가'},
-          {slot:'neg',kind:'mod',allowEmpty:true,init:null},
-          {fixed:'와요'},
-        ]
-      }
+    id:'grammar', ko:'문법', en:'Grammar Flip', icon:'grammar',
+    preview:'안 (not) · ~고 싶어요 · ~고',
+    words:[
+      {ko:'안',en:'not (negation)',icon:'not',pair:'안 먹어요',pairEn:"don't eat"},
+      {ko:'안 가요',en:"don't go",icon:'not',pair:'안 가요',pairEn:'안 + 가요'},
+      {ko:'자고 싶어요',en:'want to sleep',icon:'want',pair:'자고 싶어요',pairEn:'자 + 고 싶어요'},
+      {ko:'먹고 싶어요',en:'want to eat',icon:'want',pair:'먹고 싶어요',pairEn:'먹 + 고 싶어요'},
+      {ko:'가고 싶어요',en:'want to go',icon:'want',pair:'가고 싶어요',pairEn:'가 + 고 싶어요'},
+      {ko:'입고 가요',en:'wear & go',icon:'and_then',pair:'입고 가요',pairEn:'입+고 · 가요'},
+      {ko:'열고 들어가요',en:'open & go in',icon:'and_then',pair:'열고 들어가요',pairEn:'열+고 · 들어가요'},
+      {ko:'씻고 자요',en:'wash & sleep',icon:'and_then',pair:'씻고 자요',pairEn:'씻+고 · 자요'},
     ],
-    tray:['나','민지','안','개다','벗다','올라가다','내려오다','자다'],
-    introKo:'자유롭게 말을 바꿔 보세요! 고양이가 옷을 입어요!',
-    introEn:'Mix any subject, verb & 안 to play with the room!',
+    snaps:[
+      {icon:'not',en:"Don't eat",ans:['안','먹다'],ko:'안 먹어요',seam:'안 + 먹+어요',bank:['안','먹다','자다','가다']},
+      {icon:'not',en:"Don't go",ans:['안','가다'],ko:'안 가요',seam:'안 + 가+요',bank:['안','가다','열다','자다']},
+      {icon:'want',en:'Want to sleep',ans:['자다','고 싶어요'],ko:'자고 싶어요',seam:'자 + 고 싶어요',bank:['자다','먹다','고 싶어요','안']},
+      {icon:'and_then',en:'Put on & go',ans:['입다','가다'],ko:'입고 가요',seam:'입+고 · 가+요',bank:['입다','열다','가다','자다']},
+    ]
   }
 ];
 
 /* ============================================================================
-   4. GAME STATE, MORPHOLOGICAL EXECUTION & STAGE SIMULATION ENGINE
+   4. SESSION GENERATOR (Drops 12-Card Connected Rhythm: Intro → Match4 → Swipe → Pair → Snap)
    ============================================================================ */
 const S={
-  stageIdx:0,
-  cleared:{},
-  enOn:true,
-  slots:{},       // slotId -> word or null
-  tray:[],        // array of word or null
-  cursor:0,       // index into flat focusable targets list
-  held:null,      // {type:'slot'|'tray', id|idx, word, kind}
-  flashIds:new Set(),
-  infoKo:'',
-  infoEn:'',
-  st:null,        // current stage world animation state
-  tick:0,
+  unitIdx:0,
+  deck:[],
+  step:0,
+  locked:false,
+  // Interactive sub-state for Pair Pop & Cluster Snap
+  pairSel:null,
+  pairDone:new Set(),
+  snapPicked:[],
 };
 
-function makeInitialWorld(idx){
-  if(idx===0) return {
-    catBlocking:true, hasKey:false,
-    me:{x:28,y:84,tx:28,ty:84,dir:'r',pose:'idle'},
-    cat:{x:126,y:96,tx:126,ty:96,dir:'r',pose:'chase'},
-    mouse:{x:194,y:103,tx:194,ty:103,dir:'l',pose:'idle'},
-    key:{x:164,y:96,holder:null},
-    bubble:null, sparkles:0, cleared:false
-  };
-  if(idx===1) return {
-    raining:true, cloth:'muddy', wearing:false, packed:false,
-    me:{x:56,y:84,tx:56,ty:84,dir:'r',pose:'idle'},
-    suds:0, bubble:null, sparkles:0, cleared:false
-  };
-  if(idx===2) return {
-    pos:{me:'1f',minji:'1f'},
-    gemHolder:null,
-    me:{x:48,y:86,tx:48,ty:86,dir:'r',pose:'idle'},
-    minji:{x:86,y:86,tx:86,ty:86,dir:'r',pose:'idle'},
-    bubble:null, sparkles:0, cleared:false
-  };
-  if(idx===3) return {
-    lightOn:true, winOpen:true, fridgeOpen:false, breadEaten:false,
-    me:{x:36,y:84,tx:36,ty:84,dir:'r',pose:'idle'},
-    dog:{x:126,y:94,tx:126,ty:94,dir:'l',pose:'awake'},
-    bubble:null, sparkles:0, cleared:false
-  };
-  if(idx===4) return {
-    radioOn:true, guardState:'guard', doorOpen:false, exited:false,
-    me:{x:30,y:84,tx:30,ty:84,dir:'r',pose:'idle'},
-    guard:{x:172,y:84,tx:172,ty:84,dir:'l',pose:'idle'},
-    bubble:null, sparkles:0, cleared:false
-  };
-  // Stage 6 Sandbox
-  return {
-    raining:true, catShirt:true, clothState:'dry',
-    me:{x:44,y:84,tx:44,ty:84,dir:'r',pose:'idle'},
-    minji:{x:152,y:84,tx:152,ty:84,dir:'l',pose:'idle'},
-    cat:{x:102,y:96,tx:102,ty:96,dir:'r',pose:'shirt'},
-    bubble:null, sparkles:0, cleared:false
-  };
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
 }
 
-function setBubble(x,y,text,dur=135){
-  S.st.bubble={x,y,text,t:dur};
-}
-
-function loadStage(idx,silent=false){
-  S.stageIdx=idx;
-  const def=STAGE_DEFS[idx];
-  S.slots={};
-  def.rules.forEach(r=>{
-    r.tokens.forEach(tk=>{
-      if(tk.slot)S.slots[tk.slot]=tk.init;
-    });
-  });
-  S.tray=def.tray.slice();
-  S.held=null;
-  S.cursor=0;
-  S.st=makeInitialWorld(idx);
-  S.infoKo=def.introKo;
-  S.infoEn=def.introEn;
-  document.getElementById('clearBar').classList.remove('show');
-  renderUI();
-  if(!silent){
-    const firstSentence=buildRuleSentence(def.rules[0]);
-    if(firstSentence.ko)speak(firstSentence.ko);
-  }
-}
-
-function buildRuleSentence(rule){
-  const parts=[];
-  const seams=[];
-  for(const tk of rule.tokens){
-    if(tk.fixed){
-      parts.push(tk.fixed);
-      seams.push(tk.fixed);
-    }else{
-      const w=S.slots[tk.slot];
-      if(!w)continue;
-      if(tk.role==='subj'){
-        const sp=subjectParticle(w);
-        parts.push(sp.base+sp.part);
-        seams.push(sp.fused?'나+가→내가':(sp.base+'+'+sp.part));
-      }else if(tk.role==='obj'){
-        const p=objectParticle(w);
-        parts.push(w+p);
-        seams.push(w+'+'+p);
-      }else if(tk.kind==='verb'){
-        const conj=conjugate(w,tk.form);
-        parts.push(conj);
-        const info=WORDS[w];
-        seams.push(tk.form==='want'?(w.slice(0,-1)+'+고 싶어요'):(info?info.seam:conj));
-      }else{
-        parts.push(w);
-        seams.push(w);
-      }
-    }
-  }
-  return {ko:parts.join(' '),seam:seams.join(' · ')};
-}
-
-function triggerClear(msgKo='★ 성공했어요!'){
-  if(S.st.cleared)return;
-  S.st.cleared=true;
-  S.st.sparkles=120;
-  S.cleared[STAGE_DEFS[S.stageIdx].id]=true;
-  sfx('clear');
-  const cb=document.getElementById('clearBar');
-  document.getElementById('clearMsg').textContent=msgKo;
-  document.getElementById('clearNext').textContent=S.stageIdx<STAGE_DEFS.length-1?'다음 STAGE ▶':'자유놀이 ★';
-  cb.classList.add('show');
-  renderTopBar();
-}
-
-function executeRule(ruleIdx,flashSlotIds=[]){
-  const def=STAGE_DEFS[S.stageIdx];
-  const rule=def.rules[ruleIdx];
-  const sent=buildRuleSentence(rule);
-  S.flashIds=new Set(flashSlotIds);
-  setTimeout(()=>{S.flashIds.clear();renderBoard()},380);
-
-  if(sent.ko)speak(sent.ko);
-
-  const st=S.st;
-  let enOut='';
-
-  // ---------------- STAGE 1: 고양이와 쥐 (이/가 vs 을/를) ----------------
-  if(def.id==='catmouse'){
-    const subj=S.slots.subj, obj=S.slots.obj, verb=S.slots.verb;
-    const sEn=WORDS[subj]?.en||subj, oEn=WORDS[obj]?.en||obj, vEn=WORDS[verb]?.en||verb;
-    enOut=sEn+' '+vEn+'s '+oEn;
-
-    if(subj==='열쇠'){
-      sfx('bonk');
-      setBubble(st.key.x,st.key.y-10,'달그락?');
-      enOut='A key cannot '+vEn+' anyone!';
-    }else if(subj==='쥐'&&obj==='고양이'&&verb==='쫓다'){
-      sfx('drop');
-      st.catBlocking=false;
-      st.mouse.tx=138;st.mouse.dir='l';st.mouse.pose='fierce';
-      st.cat.tx=196;st.cat.ty=42;st.cat.dir='l';st.cat.pose='scared';
-      setBubble(196,26,'야옹!!');
-      enOut='Mouse chases cat up onto the shelf!';
-    }else if(subj==='고양이'&&obj==='쥐'&&verb==='쫓다'){
-      sfx('bonk');
-      st.catBlocking=true;
-      st.cat.tx=126;st.cat.ty=96;st.cat.dir='r';st.cat.pose='chase';
-      st.mouse.tx=198;st.mouse.dir='l';st.mouse.pose='idle';
-      setBubble(136,80,'야옹!');
-      enOut='Cat chases mouse & blocks the key!';
-    }else if(subj==='나'&&obj==='열쇠'&&verb==='잡다'){
-      if(st.catBlocking){
-        sfx('bonk');
-        st.me.tx=88;st.me.dir='r';
-        setTimeout(()=>{if(S.stageIdx===0&&S.st===st)st.me.tx=32},450);
-        setBubble(st.cat.x,st.cat.y-12,'야옹! 못 지나가!');
-        enOut='Blocked! Cat is guarding the key!';
-      }else{
-        st.hasKey=true;
-        st.me.tx=148;st.me.dir='r';st.me.pose='cheer';
-        st.key.holder='me';
-        setBubble(154,66,'열쇠 잡았다!');
-        enOut='You grabbed the key!';
-        triggerClear('★ 열쇠를 잡았어요!');
-      }
-    }else if(subj==='고양이'&&obj==='열쇠'&&verb==='잡다'){
-      sfx('bonk');
-      st.catBlocking=true;
-      st.cat.tx=154;st.cat.ty=94;st.cat.pose='idle';
-      setBubble(160,78,'내 거야!');
-      enOut='Cat pounces on the key!';
-    }else if(subj==='쥐'&&obj==='열쇠'&&verb==='잡다'){
-      sfx('bonk');
-      st.mouse.tx=st.catBlocking?188:172;
-      setBubble(172,88,st.catBlocking?'무서워!':'무거워!');
-      enOut=st.catBlocking?'Too scared of cat!':'Too heavy for tiny mouse!';
-    }else if(subj==='고양이'&&obj==='나'&&verb==='쫓다'){
-      sfx('bonk');
-      st.cat.tx=72;st.cat.ty=96;st.cat.dir='l';st.cat.pose='chase';
-      st.me.tx=14;st.me.dir='l';
-      setBubble(24,68,'으악!');
-      enOut='Yikes! The cat chases you!';
-    }else if(subj==='나'&&obj==='고양이'&&verb==='쫓다'){
-      sfx('bonk');
-      st.me.tx=84;st.me.dir='r';
-      setTimeout(()=>{if(S.stageIdx===0&&S.st===st)st.me.tx=36},500);
-      setBubble(st.cat.x,st.cat.y-12,'흥!');
-      enOut='Cat ignores you! Who scares cats?';
-    }else if(subj==='쥐'&&obj==='나'&&verb==='쫓다'){
-      sfx('bonk');
-      st.mouse.tx=96;st.mouse.dir='l';st.mouse.pose='fierce';
-      st.me.tx=16;
-      setBubble(24,68,'깜짝야!');
-      enOut='The mouse chases you!';
-    }else{
-      sfx('blip');
-      setBubble(110,76,'?');
-    }
-  }
-
-  // ---------------- STAGE 2: 비 오는 빨래 (옷 Verb Cluster + 안) ----------------
-  else if(def.id==='laundry'){
-    const isNeg=S.slots.neg==='안';
-    const verb=S.slots.verb;
-    if(ruleIdx===0){
-      st.raining=!isNeg;
-      if(!st.raining){
-        sfx('drop');
-        setBubble(188,36,'해가 떴어요!');
-        enOut='It does NOT rain — sunny sky!';
-        // If shirt was already hanging wet on line, sun dries it right now!
-        if(st.cloth==='hang_wet'){
-          st.cloth='hang_dry';
-          st.sparkles=45;
-          setTimeout(()=>{
-            if(S.stageIdx===1&&S.st===st){
-              setBubble(126,46,'말랐어요!');
-              speak('옷이 말랐어요!');
-            }
-          },650);
-        }
-      }else{
-        sfx('splash');
-        setBubble(188,36,'비가 와요!');
-        enOut='It starts raining again!';
-        if(st.cloth==='hang_dry'){st.cloth='hang_wet'}
-      }
-    }else{
-      if(verb==='보다'){
-        st.me.tx=56;st.me.dir='r';st.me.pose='idle';
-        setBubble(64,66,st.cloth==='muddy'?'더러워요!':st.cloth==='wet'?'젖었어요!':'깨끗해요!');
-        enOut='I look at the clothes.';
-      }else if(verb==='빨다'){
-        if(st.wearing){
-          sfx('bonk');
-          st.me.tx=94;
-          setBubble(96,64,'입고 있어요!');
-          enOut='Take it off (벗다) before washing!';
-        }else{
-          sfx('splash');
-          st.me.tx=76;st.me.dir='r';st.suds=60;
-          st.cloth='wet';
-          setBubble(98,66,'뽀득뽀득!');
-          enOut='Washed clean in tub! (Still wet)';
-        }
-      }else if(verb==='널다'){
-        if(st.wearing){
-          sfx('bonk');
-          setBubble(st.me.x,64,'먼저 벗어요!');
-          enOut='Take it off (벗다) first!';
-        }else if(st.cloth==='muddy'){
-          sfx('bonk');
-          st.me.tx=120;
-          setBubble(122,64,'아직 더러워요!');
-          enOut='Still muddy! Wash (빨다) first!';
-        }else if(st.raining){
-          sfx('splash');
-          st.me.tx=120;st.cloth='hang_wet';
-          setBubble(128,46,'비에 젖어요!');
-          enOut='Rain drenches it! Stop rain with 안!';
-        }else{
-          sfx('drop');
-          st.me.tx=120;st.cloth='hang_dry';st.sparkles=45;
-          setBubble(128,46,'말랐어요!');
-          enOut='Sunny breeze dried the clothes crisp!';
-        }
-      }else if(verb==='입다'){
-        st.me.tx=66;st.me.dir='r';
-        st.wearing=true;
-        if(st.cloth==='muddy'||st.cloth==='wet'||st.cloth==='hang_wet'){
-          sfx('bonk');
-          setBubble(72,64,st.cloth==='muddy'?'으악! 진흙!':'으악! 축축해!');
-          enOut='Ew! Wearing messy/wet clothes! Use 벗다!';
-        }else{
-          sfx('drop');
-          st.me.pose='cheer';
-          setBubble(72,64,'깔끔해! 개야지!');
-          enOut='Fresh! Take off (벗다) & fold (개다) to pack!';
-        }
-      }else if(verb==='벗다'){
-        if(st.wearing){
-          sfx('drop');
-          st.wearing=false;st.me.pose='idle';
-          if(st.cloth==='hang_dry')st.cloth='dry';
-          setBubble(72,64,'벗었어요!');
-          enOut='Took the shirt off cleanly!';
-        }else{
-          sfx('blip');
-          setBubble(72,64,'이미 벗었어요!');
-          enOut='Already wearing undershirt!';
-        }
-      }else if(verb==='개다'){
-        if(st.wearing){
-          sfx('bonk');
-          setBubble(st.me.x,64,'입고 있어요!');
-          enOut='Take it off (벗다) to fold it!';
-        }else if(st.cloth==='muddy'){
-          sfx('bonk');
-          setBubble(158,64,'아직 더러워요!');
-          enOut='Too muddy to fold! Wash (빨다) first!';
-        }else if(st.cloth==='wet'||st.cloth==='hang_wet'){
-          sfx('bonk');
-          setBubble(158,64,'아직 젖었어요!');
-          enOut='Too wet to fold! Hang dry (널다) in sun!';
-        }else{
-          st.cloth='folded';st.packed=true;
-          st.me.tx=176;st.me.dir='r';st.me.pose='cheer';
-          setBubble(184,64,'착착! 깔끔!');
-          enOut='Folded crisp & packed into the suitcase!';
-          triggerClear('★ 깨끗하게 갰어요!');
-        }
-      }
-    }
-  }
-
-  // ---------------- STAGE 3: 2층과 1층 (올라가다/내려오다/들어가다/나오다) ----------------
-  else if(def.id==='floors'){
-    const who=ruleIdx===0?'minji':'me';
-    const other=who==='me'?'minji':'me';
-    const verb=ruleIdx===0?S.slots.vMinji:S.slots.vMe;
-    const actor=st[who];
-    const doorOpen=()=>st.pos.me==='2f'||st.pos.minji==='2f';
-
-    if(!verb){enOut='Pick a motion verb!';}
-    else if(verb==='올라가다'){
-      if(st.pos[who]==='1f'){
-        sfx('door');
-        st.pos[who]='2f';
-        actor.tx=who==='me'?112:134;actor.ty=28;actor.dir='r';
-        setBubble(actor.tx+12,18,'문이 열렸어요!');
-        enOut=(who==='me'?'I go':'Minji goes')+' UP to 2F — vault opens!';
-      }else if(st.pos[who]==='2f'){
-        sfx('blip');setBubble(actor.tx+12,18,'이미 2층!');
-        enOut='Already upstairs on 2F!';
-      }else{
-        sfx('bonk');setBubble(actor.tx+12,72,'먼저 나와요!');
-        enOut='Come out (나오다) of the vault first!';
-      }
-    }else if(verb==='내려오다'){
-      if(st.pos[who]==='2f'){
-        sfx('door');
-        st.pos[who]='1f';
-        actor.tx=who==='me'?48:84;actor.ty=86;actor.dir='l';
-        const trapped=st.pos[other]==='vault'&&!doorOpen();
-        setBubble(actor.tx+12,72,trapped?'어? 문 닫혔다!':'1층 도착!');
-        enOut=trapped?'Oops! Vault closed with partner inside!':(who==='me'?'I come':'Minji comes')+' DOWN to 1F!';
-      }else{
-        sfx('blip');setBubble(actor.tx+12,72,'이미 1층!');
-        enOut='Already downstairs on 1F!';
-      }
-    }else if(verb==='들어가다'){
-      if(st.pos[who]==='1f'){
-        if(doorOpen()){
-          sfx('drop');
-          st.pos[who]='vault';
-          actor.tx=198;actor.ty=86;actor.dir='r';
-          if(!st.gemHolder){st.gemHolder=who;st.sparkles=45;setBubble(204,72,'보석 찾았다!')}
-          else setBubble(204,72,'들어왔어요!');
-          enOut=(who==='me'?'I go IN & grab':'Minji goes IN & grabs')+' the gem!';
-        }else{
-          sfx('bonk');
-          actor.tx=146;
-          setTimeout(()=>{if(S.stageIdx===2&&S.st===st&&st.pos[who]==='1f')actor.tx=who==='me'?48:84},420);
-          setBubble(168,70,'문이 잠겼어요!');
-          enOut='Locked! Someone must go UP (올라가다) first!';
-        }
-      }else if(st.pos[who]==='2f'){
-        sfx('bonk');setBubble(actor.tx+12,18,'1층에 있어요!');
-        enOut='Vault is on 1F — come down first!';
-      }else{
-        sfx('blip');setBubble(actor.tx+12,72,'이미 안이에요!');
-        enOut='Already inside the vault!';
-      }
-    }else if(verb==='나오다'){
-      if(st.pos[who]==='vault'){
-        if(doorOpen()){
-          sfx('drop');
-          st.pos[who]='1f';
-          actor.tx=who==='me'?48:84;actor.ty=86;actor.dir='l';
-          setBubble(actor.tx+12,72,'나왔어요!');
-          enOut=(who==='me'?'I come':'Minji comes')+' OUT with the gem!';
-        }else{
-          sfx('bonk');
-          setBubble(204,70,'열어 줘요!');
-          enOut='Trapped! Send partner UP (올라가다) to open!';
-        }
-      }else{
-        sfx('blip');setBubble(actor.tx+12,st.pos[who]==='2f'?18:72,'이미 밖이에요!');
-        enOut='Already outside the vault!';
-      }
-    }
-    // Check stage 3 clear: gem obtained & both reunited safely on 1F!
-    if(st.gemHolder&&st.pos.me==='1f'&&st.pos.minji==='1f'){
-      st.me.pose='cheer';st.minji.pose='cheer';
-      triggerClear('★ 보석을 꺼냈어요!');
-    }
-  }
-
-  // ---------------- STAGE 4: 밤의 간식 (켜다/끄다, 열다/닫다, 먹다) ----------------
-  else if(def.id==='midnight'){
-    const obj=S.slots.obj, verb=S.slots.verb;
-    const syncDog=()=>{
-      if(!st.lightOn&&!st.winOpen){
-        if(st.dog.pose!=='sleep'){
-          st.dog.pose='sleep';
-          setBubble(st.dog.x,st.dog.y-10,'Zzz...');
-          setTimeout(()=>{if(S.stageIdx===3&&S.st===st&&st.dog.pose==='sleep')speak('강아지가 잤어요!')},850);
-        }
-      }else{
-        st.dog.pose='awake';
-      }
-    };
-    if(obj==='불'&&(verb==='켜다'||verb==='끄다')){
-      st.lightOn=(verb==='켜다');
-      sfx(st.lightOn?'blip':'door');
-      st.me.tx=54;st.me.dir='r';
-      setBubble(96,26,st.lightOn?'환해요!':'어두워요!');
-      enOut=st.lightOn?'Light turned ON — bright!':'Light turned OFF — dark & cozy!';
-      syncDog();
-    }else if(obj==='창문'&&(verb==='열다'||verb==='닫다')){
-      st.winOpen=(verb==='열다');
-      sfx('door');
-      st.me.tx=72;st.me.dir='r';
-      setBubble(74,48,st.winOpen?'바람 쌩쌩!':'조용해요!');
-      enOut=st.winOpen?'Window opened — breezy!':'Window closed — quiet!';
-      syncDog();
-    }else if(obj==='냉장고'&&(verb==='열다'||verb==='닫다')){
-      if(verb==='열다'){
-        if(st.dog.pose!=='sleep'){
-          sfx('bark');
-          st.me.tx=96;st.dog.pose='bark';
-          setTimeout(()=>{if(S.stageIdx===3&&S.st===st){st.me.tx=36;if(st.dog.pose==='bark')st.dog.pose='awake'}},550);
-          setBubble(st.dog.x,st.dog.y-14,'멍멍!!');
-          enOut='Dog spots you! Turn off light & close window!';
-        }else{
-          sfx('door');
-          st.fridgeOpen=true;st.me.tx=170;st.me.dir='r';
-          setBubble(194,54,'빵이 있어요!');
-          enOut='Fridge quietly opened — bread inside!';
-        }
-      }else{
-        sfx('door');st.fridgeOpen=false;enOut='Closed the fridge.';
-      }
-    }else if(obj==='빵'&&verb==='먹다'){
-      if(!st.fridgeOpen){
-        sfx('bonk');setBubble(190,64,'냉장고 안에!');
-        enOut='Open the fridge (냉장고를 열다) first!';
-      }else{
-        st.breadEaten=true;st.me.tx=174;st.me.pose='cheer';
-        setBubble(178,64,'냠냠! 맛있어!');
-        enOut='Yum! Midnight bread eaten quietly!';
-        triggerClear('★ 빵을 맛있게 먹었어요!');
-      }
-    }else{
-      // Hilarious wrong Korean verb-object collocation!
-      sfx('bonk');
-      const hint=obj==='불'?'불은 켜다/끄다!':obj==='빵'?'빵은 먹다!':'창문/냉장고는 열다/닫다!';
-      setBubble(st.me.x+10,64,hint);
-      enOut='Weird pair! '+hint;
-    }
-  }
-
-  // ---------------- STAGE 5: 경비의 마음 (~고 싶어요 + Action) ----------------
-  else if(def.id==='guard'){
-    const wv=S.slots.wantVerb, obj=S.slots.obj, av=S.slots.actVerb;
-    const applyGuardMind=()=>{
-      if(wv==='자다'){
-        if(st.radioOn){
-          sfx('bonk');
-          st.guardState='annoyed';
-          st.guard.tx=96;st.guard.dir='l';st.guard.pose='idle';
-          setTimeout(()=>{
-            if(S.stageIdx===4&&S.st===st&&st.radioOn){st.guard.tx=172;st.guardState='guard'}
-          },900);
-          setBubble(100,66,'시끄러워요!');
-          return 'Too loud to sleep! Turn off the radio!';
-        }else{
-          sfx('drop');
-          st.guardState='sleep';
-          st.guard.tx=94;st.guard.ty=76;st.guard.pose='sleep';
-          setBubble(106,72,'Zzz...');
-          return 'Guard falls fast asleep on the bench!';
-        }
-      }else if(wv==='마시다'){
-        sfx('bonk');
-        st.guardState='coffee';
-        st.guard.tx=146;st.guard.dir='l';st.guard.pose='coffee';
-        setTimeout(()=>{
-          if(S.stageIdx===4&&S.st===st&&S.slots.wantVerb==='마시다'){
-            st.guard.tx=172;st.guard.pose='idle';st.guardState='guard';
-          }
-        },1100);
-        setBubble(142,64,'커피가 없어요!');
-        return 'Coffee machine is empty! Try making him sleep!';
-      }else if(wv==='지키다'){
-        st.guardState='guard';
-        st.guard.tx=172;st.guard.ty=84;st.guard.dir='l';st.guard.pose='idle';
-        setBubble(172,64,'지킬 거야!');
-        return 'Guard wants to guard the door.';
-      }else{
-        sfx('blip');
-        st.guardState='guard';
-        st.guard.tx=172;st.guard.ty=84;st.guard.pose='idle';
-        setBubble(172,64,'음...?');
-        return 'Guard wants to '+(WORDS[wv]?.en||wv)+'... still by the door!';
-      }
-    };
-
-    if(ruleIdx===0){
-      enOut=applyGuardMind();
-    }else{
-      if(obj==='라디오'&&(av==='끄다'||av==='켜다')){
-        st.radioOn=(av==='켜다');
-        sfx(st.radioOn?'blip':'door');
-        st.me.tx=46;st.me.dir='r';
-        setBubble(56,66,st.radioOn?'♪ 시끌시끌!':'조용해졌어요!');
-        enOut=st.radioOn?'Radio turned ON!':'Radio turned OFF — peaceful silence!';
-        if(wv==='자다'){
-          setTimeout(()=>{if(S.stageIdx===4&&S.st===st)applyGuardMind()},420);
-        }
-      }else if(obj==='문'&&av==='열다'){
-        if(st.guardState!=='sleep'){
-          sfx('bonk');
-          st.me.tx=142;st.me.dir='r';
-          setTimeout(()=>{if(S.stageIdx===4&&S.st===st)st.me.tx=30},480);
-          setBubble(172,64,'안 돼요!');
-          enOut='Guard blocks the door! Make him sleep (~고 싶어요)!';
-        }else{
-          st.doorOpen=true;st.exited=true;
-          st.me.tx=202;st.me.dir='r';st.me.pose='cheer';
-          setBubble(202,64,'나가요!');
-          enOut='Snuck right past the sleeping guard!';
-          triggerClear('★ 문을 열고 나갔어요!');
-        }
-      }else{
-        sfx('bonk');
-        setBubble(st.me.x+14,64,'이상한 조합!');
-        enOut='Try turning off 라디오 or opening 문!';
-      }
-    }
-  }
-
-  // ---------------- STAGE 6: 302호 마법판 (Free Sandbox!) ----------------
-  else if(def.id==='sandbox'){
-    if(ruleIdx===1){
-      st.raining=(S.slots.neg!=='안');
-      sfx(st.raining?'splash':'drop');
-      setBubble(194,30,st.raining?'비가 와요!':'해가 떴어요!');
-      enOut=st.raining?'Rain falls over Room 302!':'Rain stops — sunny sky!';
-    }else{
-      const subj=S.slots.subj, verb=S.slots.verb;
-      const actor=subj==='고양이'?st.cat:(subj==='민지'?st.minji:st.me);
-      if(verb==='입다'){
-        sfx('drop');
-        if(subj==='고양이'){st.catShirt=true;st.cat.pose='shirt';setBubble(st.cat.x,st.cat.y-12,'야옹! 멋져!')}
-        else{actor.pose='cheer';setBubble(actor.x,actor.y-14,'옷 입었어요!')}
-        enOut=(WORDS[subj]?.en||subj)+' wears the clothes!';
-      }else if(verb==='벗다'){
-        sfx('blip');
-        if(subj==='고양이'){st.catShirt=false;st.cat.pose='idle';setBubble(st.cat.x,st.cat.y-12,'시원해!')}
-        else{actor.pose='idle';setBubble(actor.x,actor.y-14,'벗었어요!')}
-        enOut=(WORDS[subj]?.en||subj)+' takes off the clothes!';
-      }else if(verb==='개다'){
-        sfx('drop');st.clothState='folded';st.sparkles=35;
-        setBubble(actor.x,actor.y-14,'착착 개기!');
-        enOut=(WORDS[subj]?.en||subj)+' folds the clothes neatly!';
-      }else if(verb==='올라가다'){
-        sfx('door');
-        actor.ty=subj==='고양이'?40:28;
-        setBubble(actor.x,14,'2층으로!');
-        enOut=(WORDS[subj]?.en||subj)+' goes UP to the loft!';
-      }else if(verb==='내려오다'){
-        sfx('door');
-        actor.ty=subj==='고양이'?96:84;
-        setBubble(actor.x,68,'1층으로!');
-        enOut=(WORDS[subj]?.en||subj)+' comes DOWN to 1F!';
-      }else if(verb==='자다'){
-        sfx('blip');
-        actor.pose='sleep';
-        setBubble(actor.x,actor.y-10,'Zzz...');
-        enOut=(WORDS[subj]?.en||subj)+' curls up for a nap!';
-      }
-    }
-  }
-
-  S.infoKo=sent.seam;
-  S.infoEn=enOut;
-  renderBoard();
-}
-
-/* ============================================================================
-   5. BOARD UI, CURSOR NAVIGATION & PICK/SWAP INTERACTION
-   ============================================================================ */
-function getFocusables(){
-  const def=STAGE_DEFS[S.stageIdx];
-  const list=[];
-  def.rules.forEach((r,ri)=>{
-    r.tokens.forEach(tk=>{
-      if(tk.slot){
-        list.push({type:'slot',ruleIdx:ri,slot:tk.slot,kind:tk.kind,role:tk.role||null,form:tk.form||'polite',allowEmpty:!!tk.allowEmpty});
-      }
-    });
-  });
-  S.tray.forEach((w,ti)=>{
-    const kind=w?(WORDS[w]?.kind||'noun'):'any';
-    list.push({type:'tray',trayIdx:ti,kind});
-  });
-  return list;
-}
-
-function getWordAt(item){
-  return item.type==='slot'?S.slots[item.slot]:S.tray[item.trayIdx];
-}
-
-function isCompatible(held,target){
-  if(!held||!target)return false;
-  // Same spot? Not a swap target
-  if(held.type===target.type&&((held.type==='slot'&&held.slot===target.slot)||(held.type==='tray'&&held.trayIdx===target.trayIdx)))return false;
-  const tw=getWordAt(target);
-  if(target.type==='slot'){
-    if(target.kind!==held.kind)return false;
-    // If held came from a non-empty-allowed slot and target is empty, disallow leaving a required slot empty
-    if(!tw&&held.type==='slot'&&!held.allowEmpty)return false;
-    return true;
-  }else{
-    // Target is a tray cell!
-    if(!tw){
-      // Empty tray cell accepts any tile from an allowEmpty slot (e.g., pulling 안 back out to tray!)
-      return held.type==='slot'&&held.allowEmpty;
-    }
-    const tKind=WORDS[tw]?.kind;
-    if(tKind!==held.kind)return false;
-    return true;
-  }
-}
-
-function updateFocusInfo(){
-  const list=getFocusables();
-  if(!list.length)return;
-  S.cursor=Math.max(0,Math.min(list.length-1,S.cursor));
-  const cur=list[S.cursor];
-  const w=getWordAt(cur);
-  if(S.held){
-    const hw=WORDS[S.held.word];
-    S.infoKo='['+S.held.word+'] 바꿀 칸 선택 (A)';
-    S.infoEn='Holding "'+S.held.word+'" ('+(hw?hw.en:'')+') → pick slot';
-  }else if(w&&WORDS[w]){
-    const info=WORDS[w];
-    const kindLbl=info.kind==='noun'?'명사 · Noun':info.kind==='verb'?'동사 · Verb':'문법 · Grammar';
-    S.infoKo=w+(info.kind==='verb'?' ('+info.polite+')':'')+' — '+info.en;
-    S.infoEn=kindLbl;
-  }else{
-    S.infoKo='빈 칸 · Empty slot';
-    S.infoEn='Drop a matching word here';
-  }
-  document.getElementById('infoKo').textContent=S.infoKo;
-  document.getElementById('infoEn').textContent=S.infoEn;
-}
-
-function activateTarget(item){
-  // If stage clear ribbon is open and user presses A on hardware button, advance!
-  const list=getFocusables();
-  if(!item)item=list[S.cursor];
-  if(!item)return;
-
-  if(!S.held){
-    const w=getWordAt(item);
-    if(!w){
-      // Tapping an empty slot while holding nothing: if there's a matching tile in tray (e.g. 안!), auto-highlight it or beep!
-      sfx('blip');return;
-    }
-    const kind=WORDS[w]?.kind||'noun';
-    S.held={type:item.type,slot:item.slot,trayIdx:item.trayIdx,ruleIdx:item.ruleIdx,allowEmpty:item.allowEmpty,word:w,kind};
-    sfx('pick');
-    speak(w);
-    updateFocusInfo();
-    renderBoard();
-    return;
-  }
-
-  // Pressing the exact same held tile a second time:
-  // If there is ONLY ONE compatible rule slot, auto-drop into it for effortless 1-thumb flow!
-  const same=(S.held.type===item.type&&((item.type==='slot'&&S.held.slot===item.slot)||(item.type==='tray'&&S.held.trayIdx===item.trayIdx)));
-  if(same){
-    if(S.held.type==='tray'){
-      const validSlots=list.filter(t=>t.type==='slot'&&isCompatible(S.held,t));
-      if(validSlots.length===1){
-        performSwap(S.held,validSlots[0]);
-        return;
-      }
-    }else if(S.held.type==='slot'&&S.held.allowEmpty){
-      const emptyTray=list.find(t=>t.type==='tray'&&!getWordAt(t));
-      if(emptyTray){
-        performSwap(S.held,emptyTray);
-        return;
-      }
-    }
-    S.held=null;sfx('cancel');updateFocusInfo();renderBoard();
-    return;
-  }
-
-  if(isCompatible(S.held,item)){
-    performSwap(S.held,item);
-  }else{
-    // If user tapped another non-empty tile of a DIFFERENT kind, smoothly switch pickup to that tile!
-    const w=getWordAt(item);
-    if(w&&WORDS[w]){
-      S.held={type:item.type,slot:item.slot,trayIdx:item.trayIdx,ruleIdx:item.ruleIdx,allowEmpty:item.allowEmpty,word:w,kind:WORDS[w].kind};
-      sfx('pick');speak(w);updateFocusInfo();renderBoard();
-    }else{
-      sfx('bonk');
-    }
-  }
-}
-
-function performSwap(a,b){
-  const wa=getWordAt(a), wb=getWordAt(b);
-  if(a.type==='slot')S.slots[a.slot]=wb; else S.tray[a.trayIdx]=wb;
-  if(b.type==='slot')S.slots[b.slot]=wa; else S.tray[b.trayIdx]=wa;
-  S.held=null;
-  sfx('drop');
-
-  // Determine which rule(s) changed and execute immediately!
-  const changedRules=new Set();
-  const flashed=[];
-  if(a.type==='slot'){changedRules.add(a.ruleIdx);flashed.push(a.slot)}
-  if(b.type==='slot'){changedRules.add(b.ruleIdx);flashed.push(b.slot)}
-  if(changedRules.size===0)changedRules.add(0);
-  renderBoard();
-  for(const ri of changedRules){
-    executeRule(ri,flashed);
-  }
-}
-
-function moveCursor(dir){
-  const list=getFocusables();
-  if(!list.length)return;
-  const def=STAGE_DEFS[S.stageIdx];
-  // Build visual rows of focusable indices so Up/Down jumps cleanly between Rule rows and Tray!
-  const rows=[];
-  let idx=0;
-  def.rules.forEach(r=>{
-    const row=[];
-    r.tokens.forEach(tk=>{if(tk.slot)row.push(idx++)});
-    if(row.length)rows.push(row);
-  });
-  const trayRow=[];
-  for(let i=0;i<S.tray.length;i++)trayRow.push(idx++);
-  if(trayRow.length)rows.push(trayRow);
-
-  let rIdx=0, cIdx=0;
-  for(let r=0;r<rows.length;r++){
-    const c=rows[r].indexOf(S.cursor);
-    if(c>=0){rIdx=r;cIdx=c;break}
-  }
-  if(dir==='left')cIdx=(cIdx-1+rows[rIdx].length)%rows[rIdx].length;
-  else if(dir==='right')cIdx=(cIdx+1)%rows[rIdx].length;
-  else if(dir==='up'){
-    rIdx=(rIdx-1+rows.length)%rows.length;
-    cIdx=Math.min(cIdx,rows[rIdx].length-1);
-  }else if(dir==='down'){
-    rIdx=(rIdx+1)%rows.length;
-    cIdx=Math.min(cIdx,rows[rIdx].length-1);
-  }
-  S.cursor=rows[rIdx][cIdx];
-  sfx('blip');
-  updateFocusInfo();
-  renderBoard();
-}
-
-function renderTopBar(){
-  const def=STAGE_DEFS[S.stageIdx];
-  const n=(S.stageIdx+1)+'/'+STAGE_DEFS.length;
-  document.getElementById('btnStages').textContent='Stages · '+n;
-  document.getElementById('btnEn').textContent='EN: '+(S.enOn?'On':'Off');
-  document.getElementById('handheld').classList.toggle('en-off',!S.enOn);
-  document.getElementById('stNum').textContent=n;
-  document.getElementById('stTitle').textContent=def.titleKo;
-  const goalEl=document.getElementById('stGoal');
-  const solved=!!S.cleared[def.id];
-  goalEl.classList.toggle('done',solved);
-  goalEl.innerHTML=(solved?'★ ':'')+def.goalKo+'<span class="goal-en"> · '+def.goalEn+'</span>';
-}
-
-function renderBoard(){
-  const def=STAGE_DEFS[S.stageIdx];
-  const list=getFocusables();
-  const rulesEl=document.getElementById('rulesEl');
-  const trayEl=document.getElementById('trayEl');
-  document.getElementById('trayLabel').textContent=def.clusterLabel;
-  document.getElementById('trayHint').textContent=S.held?'Pick slot · B cancel':'A/Tap: Swap';
-
-  let fi=0;
-  let rulesHtml='';
-  def.rules.forEach((r,ri)=>{
-    let toks='';
-    r.tokens.forEach(tk=>{
-      if(tk.fixed){
-        toks+='<span class="tok-fixed" lang="ko">'+tk.fixed+'</span>';
-      }else{
-        const myIdx=fi++;
-        const item=list[myIdx];
-        const w=S.slots[tk.slot];
-        const isCur=(S.cursor===myIdx);
-        const isHeld=(S.held&&S.held.type==='slot'&&S.held.slot===tk.slot);
-        const isComp=isCompatible(S.held,item);
-        const isFl=S.flashIds.has(tk.slot);
-
-        let dispKo='···', dispEn='', partHtml='';
-        if(w){
-          if(tk.role==='subj'){
-            const sp=subjectParticle(w);
-            dispKo=sp.fused?sp.base+sp.part:sp.base;
-            dispEn=WORDS[w]?.en||'';
-            if(!sp.fused)partHtml='<span class="tok-part'+(isFl?' flash':'')+'" lang="ko">'+sp.part+'</span>';
-          }else if(tk.role==='obj'){
-            dispKo=w;
-            dispEn=WORDS[w]?.en||'';
-            partHtml='<span class="tok-part'+(isFl?' flash':'')+'" lang="ko">'+objectParticle(w)+'</span>';
-          }else if(tk.kind==='verb'){
-            dispKo=conjugate(w,tk.form);
-            dispEn=(tk.form==='want'?'want ':'')+(WORDS[w]?.en||'');
-          }else{
-            dispKo=w;dispEn=WORDS[w]?.en||'';
-          }
-        }
-        const cls=['tile',!w?'empty-slot':'',isCur?'cur':'',isHeld?'held':'',isComp?'compat':'',isFl?'flash':''].filter(Boolean).join(' ');
-        toks+='<button type="button" class="'+cls+'" data-fi="'+myIdx+'" data-kind="'+tk.kind+'">'+
-              '<span class="t-ko" lang="ko">'+dispKo+'</span>'+
-              (dispEn?'<span class="t-en">'+dispEn+'</span>':'')+
-              '</button>'+partHtml;
-      }
-    });
-    rulesHtml+='<div class="rule-row"><div class="rule-tokens">'+toks+'</div>'+
-               '<button type="button" class="rule-play" data-run="'+ri+'" aria-label="Play sentence"><img src="art/dmg-spk.png?v=1" alt=""></button></div>';
-  });
-  rulesEl.innerHTML=rulesHtml;
-
-  let trayHtml='';
-  S.tray.forEach((w,ti)=>{
-    const myIdx=fi++;
-    const item=list[myIdx];
-    const isCur=(S.cursor===myIdx);
-    const isHeld=(S.held&&S.held.type==='tray'&&S.held.trayIdx===ti);
-    const isComp=isCompatible(S.held,item);
-    const info=w?WORDS[w]:null;
-    const cls=['tile',!w?'empty-slot':'',isCur?'cur':'',isHeld?'held':'',isComp?'compat':''].filter(Boolean).join(' ');
-    trayHtml+='<button type="button" class="'+cls+'" data-fi="'+myIdx+'" data-kind="'+(info?info.kind:'mod')+'">'+
-              '<span class="t-ko" lang="ko">'+(w||'···')+'</span>'+
-              (info?'<span class="t-en">'+info.en+'</span>':'')+
-              '</button>';
-  });
-  trayEl.innerHTML=trayHtml;
-
-  document.getElementById('infoKo').textContent=S.infoKo;
-  document.getElementById('infoEn').textContent=S.infoEn;
-}
-
-function renderUI(){
-  renderTopBar();
-  renderBoard();
-}
-
-/* ============================================================================
-   6. 4-SHADE GAME BOY DMG LIVE PIXEL DIORAMA RENDERER (240 x 126, 60 FPS)
-   ============================================================================ */
-const ATLAS_META={"fridge_closed":[2,2,34,54],"fridge_open":[38,2,34,54],"door_closed":[74,2,30,50],"door_open":[106,2,30,50],"vault_closed":[138,2,28,48],"vault_open":[168,2,28,48],"win_closed":[198,2,38,38],"win_open":[238,2,38,38],"coffee_mach":[278,2,26,36],"guard_cheer_l":[306,2,24,34],"guard_cheer_r":[332,2,24,34],"guard_coffee_l":[358,2,24,34],"guard_coffee_r":[384,2,24,34],"guard_idle_l":[410,2,24,34],"guard_idle_r":[436,2,24,34],"guard_sleep":[462,2,24,34],"guard_walk_l":[2,58,24,34],"guard_walk_r":[28,58,24,34],"me_cheer_l":[54,58,24,34],"me_cheer_r":[80,58,24,34],"me_clean_cheer_l":[106,58,24,34],"me_clean_cheer_r":[132,58,24,34],"me_clean_idle_l":[158,58,24,34],"me_clean_idle_r":[184,58,24,34],"me_clean_sleep":[210,58,24,34],"me_clean_walk_l":[236,58,24,34],"me_clean_walk_r":[262,58,24,34],"me_idle_l":[288,58,24,34],"me_idle_r":[314,58,24,34],"me_muddy_cheer_l":[340,58,24,34],"me_muddy_cheer_r":[366,58,24,34],"me_muddy_idle_l":[392,58,24,34],"me_muddy_idle_r":[418,58,24,34],"me_muddy_sleep":[444,58,24,34],"me_muddy_walk_l":[470,58,24,34],"me_muddy_walk_r":[2,94,24,34],"me_sleep":[28,94,24,34],"me_under_cheer_l":[54,94,24,34],"me_under_cheer_r":[80,94,24,34],"me_under_idle_l":[106,94,24,34],"me_under_idle_r":[132,94,24,34],"me_under_sleep":[158,94,24,34],"me_under_walk_l":[184,94,24,34],"me_under_walk_r":[210,94,24,34],"me_walk_l":[236,94,24,34],"me_walk_r":[262,94,24,34],"minji_cheer_l":[288,94,24,34],"minji_cheer_r":[314,94,24,34],"minji_idle_l":[340,94,24,34],"minji_idle_r":[366,94,24,34],"minji_sleep":[392,94,24,34],"minji_walk_l":[418,94,24,34],"minji_walk_r":[444,94,24,34],"sun":[470,94,28,28],"cloth_hang_dry":[2,130,24,24],"cloth_hang_wet":[28,130,24,24],"cloud_rain":[54,130,40,24],"dog_awake_l":[96,130,28,24],"dog_awake_r":[126,130,28,24],"dog_bark_l":[156,130,28,24],"dog_bark_r":[186,130,28,24],"dog_sleep":[216,130,28,24],"washtub":[246,130,36,24],"washtub_suds":[284,130,36,24],"bench":[322,130,48,22],"cat_chase_l":[372,130,26,22],"cat_chase_r":[400,130,26,22],"cat_idle_l":[428,130,26,22],"cat_idle_r":[456,130,26,22],"cat_scared_l":[484,130,26,22],"cat_scared_r":[2,156,26,22],"cat_shirt_l":[30,156,26,22],"cat_shirt_r":[58,156,26,22],"cat_sleep":[86,156,26,22],"lamp_off":[114,156,28,22],"lamp_on":[144,156,28,22],"suitcase_open":[174,156,30,22],"suitcase_packed":[206,156,30,22],"radio_off":[238,156,26,20],"radio_on":[266,156,26,20],"cloth_dry":[294,156,26,18],"cloth_muddy":[322,156,26,18],"cloth_wet":[350,156,26,18],"mousehole":[378,156,18,18],"gem":[398,156,16,16],"mouse_fierce_l":[416,156,22,16],"mouse_fierce_r":[440,156,22,16],"mouse_idle_l":[464,156,22,16],"mouse_idle_r":[488,156,22,16],"bread":[2,180,20,14],"cloth_folded":[24,180,22,14],"key":[48,180,16,14],"cushion":[66,180,28,12],"note":[96,180,10,12],"shelf":[108,180,48,12],"sparkle":[158,180,11,11],"switch_down":[171,180,24,10],"switch_up":[197,180,24,10]};
-const atlasImg=new Image();
-let atlasReady=false;
-atlasImg.onload=()=>{atlasReady=true};
-atlasImg.src='art/malpan-atlas.png?v=1';
-
-const stageWrap=document.getElementById('stageWrap');
-const bubbleEl=document.getElementById('comicBubble');
-const canvas=document.getElementById('stageCanvas');
-const ctx=canvas.getContext('2d');
-ctx.imageSmoothingEnabled=false;
-const C0='#182018', C1='#566350', C2='#a8b496', C3='#e5ebd7';
-let CH=126, YOFF=0;
-
-function syncCanvasAspect(){
-  const r=stageWrap.getBoundingClientRect();
-  if(r.width<20||r.height<20)return;
-  const targetH=Math.max(126,Math.min(230,Math.round(240*r.height/r.width)));
-  if(canvas.height!==targetH){
-    canvas.width=240;canvas.height=targetH;
-    ctx.imageSmoothingEnabled=false;
-  }
-  CH=canvas.height;
-  // Push baseline 126px diorama downward cleanly to bottom of square-pixel frame, leaving airy wall/sky above!
-  YOFF=Math.max(0,CH-126);
-}
-window.addEventListener('resize',syncCanvasAspect);
-
-function spr(name,x,y){
-  if(!atlasReady||!ATLAS_META[name])return;
-  const [sx,sy,sw,sh]=ATLAS_META[name];
-  ctx.drawImage(atlasImg,sx,sy,sw,sh,Math.round(x),Math.round(y),sw,sh);
-}
-function lerpEntity(e){
-  if(!e)return false;
-  const dx=e.tx-e.x, dy=e.ty-e.y;
-  const moving=Math.hypot(dx,dy)>1.2;
-  e.x+=dx*0.16; e.y+=dy*0.16;
-  if(Math.abs(dx)<0.6)e.x=e.tx;
-  if(Math.abs(dy)<0.6)e.y=e.ty;
-  return moving;
-}
-function drawReticle(x,y,w,h){
-  const p=Math.floor(S.tick/18)%2?1:0;
-  const x0=Math.round(x-2-p), y0=Math.round(y-2-p), x1=Math.round(x+w+2+p), y1=Math.round(y+h+2+p);
-  ctx.fillStyle=C0;
-  ctx.fillRect(x0,y0,5,2);ctx.fillRect(x0,y0,2,5);
-  ctx.fillRect(x1-5,y0,5,2);ctx.fillRect(x1-2,y0,2,5);
-  ctx.fillRect(x0,y1-2,5,2);ctx.fillRect(x0,y1-5,2,5);
-  ctx.fillRect(x1-5,y1-2,5,2);ctx.fillRect(x1-2,y1-5,2,5);
-}
-function updateDomBubble(b){
-  if(!b){
-    if(bubbleEl.classList.contains('show'))bubbleEl.classList.remove('show');
-    return;
-  }
-  const px=Math.max(18,Math.min(82,(b.x/240)*100));
-  const py=Math.max(16,Math.min(86,((b.y+YOFF)/CH)*100));
-  bubbleEl.textContent=b.text;
-  bubbleEl.style.left=px.toFixed(1)+'%';
-  bubbleEl.style.top=py.toFixed(1)+'%';
-  if(!bubbleEl.classList.contains('show'))bubbleEl.classList.add('show');
-}
-function drawFloor(y,plank=true){
-  ctx.fillStyle=C0;ctx.fillRect(0,y,240,2);
-  ctx.fillStyle=C2;ctx.fillRect(0,y+2,240,CH-y-2);
-  ctx.fillStyle=C1;ctx.fillRect(0,y+8,240,CH-y-8);
-  if(plank){
-    ctx.fillStyle=C0;
-    for(let x=14;x<240;x+=28)ctx.fillRect(x,y+2,1,6);
-  }
-}
-function drawWallpaper(yBot){
-  ctx.fillStyle=C3;ctx.fillRect(0,0,240,yBot);
-  ctx.fillStyle=C2;
-  for(let x=0;x<240;x+=18)ctx.fillRect(x,0,1,yBot-16);
-  ctx.fillStyle=C2;ctx.fillRect(0,yBot-16,240,16);
-  ctx.fillStyle=C1;ctx.fillRect(0,yBot-16,240,2);
-}
-
-function getHighlightedObj(){
-  const w=S.held?S.held.word:getWordAt(getFocusables()[S.cursor]||{type:'tray',trayIdx:-1});
-  return w&&WORDS[w]?.obj?WORDS[w].obj:null;
-}
-
-function drawStage(){
-  S.tick++;
-  syncCanvasAspect();
-  const def=STAGE_DEFS[S.stageIdx];
-  const st=S.st;
-  const hi=getHighlightedObj();
-  const walkTick=Math.floor(S.tick/8)%2;
-
-  ctx.clearRect(0,0,240,CH);
-  // Pre-fill upper extension cleanly per stage so square-pixel height feels totally natural!
-  if(def.id==='laundry'||def.id==='sandbox'){
-    ctx.fillStyle=st.raining?C2:C3;ctx.fillRect(0,0,240,CH);
-  }else if(def.id==='midnight'){
-    ctx.fillStyle=st.lightOn?C3:C2;ctx.fillRect(0,0,240,CH);
-    if(!st.lightOn){ctx.fillStyle=C1;ctx.fillRect(0,0,240,18+YOFF)}
-  }else if(def.id==='floors'){
-    // Cozy attic roof beams / cutaway top bar above 2F
-    ctx.fillStyle=C0;ctx.fillRect(0,0,240,YOFF);
-    ctx.fillStyle=C1;ctx.fillRect(0,Math.max(0,YOFF-6),240,4);
-  }else{
-    drawWallpaper(YOFF+114);
-  }
-
-  ctx.save();
-  ctx.translate(0,YOFF);
-
-  // ---------------- STAGE 1: 고양이와 쥐 ----------------
-  if(def.id==='catmouse'){
-    drawWallpaper(114);
-    drawFloor(114,true);
-    // Cozy attic window + ceiling molding
-    ctx.fillStyle=C1;ctx.fillRect(22,12-Math.min(YOFF,16),34,28);
-    ctx.fillStyle=C3;ctx.fillRect(24,14-Math.min(YOFF,16),30,24);
-    ctx.fillStyle=C2;ctx.fillRect(38,14-Math.min(YOFF,16),2,24);ctx.fillRect(24,25-Math.min(YOFF,16),30,2);
-    // High wall shelf (where cat flees!)
-    spr('shelf',182,62);
-    // Mousehole on right baseboard
-    spr('mousehole',216,96);
-    // Key on cushion
-    spr('cushion',158,104);
-    if(!st.key.holder)spr('key',164,95+Math.round(Math.sin(S.tick*0.12)*1));
-
-    const meMov=lerpEntity(st.me);
-    const catMov=lerpEntity(st.cat);
-    lerpEntity(st.mouse);
-
-    const chaseBob=(st.catBlocking&&!catMov)?Math.round(Math.sin(S.tick*0.14)*6):0;
-    const cx=st.cat.x+chaseBob, cy=st.cat.y;
-    const mx=st.mouse.x+(st.catBlocking?Math.round(Math.sin(S.tick*0.14)*3):0), my=st.mouse.y;
-
-    const meSpr='me_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir;
-    spr(meSpr,st.me.x,st.me.y);
-    if(st.key.holder==='me')spr('key',st.me.x+16,st.me.y+2);
-
-    const catPose=st.cat.pose==='scared'?'scared':(st.catBlocking?'chase':'idle');
-    spr('cat_'+catPose+'_'+(st.cat.dir||'r'),cx,cy);
-
-    const mPose=st.mouse.pose==='fierce'?'fierce':'idle';
-    spr('mouse_'+mPose+'_'+(st.mouse.dir||'l'),mx,my);
-
-    if(hi==='me')drawReticle(st.me.x,st.me.y,24,34);
-    if(hi==='cat')drawReticle(cx,cy,26,22);
-    if(hi==='mouse')drawReticle(mx,my,22,16);
-    if(hi==='key'&&!st.key.holder)drawReticle(164,95,16,14);
-  }
-
-  // ---------------- STAGE 2: 비 오는 빨래 ----------------
-  else if(def.id==='laundry'){
-    ctx.fillStyle=st.raining?C1:C2;
-    [[8,76,26,38],[38,68,20,46],[64,82,22,32],[152,72,26,42],[184,64,22,50],[210,78,24,36]].forEach(([bx,by,bw,bh])=>{
-      ctx.fillRect(bx,by,bw,bh);
-    });
-    ctx.fillStyle=C0;ctx.fillRect(0,92,240,2);
-    for(let rx=8;rx<240;rx+=16)ctx.fillRect(rx,92,2,22);
-    drawFloor(114,false);
-
-    ctx.fillStyle=C0;ctx.fillRect(92,50,3,64);ctx.fillRect(162,50,3,64);
-    ctx.fillRect(92,56,73,2);
-
-    const skyY=4-Math.min(YOFF,24);
-    if(st.raining){
-      spr('cloud_rain',174,skyY+Math.round(Math.sin(S.tick*0.08)));
-      ctx.fillStyle=C0;
-      for(let i=0;i<18;i++){
-        const rx=((i*23+S.tick*2)%250)-5;
-        const ry=((i*19+S.tick*3)%(110+YOFF))-YOFF;
-        ctx.fillRect(rx,ry,1,5);
-      }
-    }else{
-      spr('sun',182,skyY+Math.round(Math.sin(S.tick*0.06)));
-    }
-
-    if(st.suds>0)st.suds--;
-    spr(st.suds>0?'washtub_suds':'washtub',82,92);
-
-    spr(st.packed?'suitcase_packed':'suitcase_open',198,94);
-    if(!st.packed){
-      ctx.fillStyle=C3;ctx.fillRect(202,73,22,16);
-      ctx.strokeStyle=C0;ctx.strokeRect(202.5,73.5,21,15);
-      spr('cloth_folded',202,74);
-    }
-
-    let clothBox=null;
-    if(!st.wearing){
-      if(st.cloth==='hang_wet'){spr('cloth_hang_wet',116,56);clothBox=[116,56,24,24]}
-      else if(st.cloth==='hang_dry'){spr('cloth_hang_dry',116,56);clothBox=[116,56,24,24]}
-      else if(st.cloth==='folded'){spr('cloth_folded',176,102);clothBox=[176,102,22,14]}
-      else if(st.cloth==='muddy'){spr('cloth_muddy',122,98);clothBox=[122,98,26,18]}
-      else if(st.cloth==='wet'){spr('cloth_wet',122,98);clothBox=[122,98,26,18]}
-      else if(st.cloth==='dry'){spr('cloth_dry',122,98);clothBox=[122,98,26,18]}
-    }
-
-    const meMov=lerpEntity(st.me);
-    let meStyle='me_under';
-    if(st.wearing){
-      meStyle=(st.cloth==='muddy'||st.cloth==='wet'||st.cloth==='hang_wet')?'me_muddy':'me_clean';
-    }
-    const meSpr=meStyle+'_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir;
-    spr(meSpr,st.me.x,st.me.y);
-
-    if(hi==='cloth'&&clothBox)drawReticle(...clothBox);
-    if(hi==='weather')drawReticle(174,skyY,40,26);
-  }
-
-  // ---------------- STAGE 3: 2층과 1층 (2-Story Cutaway House) ----------------
-  else if(def.id==='floors'){
-    const doorOpen=st.pos.me==='2f'||st.pos.minji==='2f';
-    ctx.fillStyle=C3;ctx.fillRect(0,0,240,60);
-    ctx.fillStyle=C2;ctx.fillRect(0,48,240,12);
-    ctx.fillStyle=C0;ctx.fillRect(0,60,240,4);
-    ctx.fillStyle=C1;ctx.fillRect(0,64,240,3);
-    ctx.fillStyle=C3;ctx.fillRect(0,67,168,49);
-    ctx.fillStyle=C2;ctx.fillRect(0,104,168,12);
-    ctx.fillStyle=doorOpen?C2:C1;ctx.fillRect(172,67,68,49);
-    drawFloor(116,true);
-
-    ctx.fillStyle=C1;ctx.font='bold 9px Galmuri9,monospace';
-    ctx.fillText('2F',6,14);ctx.fillText('1F',6,78);
-
-    for(let s=0;s<7;s++){
-      ctx.fillStyle=C0;ctx.fillRect(18+s*8,108-s*7,14,3);
-      ctx.fillStyle=C2;ctx.fillRect(19+s*8,109-s*7,12,2);
-    }
-
-    ctx.fillStyle=doorOpen?C0:C2;
-    for(let wx=140;wx<176;wx+=6)ctx.fillRect(wx,56,4,2);
-    for(let wy=56;wy<72;wy+=6)ctx.fillRect(174,wy,2,4);
-
-    spr(doorOpen?'switch_down':'switch_up',116,50);
-    spr(doorOpen?'vault_open':'vault_closed',160,68);
-    if(!st.gemHolder)spr('gem',204,96+Math.round(Math.sin(S.tick*0.12)));
-
-    const meMov=lerpEntity(st.me);
-    const mjMov=lerpEntity(st.minji);
-    spr('me_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir,st.me.x,st.me.y);
-    spr('minji_'+(mjMov?(walkTick?'walk':'idle'):st.minji.pose)+'_'+st.minji.dir,st.minji.x,st.minji.y);
-
-    if(st.gemHolder==='me')spr('gem',st.me.x+4,st.me.y-14);
-    if(st.gemHolder==='minji')spr('gem',st.minji.x+4,st.minji.y-14);
-  }
-
-  // ---------------- STAGE 4: 밤의 간식 (Midnight Kitchen) ----------------
-  else if(def.id==='midnight'){
-    drawFloor(114,true);
-    spr(st.winOpen?'win_open':'win_closed',54,32);
-    spr(st.fridgeOpen?'fridge_open':'fridge_closed',184,60);
-    if(st.fridgeOpen&&!st.breadEaten)spr('bread',188,80+Math.round(Math.sin(S.tick*0.12)));
-
-    // Lamp cord extends cleanly up to true ceiling (-YOFF)
-    if(YOFF>0){ctx.fillStyle=C0;ctx.fillRect(118,-YOFF,1,YOFF)}
-    spr(st.lightOn?'lamp_on':'lamp_off',104,0);
-    if(st.lightOn){
-      ctx.fillStyle='rgba(229,235,215,0.45)';
-      ctx.beginPath();ctx.moveTo(106,20);ctx.lineTo(130,20);ctx.lineTo(170,114);ctx.lineTo(66,114);ctx.closePath();ctx.fill();
-    }
-
-    if(st.winOpen){
-      ctx.fillStyle=C0;
-      const off=(S.tick*2)%28;
-      ctx.fillRect(72+off,54,10,1);
-      ctx.fillRect(66+((off+14)%28),62,12,1);
-    }
-
-    const meMov=lerpEntity(st.me);
-    spr('me_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir,st.me.x,st.me.y);
-    if(st.breadEaten)spr('bread',st.me.x+14,st.me.y+12);
-
-    const dogSpr=st.dog.pose==='sleep'?'dog_sleep':('dog_'+st.dog.pose+'_l');
-    spr(dogSpr,st.dog.x,st.dog.y);
-    if(st.dog.pose==='sleep'){
-      ctx.fillStyle=C0;ctx.font='bold 8px Galmuri9,monospace';
-      ctx.fillText('zZ',st.dog.x+14,st.dog.y+4-Math.floor(S.tick/15)%4);
-    }
-
-    if(hi==='lamp')drawReticle(104,0,28,22);
-    if(hi==='window')drawReticle(54,32,38,38);
-    if(hi==='fridge')drawReticle(184,60,34,54);
-    if(hi==='bread'&&st.fridgeOpen&&!st.breadEaten)drawReticle(188,80,20,14);
-  }
-
-  // ---------------- STAGE 5: 경비의 마음 (Guard's Mind) ----------------
-  else if(def.id==='guard'){
-    drawWallpaper(114);
-    drawFloor(114,false);
-
-    ctx.fillStyle=C1;ctx.fillRect(48,100,28,14);
-    spr(st.radioOn?'radio_on':'radio_off',49,82);
-    if(st.radioOn){
-      const bob=Math.round(Math.sin(S.tick*0.16)*3);
-      spr('note',54,66+bob);
-      spr('note',68,60-bob);
-    }
-    spr('bench',82,92);
-    spr('coffee_mach',138,78);
-    spr(st.doorOpen?'door_open':'door_closed',202,64);
-
-    const meMov=lerpEntity(st.me);
-    const gMov=lerpEntity(st.guard);
-    spr('me_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir,st.me.x,st.me.y);
-
-    const gSpr=st.guard.pose==='sleep'?'guard_sleep':('guard_'+(gMov?(walkTick?'walk':'idle'):st.guard.pose)+'_'+st.guard.dir);
-    spr(gSpr,st.guard.x,st.guard.y);
-    if(st.guard.pose==='sleep'){
-      ctx.fillStyle=C0;ctx.font='bold 8px Galmuri9,monospace';
-      ctx.fillText('Zzz',st.guard.x+8,st.guard.y+12-Math.floor(S.tick/15)%4);
-    }
-
-    if(hi==='radio')drawReticle(49,82,26,20);
-    if(hi==='door')drawReticle(202,64,30,50);
-  }
-
-  // ---------------- STAGE 6: 302호 마법판 (Sandbox!) ----------------
-  else if(def.id==='sandbox'){
-    // Cozy 2F Loft floor & wooden railing
-    ctx.fillStyle=C0;ctx.fillRect(0,60,154,3);
-    ctx.fillStyle=C2;ctx.fillRect(0,63,154,3);
-    ctx.fillStyle=C1;ctx.fillRect(0,48,144,2);
-    for(let rx=10;rx<144;rx+=16)ctx.fillRect(rx,48,2,12);
-    for(let s=0;s<6;s++){ctx.fillStyle=C0;ctx.fillRect(142+s*6,64+s*8,10,3)}
-    drawFloor(114,true);
-
-    const skyY=4-Math.min(YOFF,20);
-    if(st.raining){
-      spr('cloud_rain',184,skyY);
-      ctx.fillStyle=C0;
-      for(let i=0;i<10;i++){
-        const rx=176+((i*13+S.tick)%62), ry=((i*17+S.tick*3)%(110+YOFF))-YOFF;
-        ctx.fillRect(rx,ry,1,4);
-      }
-    }else{
-      spr('sun',192,skyY);
-    }
-    spr(st.clothState==='folded'?'cloth_folded':'cloth_dry',106,100);
-
-    lerpEntity(st.me);lerpEntity(st.minji);lerpEntity(st.cat);
-    spr(st.me.pose==='sleep'?'me_sleep':('me_'+st.me.pose+'_'+st.me.dir),st.me.x,st.me.y);
-    spr(st.minji.pose==='sleep'?'minji_sleep':('minji_'+st.minji.pose+'_'+st.minji.dir),st.minji.x,st.minji.y);
-    const cSpr=st.cat.pose==='sleep'?'cat_sleep':('cat_'+st.cat.pose+'_'+st.cat.dir);
-    spr(cSpr,st.cat.x,st.cat.y);
-
-    if(hi==='me')drawReticle(st.me.x,st.me.y,24,34);
-    if(hi==='minji')drawReticle(st.minji.x,st.minji.y,24,34);
-    if(hi==='cat')drawReticle(st.cat.x,st.cat.y,26,22);
-  }
-
-  if(st.sparkles>0){
-    st.sparkles--;
-    for(let i=0;i<4;i++){
-      const sx=36+((i*58+S.tick*3)%180), sy=22+((i*29+S.tick*2)%76);
-      spr('sparkle',sx,sy);
-    }
-  }
-  ctx.restore();
-
-  // Crisp Galmuri DOM Comic Bubble (100% unstretched Hangul!)
-  if(st.bubble){
-    updateDomBubble(st.bubble);
-    st.bubble.t--;
-    if(st.bubble.t<=0){st.bubble=null;updateDomBubble(null)}
-  }else{
-    updateDomBubble(null);
-  }
-
-  requestAnimationFrame(drawStage);
-}
-
-/* ============================================================================
-   7. LIVE 3D BLENDER DMG HARDWARE DECK + IOS HAPTICS + KEYBOARD + TAP EVENTS
-   ============================================================================ */
-document.querySelectorAll('.hap-in').forEach(el=>el.addEventListener('click',e=>e.stopPropagation()));
-function syncHapticSwitches(){document.querySelectorAll('.hap-in').forEach(el=>{el.disabled=!hapticsOn})}
-function haptic(kind='tap'){
-  if(kind!=='release')sfx('switch'); else sfx('switchUp');
-  if(!hapticsOn||kind==='release')return;
-  try{if(navigator.vibrate)navigator.vibrate(kind==='heavy'?15:9)}catch(e){}
-}
-
-let deck3d=null;
-(async()=>{
-  try{
-    const mod=await import('./hw/three-deck.min.js?v=2');
-    const c3d=document.getElementById('deck3d');
-    const wrap=document.getElementById('deckWrap');
-    deck3d=mod.mountDmgDeck3D(c3d,'hw/dmg-deck.glb?v=2',()=>{wrap.classList.add('ready3d')});
-    window.__deck3d=deck3d;
-  }catch(e){}
-})();
-
-const dpad=document.getElementById('dpad');
-let dpadPointer=null, lastPadDir=null;
-function padSample(cx,cy){
-  const r=dpad.getBoundingClientRect();
-  const dx=cx-(r.left+r.width/2), dy=cy-(r.top+r.height/2);
-  const nx=Math.max(-1,Math.min(1,dx/(r.width*0.42))), ny=Math.max(-1,Math.min(1,dy/(r.height*0.42)));
-  const dir=Math.hypot(dx,dy)<10?null:(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
-  return {nx,ny,dir};
-}
-dpad.addEventListener('pointerdown',e=>{
-  ensureAudio();dpadPointer=e.pointerId;
-  const s=padSample(e.clientX,e.clientY);
-  if(deck3d)deck3d.setDpad(s.nx,s.ny);
-  if(s.dir){haptic('tap');lastPadDir=s.dir;moveCursor(s.dir)}
-});
-function releasePad(e){
-  if(e&&e.pointerId!==dpadPointer)return;
-  if(lastPadDir)haptic('release');
-  dpadPointer=null;lastPadDir=null;
-  if(deck3d)deck3d.setDpad(0,0);
-}
-window.addEventListener('pointerup',releasePad);
-window.addEventListener('pointercancel',releasePad);
-
-function pressA(){
-  if(S.st&&S.st.cleared&&S.stageIdx<STAGE_DEFS.length-1){
-    loadStage(S.stageIdx+1);return;
-  }
-  activateTarget();
-}
-function pressB(){
-  if(S.held){S.held=null;sfx('cancel');updateFocusInfo();renderBoard();return}
-  // Replay current sentence audio!
-  const def=STAGE_DEFS[S.stageIdx];
-  const sent=buildRuleSentence(def.rules[0]);
-  if(sent.ko){sfx('blip');speak(sent.ko)}
-}
-function toggleEn(){
-  S.enOn=!S.enOn;sfx('blip');renderTopBar();
-}
-
-const btnA=document.getElementById('btnA'), btnB=document.getElementById('btnB');
-const btnSel=document.getElementById('btnSel'), btnSta=document.getElementById('btnSta');
-function thumbOffset(el,e){
-  const r=el.getBoundingClientRect();
+function buildUnitDeck(u){
+  const w=u.words;
+  const s=u.snaps;
+  const pick3Others=(target)=>shuffle(w.filter(x=>x.ko!==target.ko)).slice(0,3);
+
+  // Smooth Drops rhythm: meet 2-3 words -> match -> swipe -> meet more -> pair pop -> snap phrases!
   return [
-    Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2))),
-    Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height/2)))
+    {type:'intro', item:w[0]},
+    {type:'intro', item:w[1]},
+    {type:'intro', item:w[2]},
+    {type:'match4', item:w[1], choices:shuffle([w[1],...pick3Others(w[1])])},
+    {type:'swipe', item:w[2], shown:w[1], isTrue:false}, // clever opposite contrast!
+    {type:'intro', item:w[3]},
+    {type:'intro', item:w[4]},
+    {type:'match4', item:w[3], choices:shuffle([w[3],...pick3Others(w[3])])},
+    {type:'swipe', item:w[4], shown:w[4], isTrue:true},
+    {type:'pairs', items:w.slice(0,4)},
+    {type:'snap', snap:s[0]},
+    {type:'snap', snap:s[1]},
+    {type:'pairs', items:w.slice(4,8)},
+    {type:'snap', snap:s[2]},
   ];
 }
-btnA.addEventListener('pointerdown',e=>{
-  ensureAudio();haptic('heavy');
-  const [ox,oy]=thumbOffset(btnA,e);
-  if(deck3d)deck3d.setA(true,ox,oy);
-  pressA();
-});
-btnA.addEventListener('pointerup',()=>{if(deck3d)deck3d.setA(false);haptic('release')});
-btnA.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setA(false)});
 
-btnB.addEventListener('pointerdown',e=>{
-  ensureAudio();haptic('tap');
-  const [ox,oy]=thumbOffset(btnB,e);
-  if(deck3d)deck3d.setB(true,ox,oy);
-  pressB();
-});
-btnB.addEventListener('pointerup',()=>{if(deck3d)deck3d.setB(false);haptic('release')});
-btnB.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setB(false)});
-
-btnSel.addEventListener('pointerdown',()=>{ensureAudio();haptic('tap');if(deck3d)deck3d.setSelect(true)});
-btnSel.addEventListener('click',()=>{if(deck3d)deck3d.setSelect(false);toggleEn()});
-btnSel.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setSelect(false)});
-
-btnSta.addEventListener('pointerdown',()=>{ensureAudio();haptic('tap');if(deck3d)deck3d.setStart(true)});
-btnSta.addEventListener('click',()=>{if(deck3d)deck3d.setStart(false);sfx('blip');openModal('menu')});
-btnSta.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setStart(false)});
-window.addEventListener('pointerup',()=>{if(deck3d){deck3d.setA(false);deck3d.setB(false);deck3d.setSelect(false);deck3d.setStart(false)}});
-
-/* Direct Tap on LCD Tiles, Rule Play Buttons, Top Bar & Modals */
-document.addEventListener('click',e=>{
-  if(e.target&&e.target.classList&&e.target.classList.contains('hap-in'))return;
-  const tileBtn=e.target.closest('[data-fi]');
-  if(tileBtn){
-    ensureAudio();haptic('tap');
-    const fi=+tileBtn.dataset.fi;
-    S.cursor=fi;
-    activateTarget(getFocusables()[fi]);
-    return;
-  }
-  const runBtn=e.target.closest('[data-run]');
-  if(runBtn){
-    ensureAudio();haptic('tap');
-    executeRule(+runBtn.dataset.run);
-    return;
-  }
-  const b=e.target.closest('[data-c]');
-  if(!b)return;
-  ensureAudio();haptic('tap');
-  const c=b.dataset.c;
-  if(c==='stages')openModal('stages');
-  else if(c==='en')toggleEn();
-  else if(c==='reset'){sfx('cancel');loadStage(S.stageIdx)}
-  else if(c==='next'){
-    if(S.stageIdx<STAGE_DEFS.length-1)loadStage(S.stageIdx+1);
-    else openModal('stages');
-  }
-  else if(c==='pickstage'){modal.close();loadStage(+b.dataset.idx)}
-  else if(c==='voice'){voiceOn=!voiceOn;if(!voiceOn)stopVoice();openModal('menu')}
-  else if(c==='speed'){slowSpeech=!slowSpeech;openModal('menu');speak(slowSpeech?'천천히 말할게요.':'보통 속도로 말할게요.')}
-  else if(c==='foley'){foleyOn=!foleyOn;openModal('menu')}
-  else if(c==='haptics'){hapticsOn=!hapticsOn;syncHapticSwitches();openModal('menu')}
-  else if(c==='help')openModal('help');
-  else if(c==='close')modal.close();
-});
-
-/* Desktop Keyboard Support */
-const keyMap={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
-document.addEventListener('keydown',e=>{
-  if(modal.open)return;
-  const dir=keyMap[e.key];
-  if(dir){
-    e.preventDefault();ensureAudio();haptic('tap');
-    if(deck3d)deck3d.setDpad(dir==='left'?-1:dir==='right'?1:0,dir==='up'?-1:dir==='down'?1:0);
-    moveCursor(dir);return;
-  }
-  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat){ensureAudio();haptic('heavy');if(deck3d)deck3d.setA(true);pressA()}}
-  if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Backspace'){e.preventDefault();if(!e.repeat){ensureAudio();haptic('tap');if(deck3d)deck3d.setB(true);pressB()}}
-  if(e.key==='Tab'){e.preventDefault();toggleEn()}
-});
-document.addEventListener('keyup',e=>{
-  if(keyMap[e.key]&&deck3d)deck3d.setDpad(0,0);
-  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' ')if(deck3d)deck3d.setA(false);
-  if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Backspace')if(deck3d)deck3d.setB(false);
-});
-
-/* Game Boy 9-Slice Modals (Stage Select / Settings / How to Play) */
-const modal=document.getElementById('modal');
-function openModal(type){
-  let title='', body='';
-  if(type==='stages'){
-    title='말판 · STAGES (6)';
-    body='<div class="opt-list">'+STAGE_DEFS.map((st,i)=>{
-      const done=S.cleared[st.id]?'★ ':'';
-      const cur=i===S.stageIdx?' active':'';
-      return '<button type="button" class="'+cur+'" data-c="pickstage" data-idx="'+i+'">'+
-             '<div><span lang="ko">'+done+(i+1)+'. '+st.titleKo+'</span><span class="opt-sub">'+st.titleEn+' · '+st.clusterLabel.split('·')[0].trim()+'</span></div>'+
-             '<span>'+(i===S.stageIdx?'▶':'→')+'</span></button>';
-    }).join('')+'</div>';
-  }else if(type==='help'){
-    title='How to Play · 말판';
-    body='<p><strong>Rewrite the Korean sentences</strong> to change the live world above!</p>'+
-         '<p><strong>Pick &amp; Swap:</strong> Tap any word tile (or move with D-pad + press <strong>A</strong>) to pick it up, then tap a highlighted slot to swap it in.</p>'+
-         '<p><strong>Live Korean Grammar:</strong> Particles (<strong>이/가</strong>, <strong>을/를</strong>, <strong>나→내가</strong>) and verb endings (<strong>~아/어요</strong>, <strong>~고 싶어요</strong>) conjugate automatically and speak aloud every time you change a sentence.</p>'+
-         '<p><strong>SELECT</strong> toggles English glosses. <strong>B</strong> cancels or replays audio.</p>';
-  }else{
-    title='말판 · MENU';
-    body='<div class="opt-list">'+
-      '<button type="button" data-c="stages"><span>Stage Select (1–6)</span><span>→</span></button>'+
-      '<button type="button" data-c="voice"><span>Korean Voice</span><span>'+(voiceOn?'On':'Off')+'</span></button>'+
-      '<button type="button" data-c="speed"><span>Voice Speed</span><span>'+(slowSpeech?'Slow':'Normal')+'</span></button>'+
-      '<button type="button" data-c="foley"><span>Game Boy SFX</span><span>'+(foleyOn?'On':'Off')+'</span></button>'+
-      '<button type="button" data-c="haptics"><span>Button Haptics</span><span>'+(hapticsOn?'On':'Off')+'</span></button>'+
-      '<button type="button" data-c="help"><span>How to Play</span><span>→</span></button>'+
-    '</div>';
-  }
-  modal.innerHTML='<div class="mhead"><span>'+title+'</span><button type="button" class="mclose" data-c="close">×</button></div><div class="mbody">'+body+'</div>';
-  if(!modal.open)modal.showModal();
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
 }
 
-// Expose tiny debug hook for automated visual verification
-window.__malpan={loadStage,executeRule,S,getFocusables,activateTarget};
+function syncHeaderToggles(){
+  document.getElementById('app').classList.toggle('en-off',!enOn);
+  document.getElementById('btnEnHub').textContent='EN: '+(enOn?'On':'Off');
+  document.getElementById('btnEnPlay').classList.toggle('on',enOn);
+  document.getElementById('btnSlowHub').textContent=slowSpeech?'0.75×':'1.0×';
+  document.getElementById('btnSlowHub').classList.toggle('on',slowSpeech);
+}
 
-initVoiceSprite();
-loadStage(0,true);
-requestAnimationFrame(drawStage);
+/* ============================================================================
+   5. RENDER HUB, WORD LIST & ALL 5 DROPS INTERACTIONS
+   ============================================================================ */
+function renderHub(){
+  const grid=document.getElementById('unitGrid');
+  grid.innerHTML=UNITS.map((u,i)=>(
+    '<div class="unit-card" data-open-unit="'+i+'">'+
+      '<button type="button" class="unit-list-btn" data-peek-unit="'+i+'" lang="ko">단어</button>'+
+      '<div class="u-ico-box">'+iconHtml(u.icon,2)+'</div>'+
+      '<div class="u-ko" lang="ko">'+u.ko+'</div>'+
+      '<div class="u-en">'+u.en+'</div>'+
+      '<div class="u-meta" lang="ko">'+u.preview+'</div>'+
+    '</div>'
+  )).join('');
+  syncHeaderToggles();
+}
+
+function openUnitList(idx,isSummary=false){
+  S.unitIdx=idx;
+  const u=UNITS[idx];
+  document.getElementById('listTitleKo').textContent=isSummary?(u.ko+' 완료!'):u.ko;
+  document.getElementById('listTitleEn').textContent=isSummary?'Unit Complete':u.en;
+  const scroll=document.getElementById('listScroll');
+  const wordsHtml=u.words.map(w=>(
+    '<button type="button" class="w-row" data-say="'+w.ko+'">'+
+      iconHtml(w.icon,1)+
+      '<div class="wr-txt">'+
+        '<span class="wr-ko" lang="ko">'+w.ko+(w.pol?' · '+w.pol:'')+'</span>'+
+        '<span class="wr-sub">'+w.en+'</span>'+
+      '</div>'+
+      '<img class="wr-spk" src="art/dmg-spk.png?v=1" alt="">'+
+    '</button>'
+  )).join('');
+  const snapsHtml=u.snaps.map(sn=>(
+    '<button type="button" class="w-row" data-say="'+sn.ko+'">'+
+      iconHtml(sn.icon,1)+
+      '<div class="wr-txt">'+
+        '<span class="wr-ko" lang="ko">'+sn.ko+'</span>'+
+        '<span class="wr-sub">'+sn.en+' ('+sn.seam+')</span>'+
+      '</div>'+
+      '<img class="wr-spk" src="art/dmg-spk.png?v=1" alt="">'+
+    '</button>'
+  )).join('');
+  scroll.innerHTML=
+    '<div class="list-sec">WORDS &amp; VERBS ('+u.words.length+')</div>'+wordsHtml+
+    '<div class="list-sec" style="margin-top:12px">CONNECTED PHRASES ('+u.snaps.length+')</div>'+snapsHtml;
+  scroll.scrollTop=0;
+  showView('listView');
+}
+
+function startUnit(idx){
+  S.unitIdx=idx;
+  S.deck=buildUnitDeck(UNITS[idx]);
+  S.step=0;
+  S.locked=false;
+  showView('playView');
+  renderCard();
+}
+
+function nextCard(){
+  S.locked=false;
+  S.step++;
+  if(S.step>=S.deck.length){
+    sfx('done');
+    openUnitList(S.unitIdx,true);
+    return;
+  }
+  renderCard();
+}
+
+function renderCard(){
+  const card=S.deck[S.step];
+  const pct=Math.round((S.step/S.deck.length)*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progTxt').textContent=(S.step+1)+'/'+S.deck.length;
+  const stage=document.getElementById('stage');
+  stage.innerHTML='';
+
+  // ---------------- 1. INTRODUCE CARD (Swipe Up or Tap Next) ----------------
+  if(card.type==='intro'){
+    const w=card.item;
+    stage.innerHTML=
+      '<div class="intro-wrap">'+
+        '<div class="intro-card" id="introCard">'+
+          '<div class="intro-art">'+iconHtml(w.icon,3)+'</div>'+
+          '<div class="intro-word-row">'+
+            '<span class="intro-ko" lang="ko">'+w.ko+'</span>'+
+            '<button type="button" class="spk-btn" data-say="'+w.ko+'" aria-label="Play audio"><img src="art/dmg-spk.png?v=1" alt=""></button>'+
+          '</div>'+
+          (w.pol?'<div class="intro-pol" lang="ko">'+w.pol+'</div>':'')+
+          '<div class="intro-en">'+w.en+'</div>'+
+          (w.pair?(
+            '<button type="button" class="intro-cluster" data-say="'+w.pair+'">'+
+              '<div><span class="ic-ko" lang="ko">'+w.pair+'</span><span class="ic-en">'+w.pairEn+'</span></div>'+
+              '<img src="art/dmg-spk.png?v=1" style="width:18px;height:15px;image-rendering:pixelated" alt="">'+
+            '</button>'
+          ):'')+
+        '</div>'+
+        '<div class="intro-foot">'+
+          '<span class="swipe-cue">↑ Swipe up or tap Next</span>'+
+          '<button type="button" class="px-btn primary" style="width:100%" data-act="introNext">계속 · Next →</button>'+
+        '</div>'+
+      '</div>';
+    speak(w.ko);
+    wireIntroSwipe(document.getElementById('introCard'));
+  }
+
+  // ---------------- 2. 4-CORNER VISUAL MATCH (Drag Word OR Tap Icon!) ----------------
+  else if(card.type==='match4'){
+    const w=card.item, c=card.choices;
+    const slotHtml=(it,i)=>(
+      '<button type="button" class="m4-slot" data-m4="'+i+'" data-ko="'+it.ko+'">'+
+        iconHtml(it.icon,2)+
+      '</button>'
+    );
+    stage.innerHTML=
+      '<div class="match4-wrap">'+
+        '<div class="m4-row">'+slotHtml(c[0],0)+slotHtml(c[1],1)+'</div>'+
+        '<div class="m4-center">'+
+          '<div class="drag-chip" id="dragChip" data-say="'+w.ko+'">'+
+            '<div><span lang="ko">'+w.ko+'</span><span class="dc-en">'+w.en+'</span></div>'+
+            '<span style="display:grid;place-items:center;width:26px;height:24px;background:var(--dmg-3);border:2px solid var(--dmg-3)"><img src="art/dmg-spk.png?v=1" style="width:18px;height:15px;image-rendering:pixelated;display:block" alt=""></span>'+
+          '</div>'+
+          '<span class="m4-hint">Drag word to icon — or tap icon</span>'+
+        '</div>'+
+        '<div class="m4-row">'+slotHtml(c[2],2)+slotHtml(c[3],3)+'</div>'+
+      '</div>';
+    speak(w.ko);
+    wireMatch4Drag(document.getElementById('dragChip'),w);
+  }
+
+  // ---------------- 3. SWIPE TRUE / FALSE (Drops Swipe Card!) ----------------
+  else if(card.type==='swipe'){
+    const real=card.item, shown=card.shown;
+    stage.innerHTML=
+      '<div class="tf-wrap">'+
+        '<div class="tf-card" id="tfCard">'+
+          '<span class="tf-badge left" id="tfNo">× NO</span>'+
+          '<span class="tf-badge right" id="tfYes">✓ YES</span>'+
+          '<div class="intro-art">'+iconHtml(real.icon,3)+'</div>'+
+          '<div class="tf-ko" lang="ko">'+shown.ko+'</div>'+
+          (shown.pol?'<div class="tf-sub" lang="ko">'+shown.pol+'</div>':'')+
+          '<div class="tf-reveal" id="tfReveal" lang="ko"></div>'+
+        '</div>'+
+        '<div class="tf-btns">'+
+          '<button type="button" class="tf-btn" data-tf="false">× NO</button>'+
+          '<button type="button" class="tf-btn" data-tf="true">✓ YES</button>'+
+        '</div>'+
+      '</div>';
+    speak(shown.ko);
+    wireTfSwipe(document.getElementById('tfCard'),card);
+  }
+
+  // ---------------- 4. PAIR POP (Connect 4 Words <-> 4 Pixel Icons!) ----------------
+  else if(card.type==='pairs'){
+    S.pairSel=null;
+    S.pairDone=new Set();
+    const left=shuffle(card.items);
+    const right=shuffle(card.items);
+    stage.innerHTML=
+      '<div class="pairs-wrap">'+
+        '<div class="pairs-head">짝 맞추기 · Tap matching pairs</div>'+
+        '<div class="pairs-grid">'+
+          '<div class="pair-col">'+left.map(it=>(
+            '<button type="button" class="pair-item" data-pside="L" data-pko="'+it.ko+'">'+
+              '<span lang="ko">'+it.ko+'</span><span class="p-en">'+it.en+'</span>'+
+            '</button>'
+          )).join('')+'</div>'+
+          '<div class="pair-col">'+right.map(it=>(
+            '<button type="button" class="pair-item" data-pside="R" data-pko="'+it.ko+'">'+
+              iconHtml(it.icon,1)+
+            '</button>'
+          )).join('')+'</div>'+
+        '</div>'+
+      '</div>';
+  }
+
+  // ---------------- 5. 2-WORD CLUSTER SNAP (Noun + Verb -> Auto-Conjugate!) ----------------
+  else if(card.type==='snap'){
+    S.snapPicked=[];
+    const sn=card.snap;
+    const bank=shuffle(sn.bank);
+    stage.innerHTML=
+      '<div class="snap-wrap">'+
+        '<div class="snap-hero">'+
+          iconHtml(sn.icon,2)+
+          '<div class="snap-prompt">'+sn.en+'</div>'+
+          '<div class="snap-sub">Tap 2 tiles in order</div>'+
+        '</div>'+
+        '<div class="snap-slots" id="snapSlots">'+
+          '<button type="button" class="snap-slot" data-unpick="0">···</button>'+
+          '<button type="button" class="snap-slot" data-unpick="1">···</button>'+
+        '</div>'+
+        '<div class="snap-result" id="snapResult">'+
+          '<span class="sr-ko" lang="ko">'+sn.ko+'</span>'+
+          '<span class="sr-seam" lang="ko">'+sn.seam+'</span>'+
+        '</div>'+
+        '<div class="snap-bank" id="snapBank">'+bank.map((w,i)=>(
+          '<button type="button" class="snap-tile" data-st="'+w+'" data-si="'+i+'">'+
+            '<span lang="ko">'+w+'</span>'+
+            '<span class="st-en">'+(wordGloss(w))+'</span>'+
+          '</button>'
+        )).join('')+'</div>'+
+      '</div>';
+  }
+}
+
+function wordGloss(ko){
+  const extra={'안':'not','밖':'outside','고 싶어요':'want to','지금':'now','일찍':'early','빨리':'fast','천천히':'slowly','의자':'chair','책':'book','음악':'music'};
+  if(extra[ko])return extra[ko];
+  for(const u of UNITS){
+    const f=u.words.find(w=>w.ko===ko);
+    if(f)return f.en;
+  }
+  return '';
+}
+
+/* ============================================================================
+   6. TACTILE POINTER GESTURES (Intro Swipe-Up, Match4 Drag, T/F Left-Right Swipe)
+   ============================================================================ */
+function wireIntroSwipe(el){
+  let sy=0, dy=0, active=false;
+  el.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    ensureAudio();sy=e.clientY;dy=0;active=true;
+    el.setPointerCapture(e.pointerId);
+    el.style.transition='none';
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!active)return;
+    dy=Math.min(20,e.clientY-sy);
+    el.style.transform='translateY('+dy+'px)';
+  });
+  const end=()=>{
+    if(!active)return;active=false;
+    el.style.transition='transform 160ms ease,opacity 160ms ease';
+    if(dy<-55){
+      sfx('swoosh');
+      el.style.transform='translateY(-140px)';el.style.opacity='0';
+      setTimeout(nextCard,150);
+    }else{
+      el.style.transform='';
+    }
+  };
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointercancel',end);
+}
+
+function checkMatch4Slot(slotEl,targetWord){
+  if(S.locked)return;
+  const chosen=slotEl.dataset.ko;
+  if(chosen===targetWord.ko){
+    S.locked=true;
+    slotEl.classList.add('ok');
+    sfx('ok');
+    speak(targetWord.pair||targetWord.ko);
+    setTimeout(nextCard,620);
+  }else{
+    sfx('bad');
+    slotEl.classList.remove('bad');void slotEl.offsetWidth;slotEl.classList.add('bad');
+  }
+}
+
+function wireMatch4Drag(chip,targetWord){
+  let sx=0, sy=0, dragging=false, moved=false;
+  chip.addEventListener('pointerdown',e=>{
+    if(S.locked)return;
+    ensureAudio();
+    sx=e.clientX;sy=e.clientY;dragging=true;moved=false;
+    chip.setPointerCapture(e.pointerId);
+    chip.classList.add('dragging');
+  });
+  chip.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const dx=e.clientX-sx, dy=e.clientY-sy;
+    if(Math.hypot(dx,dy)>6)moved=true;
+    chip.style.transform='translate('+dx+'px,'+dy+'px)';
+    document.querySelectorAll('.m4-slot').forEach(s=>{
+      const r=s.getBoundingClientRect();
+      const over=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+      s.classList.toggle('hover',over);
+    });
+  });
+  const end=e=>{
+    if(!dragging)return;dragging=false;
+    chip.classList.remove('dragging');
+    let hit=null;
+    document.querySelectorAll('.m4-slot').forEach(s=>{
+      s.classList.remove('hover');
+      const r=s.getBoundingClientRect();
+      if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)hit=s;
+    });
+    chip.style.transform='';
+    if(!moved){speak(targetWord.ko);return}
+    if(hit)checkMatch4Slot(hit,targetWord);
+  };
+  chip.addEventListener('pointerup',end);
+  chip.addEventListener('pointercancel',()=>{dragging=false;chip.classList.remove('dragging');chip.style.transform=''});
+}
+
+function answerTf(userSaysTrue){
+  if(S.locked)return;
+  const card=S.deck[S.step];
+  const el=document.getElementById('tfCard');
+  const rev=document.getElementById('tfReveal');
+  if(userSaysTrue===card.isTrue){
+    S.locked=true;
+    sfx('ok');
+    el.classList.add('ok');
+    el.style.transition='transform 220ms ease';
+    el.style.transform='translateX('+(userSaysTrue?16:-16)+'px)';
+    if(!card.isTrue){
+      rev.textContent='→ '+card.item.ko+' ('+card.item.en+')';
+      rev.classList.add('show');
+      speak(card.item.ko);
+      setTimeout(nextCard,950);
+    }else{
+      rev.textContent='✓ '+card.item.ko+' ('+card.item.en+')';
+      rev.classList.add('show');
+      speak(card.item.pair||card.item.ko);
+      setTimeout(nextCard,650);
+    }
+  }else{
+    sfx('bad');
+    el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');
+    rev.textContent='다시! · Try again';
+    rev.classList.add('show');
+  }
+}
+
+function wireTfSwipe(el,card){
+  let sx=0, dx=0, active=false;
+  const noB=document.getElementById('tfNo'), yesB=document.getElementById('tfYes');
+  el.addEventListener('pointerdown',e=>{
+    if(S.locked)return;
+    ensureAudio();sx=e.clientX;dx=0;active=true;
+    el.setPointerCapture(e.pointerId);
+    el.style.transition='none';
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!active)return;
+    dx=e.clientX-sx;
+    el.style.transform='translateX('+dx+'px) rotate('+(dx*0.04)+'deg)';
+    yesB.style.opacity=dx>20?Math.min(1,(dx-20)/60):0;
+    noB.style.opacity=dx<-20?Math.min(1,(-dx-20)/60):0;
+  });
+  const end=()=>{
+    if(!active)return;active=false;
+    yesB.style.opacity=0;noB.style.opacity=0;
+    el.style.transition='transform 160ms ease';
+    if(dx>65)answerTf(true);
+    else if(dx<-65)answerTf(false);
+    else el.style.transform='';
+  };
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointercancel',()=>{active=false;el.style.transform='';yesB.style.opacity=0;noB.style.opacity=0});
+}
+
+function handlePairClick(btn){
+  if(S.locked||btn.classList.contains('done'))return;
+  const side=btn.dataset.pside, ko=btn.dataset.pko;
+  sfx('tap');
+  if(side==='L')speak(ko);
+  if(!S.pairSel){
+    S.pairSel={btn,side,ko};
+    btn.classList.add('sel');
+    return;
+  }
+  if(S.pairSel.btn===btn){
+    btn.classList.remove('sel');S.pairSel=null;return;
+  }
+  if(S.pairSel.side===side){
+    S.pairSel.btn.classList.remove('sel');
+    S.pairSel={btn,side,ko};
+    btn.classList.add('sel');
+    return;
+  }
+  // Opposite sides selected -> check match!
+  const prev=S.pairSel;
+  S.pairSel=null;
+  prev.btn.classList.remove('sel');
+  if(prev.ko===ko){
+    sfx('ok');
+    speak(ko);
+    prev.btn.classList.add('done');
+    btn.classList.add('done');
+    S.pairDone.add(ko);
+    if(S.pairDone.size>=4){
+      S.locked=true;
+      setTimeout(nextCard,520);
+    }
+  }else{
+    sfx('bad');
+    [prev.btn,btn].forEach(x=>{x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad')});
+  }
+}
+
+function renderSnapSlots(){
+  const slots=document.querySelectorAll('#snapSlots .snap-slot');
+  slots.forEach((sl,i)=>{
+    const p=S.snapPicked[i];
+    if(p){sl.textContent=p.word;sl.classList.add('filled')}
+    else{sl.textContent='···';sl.classList.remove('filled')}
+  });
+}
+
+function handleSnapTile(btn){
+  if(S.locked||btn.classList.contains('used'))return;
+  const card=S.deck[S.step], sn=card.snap;
+  const word=btn.dataset.st;
+  sfx('tap');
+  speak(word);
+  if(S.snapPicked.length>=2)return;
+  S.snapPicked.push({word,btn});
+  btn.classList.add('used');
+  renderSnapSlots();
+
+  if(S.snapPicked.length===2){
+    const chosen=S.snapPicked.map(x=>x.word);
+    if(chosen[0]===sn.ans[0]&&chosen[1]===sn.ans[1]){
+      S.locked=true;
+      sfx('ok');
+      document.getElementById('snapResult').classList.add('show');
+      setTimeout(()=>speak(sn.ko),140);
+      setTimeout(nextCard,1150);
+    }else{
+      sfx('bad');
+      const box=document.getElementById('snapSlots');
+      box.classList.remove('bad');void box.offsetWidth;box.classList.add('bad');
+      setTimeout(()=>{
+        S.snapPicked.forEach(x=>x.btn.classList.remove('used'));
+        S.snapPicked=[];
+        renderSnapSlots();
+      },380);
+    }
+  }
+}
+
+/* ============================================================================
+   7. GLOBAL CLICK & KEYBOARD HANDLERS
+   ============================================================================ */
+document.addEventListener('click',e=>{
+  ensureAudio();
+  const say=e.target.closest('[data-say]');
+  if(say&&!e.target.closest('.drag-chip')){sfx('tap');speak(say.dataset.say);return}
+
+  const peek=e.target.closest('[data-peek-unit]');
+  if(peek){e.stopPropagation();sfx('tap');openUnitList(+peek.dataset.peekUnit,false);return}
+
+  const openU=e.target.closest('[data-open-unit]');
+  if(openU){sfx('tap');startUnit(+openU.dataset.openUnit);return}
+
+  const m4=e.target.closest('[data-m4]');
+  if(m4&&S.deck[S.step]?.type==='match4'){checkMatch4Slot(m4,S.deck[S.step].item);return}
+
+  const tf=e.target.closest('[data-tf]');
+  if(tf&&S.deck[S.step]?.type==='swipe'){answerTf(tf.dataset.tf==='true');return}
+
+  const pr=e.target.closest('[data-pside]');
+  if(pr&&S.deck[S.step]?.type==='pairs'){handlePairClick(pr);return}
+
+  const st=e.target.closest('[data-st]');
+  if(st&&S.deck[S.step]?.type==='snap'){handleSnapTile(st);return}
+
+  const unp=e.target.closest('[data-unpick]');
+  if(unp&&!S.locked){
+    const idx=+unp.dataset.unpick;
+    if(S.snapPicked[idx]){
+      S.snapPicked[idx].btn.classList.remove('used');
+      S.snapPicked.splice(idx,1);
+      renderSnapSlots();sfx('tap');
+    }
+    return;
+  }
+
+  const act=e.target.closest('[data-act]');
+  if(!act)return;
+  const a=act.dataset.act;
+  sfx('tap');
+  if(a==='toggleEn'){enOn=!enOn;syncHeaderToggles()}
+  else if(a==='toggleSlow'){slowSpeech=!slowSpeech;syncHeaderToggles()}
+  else if(a==='goHub'){showView('hubView')}
+  else if(a==='openUnitList'){openUnitList(S.unitIdx,false)}
+  else if(a==='startCurrentUnit'){startUnit(S.unitIdx)}
+  else if(a==='introNext'){sfx('swoosh');nextCard()}
+});
+
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('playView').classList.contains('active'))return;
+  const card=S.deck[S.step];if(!card)return;
+  if(card.type==='intro'&&(e.key==='Enter'||e.key===' '||e.key==='ArrowUp'||e.key==='ArrowRight')){e.preventDefault();sfx('swoosh');nextCard()}
+  else if(card.type==='swipe'&&e.key==='ArrowLeft'){e.preventDefault();answerTf(false)}
+  else if(card.type==='swipe'&&e.key==='ArrowRight'){e.preventDefault();answerTf(true)}
+});
+
+window.__bangul={startUnit,openUnitList,nextCard,renderCard,S,UNITS};
+
+initVoice();
+renderHub();
 </script>
 </body>
 </html>
