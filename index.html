@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" type="image/png" href="/icon-180.png">
 <link rel="preload" as="image" href="hw/dmg-deck.png?v=2">
-<link rel="preload" as="image" href="art/dmg-atlas.png?v=1">
+<link rel="preload" as="image" href="art/dmg-side-atlas.png?v=1">
 <link rel="preload" as="image" href="art/dmg-frame.png?v=1">
 <link rel="preload" as="image" href="art/dmg-frame-sm.png?v=1">
 <style>
@@ -733,71 +733,50 @@ const NAMES={
 };
 
 /* ============================================================================
-   3. CONTINUOUS WALKABLE 22x18 APARTMENT TILEMAP (2-Tile Architectural Walls!)
-   Tile codes: '#' outer wall cap, 'U'/'L' upper/lower wood north wall,
-               'u'/'l' upper/lower tile backsplash wall, '|' partition wall,
-               '.' wood floorboards, ',' kitchen/laundry tiles, '=' entry terrazzo,
-               'w' window wall tile, 'd' front door tile
+   3. CONTINUOUS 5-ROOM SIDE-SCROLLER SEOUL APARTMENT (Cutaway Elevation!)
+   Rooms from left to right: Laundry -> Bedroom -> Living Room -> Kitchen -> Entryway
    ============================================================================ */
-const MAP_W=22, MAP_H=18, TS=24;
-const MAP_ROWS=[
-  '######################',
-  '#UUUUUU#UUUUUUU#UUUUU#',
-  '#LLwLLL#LLwwLLL#LddLL#',
-  '#......|.......|=====#',
-  '#......|.......|=====#',
-  '#...............=====#',
-  '#...............=====#',
-  '#......|.......|=====#',
-  '########..############',
-  '#uuuuuu#..uuuuu#######',
-  '#llllww#..lllll#######',
-  '#,,,,,,|,,,,,,,#######',
-  '#,,,,,,|,,,,,,,#######',
-  '#,,,,,,,,,,,,,,#######',
-  '#,,,,,,,,,,,,,,#######',
-  '#,,,,,,|,,,,,,,#######',
-  '#,,,,,,|,,,,,,,#######',
-  '######################',
+const WORLD_W=1360;
+const ROOMS=[
+  {id:'laundry', x0:0,    x1:226,  style:'tile',  step:0},
+  {id:'bedroom', x0:238,  x1:548,  style:'wood',  step:0},
+  {id:'living',  x0:560,  x1:876,  style:'wood',  step:0},
+  {id:'kitchen', x0:888,  x1:1188, style:'tile',  step:0},
+  {id:'entry',   x0:1200, x1:1360, style:'entry', step:4}
 ];
+const DIVIDERS=[226, 548, 876, 1188]; // 12px structural archway walls between rooms
 
-function roomAt(tx,ty){
-  if(ty<=9){
-    if(tx<=7)return 'bedroom';
-    if(tx<=15)return 'living';
-    return 'entry';
-  }
-  return tx<=7?'laundry':'kitchen';
+function roomAtX(px){
+  for(const r of ROOMS){if(px<=r.x1+6)return r.id}
+  return 'entry';
+}
+function floorStepAtX(px){
+  return px>=1196?4:0;
 }
 
-/* Interactive World Objects + Solid Architectural Decor (zero blocked doorways!) */
+/* Interactive Objects along the continuous side-scroller elevation (clean non-overlapping zones!) */
 const OBJECTS=[
-  // Bedroom (cols 1..6, rows 3..7)
-  {id:'robe',      tx:1, ty:3, w:2, h:1, ko:'옷장', en:'Wardrobe', solid:true},
-  {id:'window',    tx:3, ty:2, w:1, h:1, ko:'창문', en:'Window',   solid:true},
-  {id:'nightstand',tx:4, ty:3, w:1, h:1, solid:true, decor:true},
-  {id:'bed',       tx:5, ty:3, w:2, h:2, ko:'침대', en:'Bed',      solid:true},
-  // Living room (cols 8..14, rows 3..7)
-  {id:'sofa',      tx:8, ty:3, w:2, h:1, ko:'소파', en:'Sofa',     solid:true},
-  {id:'window',    tx:10,ty:2, w:2, h:1, ko:'창문', en:'Window',   solid:true},
-  {id:'minji',     tx:11,ty:5, w:1, h:1, ko:'민지', en:'Minji',    solid:true},
-  {id:'tv',        tx:13,ty:3, w:2, h:1, ko:'텔레비전', en:'TV',   solid:true},
-  {id:'plant',     tx:14,ty:7, w:1, h:1, solid:true, decor:true},
-  // Entryway (cols 16..20, rows 3..7)
-  {id:'umbrella',  tx:16,ty:3, w:1, h:1, ko:'우산', en:'Umbrella', solid:true},
-  {id:'door',      tx:17,ty:2, w:2, h:1, ko:'현관문', en:'Front door', solid:true},
-  {id:'shoeRack',  tx:20,ty:3, w:1, h:1, solid:true, decor:true},
-  // Kitchen (cols 8..14, rows 11..16) — cols 8..9 stay open for Living<->Kitchen doorway!
-  {id:'sink',      tx:10,ty:11,w:1, h:1, solid:true, decor:true},
-  {id:'stove',     tx:11,ty:11,w:2, h:1, ko:'가스레인지', en:'Gas stove', solid:true},
-  {id:'cooker',    tx:13,ty:11,w:1, h:1, solid:true, decor:true},
-  {id:'fridge',    tx:14,ty:11,w:1, h:2, ko:'냉장고', en:'Fridge', solid:true},
-  {id:'eatTable',  tx:11,ty:14,w:2, h:2, ko:'식탁', en:'Dining table', solid:true},
-  // Laundry (cols 1..6, rows 11..16)
-  {id:'washer',    tx:1, ty:11,w:2, h:1, ko:'세탁기', en:'Washer', solid:true},
-  {id:'soap',      tx:4, ty:11,w:1, h:1, ko:'세제', en:'Detergent',solid:true},
-  {id:'window',    tx:5, ty:10,w:2, h:1, ko:'창문', en:'Window',   solid:true},
-  {id:'rack',      tx:3, ty:15,w:2, h:1, ko:'건조대', en:'Drying rack', solid:true}
+  // Laundry (0..226)
+  {id:'washer',   x:24,   w:48, z0:10,   z1:82,   ko:'세탁기', en:'Washer'},
+  {id:'soap',     x:84,   w:28, z0:82,   z1:118,  ko:'세제',   en:'Detergent'},
+  {id:'window',   x:116,  w:56, z0:118,  z1:164,  ko:'창문',   en:'Window', winKind:'sm'},
+  {id:'rack',     x:164,  w:54, z0:164,  z1:218,  ko:'건조대', en:'Drying rack'},
+  // Bedroom (238..548)
+  {id:'robe',     x:260,  w:56, z0:246,  z1:326,  ko:'옷장',   en:'Wardrobe'},
+  {id:'window',   x:334,  w:56, z0:326,  z1:396,  ko:'창문',   en:'Window', winKind:'sm'},
+  {id:'bed',      x:436,  w:80, z0:418,  z1:530,  ko:'침대',   en:'Bed'},
+  // Living Room (560..876)
+  {id:'sofa',     x:574,  w:76, z0:566,  z1:654,  ko:'소파',   en:'Sofa'},
+  {id:'window',   x:660,  w:72, z0:654,  z1:724,  ko:'창문',   en:'Window', winKind:'lg'},
+  {id:'minji',    x:734,  w:28, z0:724,  z1:776,  ko:'민지',   en:'Minji'},
+  {id:'tv',       x:812,  w:54, z0:798,  z1:870,  ko:'텔레비전', en:'TV'},
+  // Kitchen (888..1188)
+  {id:'stove',    x:940,  w:54, z0:926,  z1:1004, ko:'가스레인지', en:'Gas stove'},
+  {id:'fridge',   x:1034, w:38, z0:1022, z1:1084, ko:'냉장고', en:'Fridge'},
+  {id:'eatTable', x:1096, w:68, z0:1084, z1:1178, ko:'식탁',   en:'Dining table'},
+  // Entryway (1200..1360)
+  {id:'umbrella', x:1214, w:24, z0:1202, z1:1246, ko:'우산',   en:'Umbrella'},
+  {id:'door',     x:1292, w:54, z0:1276, z1:1352, ko:'현관문', en:'Front door'}
 ];
 
 /* Roommate Minji's Optional Playful Slice-of-Life Korean Requests (Pure Sandbox Loop!) */
@@ -846,8 +825,8 @@ const REQUESTS=[
    ============================================================================ */
 const DB='krgame.rpg.v1';
 const G={
-  px:3*TS, py:5*TS, dir:'down', walkFrame:0, moving:false, stepDist:0, lastRoom:'bedroom',
-  weather:'rain', windowOpen:true, tv:false, channel:0, flame:false,
+  px:358, dir:'right', walkFrame:0, moving:false, stepDist:0, lastRoom:'bedroom',
+  weather:'rain', windowOpen:true, tv:false, channel:0, flame:false, bedTidy:false,
   dish:'', carry:null, fed:false, washerLoad:null, soap:false, washed:false, washerSpinUntil:0, rackHasCloth:false,
   equip:{top:null,bottom:null,socks:false},
   reqIdx:0, reqActive:false,
@@ -869,29 +848,13 @@ function saveMeta(){try{localStorage.setItem(DB,JSON.stringify({enMode:G.enMode,
 function rem(ko,en,ex){if(!ko||!en)return;if(!G.words[ko])G.words[ko]=en;if(ex)G.examples[ko]=ex;saveMeta();updateTopBar()}
 
 /* ============================================================================
-   5. COLLISION & INTERACTION HELPERS
+   5. SIDE-SCROLLER MOVEMENT BOUNDS & PROXIMITY OBJECT TARGETING
    ============================================================================ */
-function isTileSolid(tx,ty){
-  if(tx<0||ty<0||tx>=MAP_W||ty>=MAP_H)return true;
-  const ch=MAP_ROWS[ty][tx];
-  if(ch!=='.'&&ch!==','&&ch!=='=')return true;
-  for(const o of OBJECTS){
-    if(o.solid&&tx>=o.tx&&tx<o.tx+o.w&&ty>=o.ty&&ty<o.ty+o.h)return true;
-  }
-  return false;
-}
-function canStand(px,py){
-  // Forgiving 14x13 foot hitbox centered on lower half of 24x24 tile for buttery doorway movement!
-  const pts=[[px+5,py+9],[px+18,py+9],[px+5,py+21],[px+18,py+21]];
-  return pts.every(([x,y])=>!isTileSolid(Math.floor(x/TS),Math.floor(y/TS)));
-}
+function clampX(x){return Math.max(18,Math.min(WORLD_W-18,x))}
 function facingObject(){
-  const cx=G.px+12, cy=G.py+15;
-  const vec={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[G.dir];
-  for(const dist of [16,24]){
-    const tx=Math.floor((cx+vec[0]*dist)/TS), ty=Math.floor((cy+vec[1]*dist)/TS);
-    const hit=OBJECTS.find(o=>!o.decor&&tx>=o.tx&&tx<o.tx+o.w&&ty>=o.ty&&ty<o.ty+o.h);
-    if(hit)return hit;
+  const cx=G.px;
+  for(const o of OBJECTS){
+    if(cx>=o.z0&&cx<=o.z1)return o;
   }
   return null;
 }
@@ -1017,11 +980,11 @@ function interact(){
     return;
   }
 
-  // 3. BED
+  // 3. BED (Visibly smooths or rumples the quilted duvet!)
   if(obj.id==='bed'){
     openRpgMenu('침대','Bed',[
-      {ko:'눕기',en:'Lie down',fn:()=>{closeRpgMenu();sfx('cloth');showDialogue('침대',L([['침대가','bed','침대'],['포근해요!','is cozy!','포근하다 — cozy']],'The bed feels cozy!'))}},
-      {ko:'이불 정리',en:'Make bed',fn:()=>{closeRpgMenu();sfx('cloth');showDialogue('침대',L([['이불을','blanket','이불'],['정리했어요.','tidied up','정리하다 — tidy']],'Made the bed neatly.'))}}
+      {ko:'눕기',en:'Lie down',fn:()=>{G.bedTidy=false;closeRpgMenu();sfx('cloth');showDialogue('침대',L([['침대가','bed','침대'],['포근해요!','is cozy!','포근하다 — cozy']],'The bed feels cozy!'))}},
+      {ko:'이불 정리',en:'Make bed',fn:()=>{G.bedTidy=true;closeRpgMenu();sfx('cloth');showDialogue('침대',L([['이불을','blanket','이불'],['정리했어요.','tidied up','정리하다 — tidy']],'Made the bed neatly.'))}}
     ],'bed');
     return;
   }
@@ -1252,29 +1215,30 @@ function interact(){
 }
 
 /* ============================================================================
-   8. 4-SHADE GAME BOY DMG PIXEL-ART ATLAS RENDERER (True Crisp Pixel Grid!)
-   Sprite sheet crafted pixel-by-pixel in art/build_dmg_atlas.py (TS = 24px).
+   8. 4-SHADE GAME BOY DMG SIDE-SCROLLER CUTAWAY RENDERER
+   Full-height elevation sprites crafted in art/build_dmg_side_atlas.py.
+   Zero vertical camera shift; UI menus & dialogue nest cleanly below floor slab!
    ============================================================================ */
 const DMG_C0='#182018', DMG_C1='#566350', DMG_C2='#a8b496', DMG_C3='#e5ebd7';
-const ATLAS_SPR={"bed":[2,2,44,54],"fridge":[48,2,24,52],"rug":[74,2,96,48],"front_door":[172,2,48,46],"robe_closed":[222,2,46,46],"robe_open":[270,2,46,46],"table_empty":[318,2,46,44],"table_meal":[366,2,46,44],"tv_off":[414,2,46,42],"tv_on_0":[462,2,46,42],"tv_on_1":[2,58,46,42],"win_1_chilly_0_0":[50,58,24,42],"win_1_chilly_0_1":[76,58,24,42],"win_1_chilly_1_0":[102,58,24,42],"win_1_chilly_1_1":[128,58,24,42],"win_1_clear_0_0":[154,58,24,42],"win_1_clear_0_1":[180,58,24,42],"win_1_clear_1_0":[206,58,24,42],"win_1_clear_1_1":[232,58,24,42],"win_1_rain_0_0":[258,58,24,42],"win_1_rain_0_1":[284,58,24,42],"win_1_rain_1_0":[310,58,24,42],"win_1_rain_1_1":[336,58,24,42],"win_2_chilly_0_0":[362,58,48,42],"win_2_chilly_0_1":[412,58,48,42],"win_2_chilly_1_0":[462,58,48,42],"win_2_chilly_1_1":[2,102,48,42],"win_2_clear_0_0":[52,102,48,42],"win_2_clear_0_1":[102,102,48,42],"win_2_clear_1_0":[152,102,48,42],"win_2_clear_1_1":[202,102,48,42],"win_2_rain_0_0":[252,102,48,42],"win_2_rain_0_1":[302,102,48,42],"win_2_rain_1_0":[352,102,48,42],"win_2_rain_1_1":[402,102,48,42],"washer_empty":[452,102,42,40],"washer_load":[2,146,42,40],"washer_spin_0":[46,146,42,40],"washer_spin_1":[90,146,42,40],"washer_spin_2":[134,146,42,40],"washer_spin_3":[178,146,42,40],"cooker":[222,146,24,36],"nightstand":[248,146,22,36],"sink":[272,146,24,36],"stove_off":[298,146,48,36],"stove_on_0":[348,146,48,36],"stove_on_1":[398,146,48,36],"stove_on_2":[448,146,48,36],"rack_empty":[2,188,44,34],"rack_full":[48,188,44,34],"sofa":[94,188,48,34],"plant":[144,188,22,32],"umb_empty":[168,188,20,32],"umb_full":[190,188,20,32],"shoe_rack":[212,188,24,30],"soap":[238,188,22,30],"minji_down_0":[262,188,20,26],"minji_down_1":[284,188,20,26],"minji_left_0":[306,188,20,26],"minji_left_1":[328,188,20,26],"minji_right_0":[350,188,20,26],"minji_right_1":[372,188,20,26],"minji_up_0":[394,188,20,26],"minji_up_1":[416,188,20,26],"p_none_jeans_down_0":[438,188,20,26],"p_none_jeans_down_1":[460,188,20,26],"p_none_jeans_down_2":[482,188,20,26],"p_none_jeans_left_0":[2,224,20,26],"p_none_jeans_left_1":[24,224,20,26],"p_none_jeans_left_2":[46,224,20,26],"p_none_jeans_right_0":[68,224,20,26],"p_none_jeans_right_1":[90,224,20,26],"p_none_jeans_right_2":[112,224,20,26],"p_none_jeans_up_0":[134,224,20,26],"p_none_jeans_up_1":[156,224,20,26],"p_none_jeans_up_2":[178,224,20,26],"p_none_none_down_0":[200,224,20,26],"p_none_none_down_1":[222,224,20,26],"p_none_none_down_2":[244,224,20,26],"p_none_none_left_0":[266,224,20,26],"p_none_none_left_1":[288,224,20,26],"p_none_none_left_2":[310,224,20,26],"p_none_none_right_0":[332,224,20,26],"p_none_none_right_1":[354,224,20,26],"p_none_none_right_2":[376,224,20,26],"p_none_none_up_0":[398,224,20,26],"p_none_none_up_1":[420,224,20,26],"p_none_none_up_2":[442,224,20,26],"p_shirt_jeans_down_0":[464,224,20,26],"p_shirt_jeans_down_1":[486,224,20,26],"p_shirt_jeans_down_2":[2,252,20,26],"p_shirt_jeans_left_0":[24,252,20,26],"p_shirt_jeans_left_1":[46,252,20,26],"p_shirt_jeans_left_2":[68,252,20,26],"p_shirt_jeans_right_0":[90,252,20,26],"p_shirt_jeans_right_1":[112,252,20,26],"p_shirt_jeans_right_2":[134,252,20,26],"p_shirt_jeans_up_0":[156,252,20,26],"p_shirt_jeans_up_1":[178,252,20,26],"p_shirt_jeans_up_2":[200,252,20,26],"p_shirt_none_down_0":[222,252,20,26],"p_shirt_none_down_1":[244,252,20,26],"p_shirt_none_down_2":[266,252,20,26],"p_shirt_none_left_0":[288,252,20,26],"p_shirt_none_left_1":[310,252,20,26],"p_shirt_none_left_2":[332,252,20,26],"p_shirt_none_right_0":[354,252,20,26],"p_shirt_none_right_1":[376,252,20,26],"p_shirt_none_right_2":[398,252,20,26],"p_shirt_none_up_0":[420,252,20,26],"p_shirt_none_up_1":[442,252,20,26],"p_shirt_none_up_2":[464,252,20,26],"p_sweater_jeans_down_0":[486,252,20,26],"p_sweater_jeans_down_1":[2,280,20,26],"p_sweater_jeans_down_2":[24,280,20,26],"p_sweater_jeans_left_0":[46,280,20,26],"p_sweater_jeans_left_1":[68,280,20,26],"p_sweater_jeans_left_2":[90,280,20,26],"p_sweater_jeans_right_0":[112,280,20,26],"p_sweater_jeans_right_1":[134,280,20,26],"p_sweater_jeans_right_2":[156,280,20,26],"p_sweater_jeans_up_0":[178,280,20,26],"p_sweater_jeans_up_1":[200,280,20,26],"p_sweater_jeans_up_2":[222,280,20,26],"p_sweater_none_down_0":[244,280,20,26],"p_sweater_none_down_1":[266,280,20,26],"p_sweater_none_down_2":[288,280,20,26],"p_sweater_none_left_0":[310,280,20,26],"p_sweater_none_left_1":[332,280,20,26],"p_sweater_none_left_2":[354,280,20,26],"p_sweater_none_right_0":[376,280,20,26],"p_sweater_none_right_1":[398,280,20,26],"p_sweater_none_right_2":[420,280,20,26],"p_sweater_none_up_0":[442,280,20,26],"p_sweater_none_up_1":[464,280,20,26],"p_sweater_none_up_2":[486,280,20,26],"floor_entry":[2,308,24,24],"floor_tile_0":[28,308,24,24],"floor_tile_1":[54,308,24,24],"floor_wood_0":[80,308,24,24],"floor_wood_1":[106,308,24,24],"kit_cabinet":[132,308,48,24],"wall_lo_tile":[182,308,24,24],"wall_lo_wood":[208,308,24,24],"wall_mid":[234,308,24,24],"wall_top":[260,308,24,24],"wall_up_tile":[286,308,24,24],"wall_up_wood":[312,308,24,24],"doormat":[338,308,44,20],"stool":[384,308,18,20],"wall_frame":[404,308,20,18],"wall_clock":[426,308,16,16],"emote_ask":[444,308,14,14],"emote_done":[460,308,14,14],"carry_bok":[476,308,12,12],"carry_egg":[490,308,12,12],"carry_fried":[2,334,12,12],"carry_kimchi":[16,334,12,12],"carry_umbrella":[30,334,12,12],"carry_wetShirt":[44,334,12,12],"slippers":[58,334,14,10]};
+const ATLAS_SPR={"door":[2,2,54,80],"stove_off":[58,2,54,76],"stove_on_0":[114,2,54,76],"stove_on_1":[170,2,54,76],"stove_on_2":[226,2,54,76],"robe_closed":[282,2,56,74],"robe_open":[340,2,78,74],"fridge_closed":[420,2,38,72],"fridge_open":[460,2,48,72],"win_lg_chilly_0_0":[510,2,72,58],"win_lg_chilly_0_1":[584,2,72,58],"win_lg_chilly_1_0":[658,2,72,58],"win_lg_chilly_1_1":[732,2,72,58],"win_lg_clear_0_0":[806,2,72,58],"win_lg_clear_0_1":[880,2,72,58],"win_lg_clear_1_0":[2,84,72,58],"win_lg_clear_1_1":[76,84,72,58],"win_lg_rain_0_0":[150,84,72,58],"win_lg_rain_0_1":[224,84,72,58],"win_lg_rain_1_0":[298,84,72,58],"win_lg_rain_1_1":[372,84,72,58],"tv_off":[446,84,54,56],"tv_on_0":[502,84,54,56],"tv_on_1":[558,84,54,56],"washer_empty":[614,84,48,54],"washer_load":[664,84,48,54],"washer_spin_0":[714,84,48,54],"washer_spin_1":[764,84,48,54],"washer_spin_2":[814,84,48,54],"washer_spin_3":[864,84,48,54],"win_sm_chilly_0_0":[914,84,56,54],"win_sm_chilly_0_1":[2,144,56,54],"win_sm_chilly_1_0":[60,144,56,54],"win_sm_chilly_1_1":[118,144,56,54],"win_sm_clear_0_0":[176,144,56,54],"win_sm_clear_0_1":[234,144,56,54],"win_sm_clear_1_0":[292,144,56,54],"win_sm_clear_1_1":[350,144,56,54],"win_sm_rain_0_0":[408,144,56,54],"win_sm_rain_0_1":[466,144,56,54],"win_sm_rain_1_0":[524,144,56,54],"win_sm_rain_1_1":[582,144,56,54],"cooker":[640,144,34,52],"shoe_cab":[676,144,36,52],"sink":[714,144,38,52],"bed_normal":[754,144,80,48],"bed_tidy":[836,144,80,48],"nightstand":[918,144,26,48],"plant":[946,144,32,48],"umb_empty":[980,144,24,48],"umb_full":[2,200,24,48],"minji_left_0":[28,200,28,46],"minji_left_1":[58,200,28,46],"minji_right_0":[88,200,28,46],"minji_right_1":[118,200,28,46],"p_none_jeans_0_left_0":[148,200,28,46],"p_none_jeans_0_left_1":[178,200,28,46],"p_none_jeans_0_left_2":[208,200,28,46],"p_none_jeans_0_left_3":[238,200,28,46],"p_none_jeans_0_right_0":[268,200,28,46],"p_none_jeans_0_right_1":[298,200,28,46],"p_none_jeans_0_right_2":[328,200,28,46],"p_none_jeans_0_right_3":[358,200,28,46],"p_none_jeans_1_left_0":[388,200,28,46],"p_none_jeans_1_left_1":[418,200,28,46],"p_none_jeans_1_left_2":[448,200,28,46],"p_none_jeans_1_left_3":[478,200,28,46],"p_none_jeans_1_right_0":[508,200,28,46],"p_none_jeans_1_right_1":[538,200,28,46],"p_none_jeans_1_right_2":[568,200,28,46],"p_none_jeans_1_right_3":[598,200,28,46],"p_none_none_0_left_0":[628,200,28,46],"p_none_none_0_left_1":[658,200,28,46],"p_none_none_0_left_2":[688,200,28,46],"p_none_none_0_left_3":[718,200,28,46],"p_none_none_0_right_0":[748,200,28,46],"p_none_none_0_right_1":[778,200,28,46],"p_none_none_0_right_2":[808,200,28,46],"p_none_none_0_right_3":[838,200,28,46],"p_none_none_1_left_0":[868,200,28,46],"p_none_none_1_left_1":[898,200,28,46],"p_none_none_1_left_2":[928,200,28,46],"p_none_none_1_left_3":[958,200,28,46],"p_none_none_1_right_0":[988,200,28,46],"p_none_none_1_right_1":[2,250,28,46],"p_none_none_1_right_2":[32,250,28,46],"p_none_none_1_right_3":[62,250,28,46],"p_shirt_jeans_0_left_0":[92,250,28,46],"p_shirt_jeans_0_left_1":[122,250,28,46],"p_shirt_jeans_0_left_2":[152,250,28,46],"p_shirt_jeans_0_left_3":[182,250,28,46],"p_shirt_jeans_0_right_0":[212,250,28,46],"p_shirt_jeans_0_right_1":[242,250,28,46],"p_shirt_jeans_0_right_2":[272,250,28,46],"p_shirt_jeans_0_right_3":[302,250,28,46],"p_shirt_jeans_1_left_0":[332,250,28,46],"p_shirt_jeans_1_left_1":[362,250,28,46],"p_shirt_jeans_1_left_2":[392,250,28,46],"p_shirt_jeans_1_left_3":[422,250,28,46],"p_shirt_jeans_1_right_0":[452,250,28,46],"p_shirt_jeans_1_right_1":[482,250,28,46],"p_shirt_jeans_1_right_2":[512,250,28,46],"p_shirt_jeans_1_right_3":[542,250,28,46],"p_shirt_none_0_left_0":[572,250,28,46],"p_shirt_none_0_left_1":[602,250,28,46],"p_shirt_none_0_left_2":[632,250,28,46],"p_shirt_none_0_left_3":[662,250,28,46],"p_shirt_none_0_right_0":[692,250,28,46],"p_shirt_none_0_right_1":[722,250,28,46],"p_shirt_none_0_right_2":[752,250,28,46],"p_shirt_none_0_right_3":[782,250,28,46],"p_shirt_none_1_left_0":[812,250,28,46],"p_shirt_none_1_left_1":[842,250,28,46],"p_shirt_none_1_left_2":[872,250,28,46],"p_shirt_none_1_left_3":[902,250,28,46],"p_shirt_none_1_right_0":[932,250,28,46],"p_shirt_none_1_right_1":[962,250,28,46],"p_shirt_none_1_right_2":[992,250,28,46],"p_shirt_none_1_right_3":[2,298,28,46],"p_sweater_jeans_0_left_0":[32,298,28,46],"p_sweater_jeans_0_left_1":[62,298,28,46],"p_sweater_jeans_0_left_2":[92,298,28,46],"p_sweater_jeans_0_left_3":[122,298,28,46],"p_sweater_jeans_0_right_0":[152,298,28,46],"p_sweater_jeans_0_right_1":[182,298,28,46],"p_sweater_jeans_0_right_2":[212,298,28,46],"p_sweater_jeans_0_right_3":[242,298,28,46],"p_sweater_jeans_1_left_0":[272,298,28,46],"p_sweater_jeans_1_left_1":[302,298,28,46],"p_sweater_jeans_1_left_2":[332,298,28,46],"p_sweater_jeans_1_left_3":[362,298,28,46],"p_sweater_jeans_1_right_0":[392,298,28,46],"p_sweater_jeans_1_right_1":[422,298,28,46],"p_sweater_jeans_1_right_2":[452,298,28,46],"p_sweater_jeans_1_right_3":[482,298,28,46],"p_sweater_none_0_left_0":[512,298,28,46],"p_sweater_none_0_left_1":[542,298,28,46],"p_sweater_none_0_left_2":[572,298,28,46],"p_sweater_none_0_left_3":[602,298,28,46],"p_sweater_none_0_right_0":[632,298,28,46],"p_sweater_none_0_right_1":[662,298,28,46],"p_sweater_none_0_right_2":[692,298,28,46],"p_sweater_none_0_right_3":[722,298,28,46],"p_sweater_none_1_left_0":[752,298,28,46],"p_sweater_none_1_left_1":[782,298,28,46],"p_sweater_none_1_left_2":[812,298,28,46],"p_sweater_none_1_left_3":[842,298,28,46],"p_sweater_none_1_right_0":[872,298,28,46],"p_sweater_none_1_right_1":[902,298,28,46],"p_sweater_none_1_right_2":[932,298,28,46],"p_sweater_none_1_right_3":[962,298,28,46],"rack_empty":[2,346,54,46],"rack_full":[58,346,54,46],"soap":[114,346,28,44],"sofa":[144,346,76,44],"table_empty":[222,346,68,44],"table_meal":[292,346,68,44],"kit_cabinets":[362,346,72,26],"pendant_lamp":[436,346,24,24],"wall_frame":[462,346,28,24],"wall_shelf":[492,346,40,20],"wall_clock":[534,346,18,18],"carry_bok":[554,346,14,16],"carry_egg":[570,346,14,16],"carry_fried":[586,346,14,16],"carry_kimchi":[602,346,14,16],"carry_umbrella":[618,346,14,16],"carry_wetShirt":[634,346,14,16],"emote_ask":[650,346,16,15],"emote_done":[668,346,16,15],"slippers":[686,346,16,8]};
 const atlasImg=new Image();
 let atlasReady=false;
 atlasImg.onload=()=>{atlasReady=true};
-atlasImg.src='art/dmg-atlas.png?v=1';
+atlasImg.src='art/dmg-side-atlas.png?v=1';
 
 const canvas=document.getElementById('gameCanvas');
 const ctx=canvas.getContext('2d');
 const lcdEl=document.getElementById('lcd');
-let CW=240, CH=256, tick=0;
+let CW=240, CH=280, tick=0, lastCamX=240;
 
 function syncCanvasSize(){
   const r=lcdEl.getBoundingClientRect();
   if(!r.width||!r.height)return;
-  // Exact integer physical-pixel scaling (~9.5-10.5 tiles wide just like classic Game Boy!)
   const dpr=window.devicePixelRatio||1;
-  const physScale=Math.max(1,Math.round((r.width*dpr)/232));
-  const nw=Math.max(168,Math.round((r.width*dpr)/physScale));
-  const nh=Math.max(168,Math.round((r.height*dpr)/physScale));
+  // Crisp ~224-252px wide viewport -> exact integer physical Retina scaling, generous full-height room framing!
+  const physScale=Math.max(1,Math.round((r.width*dpr)/236));
+  const nw=Math.max(180,Math.round((r.width*dpr)/physScale));
+  const nh=Math.max(200,Math.round((r.height*dpr)/physScale));
   if(nw!==CW||nh!==CH){CW=nw;CH=nh;canvas.width=CW;canvas.height=CH;ctx.imageSmoothingEnabled=false}
 }
 syncCanvasSize();
@@ -1287,207 +1251,258 @@ function spr(key,dx,dy){
   ctx.drawImage(atlasImg,s[0],s[1],s[2],s[3],dx|0,dy|0,s[2],s[3]);
 }
 
+function drawRoomShell(r, stageY, roomH){
+  const x0=r.x0, rw=r.x1-r.x0, st=r.step||0;
+  // Architectural cutaway ceiling slab & crown molding
+  ctx.fillStyle=DMG_C1;ctx.fillRect(x0,stageY,rw,5);
+  ctx.fillStyle=DMG_C2;ctx.fillRect(x0,stageY,rw,1);
+  ctx.fillStyle=DMG_C0;ctx.fillRect(x0,stageY+5,rw,1);
+  ctx.fillStyle=DMG_C3;ctx.fillRect(x0,stageY+6,rw,1);
+
+  const wallTop=stageY+7;
+  const floorTop=stageY+roomH-16+st;
+  const wallH=floorTop-wallTop;
+
+  if(r.style==='wood'||r.style==='entry'){
+    // Calm warm sage plaster upper wall w/ wide subtle vertical highlight stripes
+    const wainH=28;
+    const upH=wallH-wainH;
+    ctx.fillStyle=DMG_C2;ctx.fillRect(x0,wallTop,rw,upH);
+    ctx.fillStyle=DMG_C3;
+    for(let wx=x0;wx<x0+rw;wx+=16)ctx.fillRect(wx,wallTop,1,upH);
+    // Molded dado rail + vertical wood wainscoting
+    const wy=wallTop+upH;
+    ctx.fillStyle=DMG_C0;ctx.fillRect(x0,wy,rw,1);
+    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,wy+1,rw,1);
+    ctx.fillStyle=DMG_C1;ctx.fillRect(x0,wy+2,rw,wainH-2);
+    for(let wx=x0;wx<x0+rw;wx+=12){
+      ctx.fillStyle=DMG_C0;ctx.fillRect(wx,wy+2,1,wainH-2);
+      ctx.fillStyle=DMG_C2;ctx.fillRect(wx+1,wy+2,1,wainH-2);
+    }
+    // Baseboard trim
+    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,floorTop-3,rw,1);
+    ctx.fillStyle=DMG_C2;ctx.fillRect(x0,floorTop-2,rw,2);
+  }else{
+    // Clean kitchen & laundry ceramic subway wall tiles
+    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,wallTop,rw,wallH);
+    ctx.fillStyle=DMG_C2;
+    for(let ty=wallTop+7;ty<floorTop;ty+=8)ctx.fillRect(x0,ty,rw,1);
+    let ri=0;
+    for(let ty=wallTop;ty<floorTop;ty+=8,ri++){
+      for(let tx=x0+(ri%2?7:0);tx<x0+rw;tx+=14){
+        ctx.fillRect(tx,ty,1,Math.min(7,floorTop-ty));
+      }
+    }
+    // Subtle lower tile wainscot tint
+    ctx.fillStyle=DMG_C1;ctx.fillRect(x0,floorTop-2,rw,2);
+  }
+
+  // Perspective floor strip (15px deep!)
+  ctx.fillStyle=DMG_C0;ctx.fillRect(x0,floorTop,rw,1);
+  if(r.style==='entry'){
+    // Stepped-down dark terrazzo Korean Hyeongwan tiles!
+    ctx.fillStyle=DMG_C2;ctx.fillRect(x0,floorTop+1,rw,14);
+    ctx.fillStyle=DMG_C1;ctx.fillRect(x0,floorTop+7,rw,1);
+    for(let tx=x0;tx<x0+rw;tx+=14){
+      ctx.fillRect(tx,floorTop+1,1,14);
+      ctx.fillStyle=DMG_C3;ctx.fillRect(tx+3,floorTop+3,1,1);ctx.fillRect(tx+9,floorTop+10,1,1);
+      ctx.fillStyle=DMG_C1;
+    }
+  }else if(r.style==='tile'){
+    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,floorTop+1,rw,14);
+    ctx.fillStyle=DMG_C2;ctx.fillRect(x0,floorTop+7,rw,1);
+    for(let tx=x0;tx<x0+rw;tx+=16){
+      ctx.fillRect(tx,floorTop+1,1,14);
+      if(((tx-x0)/16)%2===0)ctx.fillRect(tx+2,floorTop+9,12,4);
+    }
+  }else{
+    // Warm staggered oak floorboards
+    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,floorTop+1,rw,14);
+    ctx.fillStyle=DMG_C2;
+    ctx.fillRect(x0,floorTop+5,rw,1);ctx.fillRect(x0,floorTop+10,rw,1);
+    for(let tx=x0;tx<x0+rw;tx+=24){
+      ctx.fillRect(tx,floorTop+1,1,4);
+      ctx.fillRect(tx+12,floorTop+6,1,4);
+      ctx.fillRect(tx+5,floorTop+11,1,4);
+    }
+  }
+
+  // Thick architectural concrete floor cutaway slab (Katana ZERO / A Space for the Unbound feel!)
+  ctx.fillStyle=DMG_C0;ctx.fillRect(x0,floorTop+15,rw,1);
+  ctx.fillStyle=DMG_C2;ctx.fillRect(x0,floorTop+16,rw,1);
+  ctx.fillStyle=DMG_C1;ctx.fillRect(x0,floorTop+17,rw,4);
+  ctx.fillStyle=DMG_C0;ctx.fillRect(x0,floorTop+21,rw,1);
+}
+
 function drawWorld(){
   tick++;
   ctx.fillStyle=DMG_C0;ctx.fillRect(0,0,CW,CH);
   if(!atlasReady)return;
 
-  const worldW=MAP_W*TS, worldH=MAP_H*TS;
-  let camX=worldW<=CW?Math.round((worldW-CW)/2):Math.max(0,Math.min(worldW-CW,Math.round(G.px+12-CW/2)));
-  let camY=worldH<=CH?Math.round((worldH-CH)/2):Math.max(0,Math.min(worldH-CH,Math.round(G.py+12-CH*0.44)));
+  // Constant vertical framing: top header space (0..stageY), 134px apartment cutaway, lower menu/dialogue zone!
+  const roomH=134;
+  const stageY=Math.round(Math.max(34,Math.min(54,CH*0.145)));
+  const floorY=stageY+roomH-6; // exact ground plane where furniture & characters stand!
+
+  // Smooth horizontal camera only (ZERO vertical shift EVER!)
+  const camX=Math.max(0,Math.min(WORLD_W-CW,Math.round(G.px-CW/2)));
+  lastCamX=camX;
 
   ctx.save();
-  ctx.translate(-camX,-camY);
+  ctx.translate(-camX,0);
 
-  // 1. Architectural Floor & 2-Tile North Walls
-  for(let ty=0;ty<MAP_H;ty++){
-    for(let tx=0;tx<MAP_W;tx++){
-      const ch=MAP_ROWS[ty][tx], x=tx*TS, y=ty*TS;
-      if(ch==='#'){spr('wall_top',x,y)}
-      else if(ch==='|'){
-        // Seamless continuous architectural partition wall (fuses cleanly vertically — zero stacked block seams!)
-        const aboveWall=ty>0&&'|#ULul'.includes(MAP_ROWS[ty-1][tx]);
-        const belowWall=ty+1<MAP_H&&'|#ULul'.includes(MAP_ROWS[ty+1][tx]);
-        ctx.fillStyle=DMG_C0;ctx.fillRect(x,y,TS,TS);
-        ctx.fillStyle=DMG_C1;ctx.fillRect(x+2,aboveWall?y:y+2,TS-4,TS-(aboveWall?0:2)-(belowWall?0:2));
-        ctx.fillStyle=DMG_C2;ctx.fillRect(x+4,aboveWall?y:y+3,TS-8,TS-(aboveWall?0:3)-(belowWall?0:6));
-        ctx.fillStyle=DMG_C3;ctx.fillRect(x+4,aboveWall?y:y+3,2,TS-(aboveWall?0:3)-(belowWall?0:6));
-        if(!belowWall){
-          // Clean 3/4 plaster wall end-cap & baseboard facing south into the doorway!
-          ctx.fillStyle=DMG_C0;ctx.fillRect(x+2,y+TS-6,TS-4,1);
-          ctx.fillStyle=DMG_C1;ctx.fillRect(x+2,y+TS-5,TS-4,3);
-          ctx.fillStyle=DMG_C2;ctx.fillRect(x+3,y+TS-5,TS-6,1);
-          ctx.fillStyle=DMG_C0;ctx.fillRect(x,y+TS-2,TS,2);
-        }
-      }
-      else if(ch==='U'){spr('wall_up_wood',x,y)}
-      else if(ch==='L'||ch==='w'||ch==='d'){
-        const isTileRoom=ty>=9;
-        spr(isTileRoom?'wall_lo_tile':'wall_lo_wood',x,y);
-      }
-      else if(ch==='u'){spr('wall_up_tile',x,y)}
-      else if(ch==='l'){spr('wall_lo_tile',x,y)}
-      else if(ch==='.'){
-        spr((tx+ty)%2===0?'floor_wood_0':'floor_wood_1',x,y);
-        // Subtle 2px baseboard floor shadow directly beneath north walls
-        if(ty>0&&'Lwlud#'.includes(MAP_ROWS[ty-1][tx])){
-          ctx.fillStyle=DMG_C2;ctx.fillRect(x,y,TS,2);
-        }
-      }
-      else if(ch===','){
-        spr((tx+ty)%2===0?'floor_tile_0':'floor_tile_1',x,y);
-        if(ty>0&&'lwu#'.includes(MAP_ROWS[ty-1][tx])){
-          ctx.fillStyle=DMG_C2;ctx.fillRect(x,y,TS,2);
-        }
-      }
-      else if(ch==='='){
-        spr('floor_entry',x,y);
-        if(ty>0&&'Ld#'.includes(MAP_ROWS[ty-1][tx])){
-          ctx.fillStyle=DMG_C1;ctx.fillRect(x,y,TS,2);
-        }
-      }
+  // 1. Cutaway Architectural Room Shells
+  for(const r of ROOMS)drawRoomShell(r,stageY,roomH);
+
+  // 2. Open Archway Room Dividers (12px structural lintel + crisp open passage so player walks seamlessly through!)
+  for(const dx of DIVIDERS){
+    const isEntryStep=(dx===1188);
+    // Upper structural header wall above doorway arch (top 36px of wall)
+    ctx.fillStyle=DMG_C0;ctx.fillRect(dx,stageY,12,44);
+    ctx.fillStyle=DMG_C1;ctx.fillRect(dx+2,stageY+1,8,41);
+    ctx.fillStyle=DMG_C2;ctx.fillRect(dx+3,stageY+2,3,39);
+    // Wooden archway trim posts framing passage
+    ctx.fillStyle=DMG_C0;ctx.fillRect(dx,stageY+44,12,3);
+    ctx.fillStyle=DMG_C3;ctx.fillRect(dx+1,stageY+45,10,1);
+    ctx.fillStyle=DMG_C1;ctx.fillRect(dx+2,stageY+47,8,roomH-63+(isEntryStep?4:0));
+    ctx.fillStyle=DMG_C0;ctx.fillRect(dx+1,stageY+47,1,roomH-63);ctx.fillRect(dx+10,stageY+47,1,roomH-63+(isEntryStep?4:0));
+    // Floor threshold lip (wooden step down into Korean Hyeongwan!)
+    const ty=stageY+roomH-16;
+    ctx.fillStyle=DMG_C2;ctx.fillRect(dx,ty+1,12,14);
+    ctx.fillStyle=DMG_C0;ctx.fillRect(dx,ty,12,1);ctx.fillRect(dx,ty+15,12,1);
+    ctx.fillStyle=DMG_C1;ctx.fillRect(dx,ty+16,12,5);
+    if(isEntryStep){
+      // Crisp wooden step riser down 4px to entryway terrazzo
+      ctx.fillStyle=DMG_C0;ctx.fillRect(dx+11,ty,2,19);
+      ctx.fillStyle=DMG_C3;ctx.fillRect(dx+9,ty+1,2,14);
     }
   }
 
-  // 2. Wall-Mounted Windows, Front Door & Cozy Wall Decor (spanning rows 1..2 & 9..10!)
+  // 3. Wall-Mounted Windows, Ceiling Lamps, Shelves, Clocks & Kitchen Cabinets
   const wthKey=G.weather==='sunny'?'clear':G.weather;
   const wOp=G.windowOpen?1:0;
   const wFr=(tick>>4)&1;
-  // Bedroom 1-tile window (tx:3, ty:2), Living 2-tile window (tx:10..11, ty:2), Laundry 2-tile window (tx:5..6, ty:10)
-  spr('win_1_'+wthKey+'_'+wOp+'_'+wFr, 3*TS, 1*TS+4);
-  spr('win_2_'+wthKey+'_'+wOp+'_'+wFr, 10*TS, 1*TS+4);
-  spr('win_2_'+wthKey+'_'+wOp+'_'+wFr, 5*TS, 9*TS+4);
-  // Delicate sunlit window shimmer across floor beneath windows when weather is sunny (preserves floor texture!)
+  // Laundry window, Bedroom window, Living Room panoramic Namsan Tower window!
+  spr('win_sm_'+wthKey+'_'+wOp+'_'+wFr, 116, stageY+24);
+  spr('win_sm_'+wthKey+'_'+wOp+'_'+wFr, 334, stageY+24);
+  spr('win_lg_'+wthKey+'_'+wOp+'_'+wFr, 660, stageY+20);
+
+  // Warm diagonal morning sunbeams streaming across walls & floor when weather is sunny!
   if(G.weather==='sunny'){
-    ctx.fillStyle='rgba(229,235,215,0.52)';
-    for(const [wx,wy,ww] of [[3*TS+3,3*TS+2,18],[10*TS+4,3*TS+2,40],[5*TS+4,11*TS+2,40]]){
-      for(let dy=0;dy<14;dy++){
-        ctx.fillRect(wx+(dy>>1),wy+dy,ww,1);
+    ctx.fillStyle='rgba(229,235,215,0.22)';
+    for(const [wx,ww] of [[124,40],[342,40],[668,56]]){
+      for(let dy=0;dy<58;dy++){
+        ctx.fillRect(wx+(dy>>1),stageY+76+dy,ww,1);
       }
     }
   }
-  // Open-window rain breeze specks drifting inside!
-  if(G.windowOpen&&G.weather==='rain'){
-    ctx.fillStyle=DMG_C1;
-    const ro=(tick>>2)%10;
-    ctx.fillRect(3*TS+15-(ro>>1),3*TS+2+ro,1,2);
-    ctx.fillRect(11*TS+14-(ro>>1),3*TS+2+((ro+5)%10),1,2);
-  }
-  // Entryway Korean steel apartment front door (tx:17..18, rows 1..2)
-  spr('front_door', 17*TS, 1*TS+2);
-  // Wall decor: Bedroom framed mountain art, Living Room analog wall clock, Kitchen upper cupboards!
-  spr('wall_frame', 4*TS+2, 1*TS+6);
-  spr('wall_clock', 12*TS+4, 1*TS+8);
-  spr('kit_cabinet', 11*TS, 9*TS+2);
 
-  // 3. Cozy Ground-Level Floor Props (Rugs, Doormat, Slippers, Dining Stools)
-  spr('rug', 9*TS, 5*TS);
-  spr('doormat', 17*TS+2, 3*TS+2);
-  spr('slippers', 4*TS+5, 4*TS+10);
-  spr('stool', 10*TS+5, 14*TS+12);
-  spr('stool', 13*TS+2, 14*TS+12);
+  // Cozy wall decor (pendant lamp, mountain art, bookshelf, wall clock, kitchen upper cabinets!)
+  spr('pendant_lamp', 392, stageY+6);
+  spr('wall_frame',   434, stageY+22);
+  spr('wall_shelf',   590, stageY+26);
+  spr('wall_clock',   740, stageY+22);
+  spr('kit_cabinets', 902, stageY+16);
 
-  // 4. Collect All Furniture, Solid Decor & Characters for Authentic Y-Sorted Depth!
-  const drawList=[];
+  // Living Room woven fringed floor rug along the perspective floorboards!
+  ctx.fillStyle=DMG_C1;ctx.fillRect(584,floorY-8,176,10);
+  ctx.fillStyle=DMG_C2;ctx.fillRect(586,floorY-7,172,8);
+  ctx.fillStyle=DMG_C3;ctx.fillRect(588,floorY-6,168,6);
+  ctx.fillStyle=DMG_C2;
+  for(let rx=592;rx<752;rx+=8){ctx.fillRect(rx,floorY-4,4,2)}
+
+  // 4. Full-Height Side-View Furniture & Appliances (behind player walking lane!)
   const robeOpen=!!(G.menu&&G.menu.objId==='robe');
+  const fridgeOpen=!!(G.menu&&G.menu.objId==='fridge');
   const washerSpin=performance.now()<G.washerSpinUntil||(G.washerLoad&&G.soap&&!G.washed);
 
-  for(const o of OBJECTS){
-    if(o.id==='window'||o.id==='door'||o.id==='minji')continue;
-    const x=o.tx*TS, y=o.ty*TS, w=o.w*TS, h=o.h*TS;
-    const botY=y+h;
-    let key=null, ox=0, oy=0;
+  // Laundry
+  const wKey=washerSpin?'washer_spin_'+((tick>>2)&3):(G.washerLoad?'washer_load':'washer_empty');
+  spr(wKey, 24, floorY-54);
+  spr('soap', 84, floorY-44);
+  spr(G.rackHasCloth?'rack_full':'rack_empty', 164, floorY-46);
 
-    if(o.id==='robe'){key=robeOpen?'robe_open':'robe_closed';ox=1;oy=botY-46+2}
-    else if(o.id==='bed'){key='bed';ox=2;oy=botY-54+3}
-    else if(o.id==='nightstand'){key='nightstand';ox=1;oy=botY-36+2}
-    else if(o.id==='sofa'){key='sofa';ox=0;oy=botY-34+3}
-    else if(o.id==='tv'){key=G.tv?'tv_on_'+((tick>>4)&1):'tv_off';ox=1;oy=botY-42+2}
-    else if(o.id==='plant'){key='plant';ox=1;oy=botY-32+2}
-    else if(o.id==='umbrella'){key=G.carry==='umbrella'?'umb_empty':'umb_full';ox=2;oy=botY-32+2}
-    else if(o.id==='shoeRack'){key='shoe_rack';ox=0;oy=botY-30+2}
-    else if(o.id==='sink'){key='sink';ox=0;oy=botY-36+2}
-    else if(o.id==='stove'){key=G.flame?'stove_on_'+((tick>>3)%3):'stove_off';ox=0;oy=botY-36+2}
-    else if(o.id==='cooker'){key='cooker';ox=0;oy=botY-36+2}
-    else if(o.id==='fridge'){key='fridge';ox=0;oy=botY-52+3}
-    else if(o.id==='eatTable'){key=(G.carry==='fried'||G.carry==='bok'||G.fed)?'table_meal':'table_empty';ox=1;oy=botY-44+2}
-    else if(o.id==='washer'){
-      key=washerSpin?'washer_spin_'+((tick>>2)&3):(G.washerLoad?'washer_load':'washer_empty');
-      ox=3;oy=botY-40+2;
-    }
-    else if(o.id==='soap'){key='soap';ox=1;oy=botY-30+2}
-    else if(o.id==='rack'){key=G.rackHasCloth?'rack_full':'rack_empty';ox=2;oy=botY-34+3}
+  // Bedroom
+  if(robeOpen)spr('robe_open', 249, floorY-74);
+  else spr('robe_closed', 260, floorY-74);
+  spr('nightstand', 402, floorY-48);
+  spr(G.bedTidy?'bed_tidy':'bed_normal', 436, floorY-48);
+  spr('slippers', 416, floorY-3);
 
-    if(key)drawList.push({sortY:botY,fn:()=>spr(key,x+ox,oy)});
+  // Living Room
+  spr('sofa', 574, floorY-44);
+  spr('plant', 772, floorY-48);
+  spr(G.tv?'tv_on_'+((tick>>4)&1):'tv_off', 812, floorY-56);
+
+  // Kitchen
+  spr('sink', 902, floorY-52);
+  spr(G.flame?'stove_on_'+((tick>>3)%3):'stove_off', 940, floorY-76);
+  spr('cooker', 994, floorY-52);
+  spr(fridgeOpen?'fridge_open':'fridge_closed', 1034, floorY-72);
+  spr((G.carry==='fried'||G.carry==='bok'||G.fed)?'table_meal':'table_empty', 1096, floorY-44);
+
+  // Entryway (stepped down 4px!)
+  const fE=floorY+4;
+  spr(G.carry==='umbrella'?'umb_empty':'umb_full', 1214, fE-48);
+  spr('shoe_cab', 1246, fE-52);
+  spr('door', 1292, fE-80);
+
+  // 5. Roommate Minji (turns smoothly left/right to watch you!)
+  const mDir=G.px<748?'left':'right';
+  const mFr=(tick>>5)&1;
+  spr('minji_'+mDir+'_'+mFr, 734, floorY-44);
+  const reqReady=G.reqActive&&REQUESTS[G.reqIdx].check();
+  spr(reqReady?'emote_done':'emote_ask', 740, floorY-61+((tick>>4)&1));
+
+  // 6. Player Character (28x46 full-body side-view with live outfit & carried item!)
+  const pFloor=floorY+floorStepAtX(G.px);
+  const px=Math.round(G.px-14);
+  const py=pFloor-43;
+  const topKey=G.equip.top||'none';
+  const botKey=G.equip.bottom||'none';
+  const sockKey=G.equip.socks?1:0;
+  const st=G.moving?((G.walkFrame>>3)&3):0;
+  spr('p_'+topKey+'_'+botKey+'_'+sockKey+'_'+G.dir+'_'+st, px, py);
+  if(G.carry){
+    const cx=G.dir==='left'?px-4:px+18;
+    const cy=py+17+(st%2?1:0);
+    spr('carry_'+G.carry, cx, cy);
   }
 
-  // Minji (turns gently toward you when you walk near her!)
-  const minjiObj=OBJECTS.find(o=>o.id==='minji');
-  if(minjiObj){
-    const mx=minjiObj.tx*TS, my=minjiObj.ty*TS;
-    const dx=G.px-mx, dy=G.py-my;
-    let mDir='down';
-    if(Math.hypot(dx,dy)<TS*2.6){
-      mDir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy<0?'up':'down');
-    }
-    const mFr=(tick>>5)&1;
-    drawList.push({
-      sortY:my+TS,
-      fn:()=>{
-        spr('minji_'+mDir+'_'+mFr,mx+2,my-2);
-        const ready=G.reqActive&&REQUESTS[G.reqIdx].check();
-        const by=my-16+((tick>>4)&1);
-        spr(ready?'emote_done':'emote_ask',mx+5,by);
-      }
-    });
-  }
-
-  // Player (with live equipped clothes & carried item sprite!)
-  const px=Math.round(G.px), py=Math.round(G.py);
-  drawList.push({
-    sortY:py+TS,
-    fn:()=>{
-      const topKey=G.equip.top||'none';
-      const botKey=G.equip.bottom||'none';
-      const st=G.moving?(((G.walkFrame>>3)&1)?1:2):0;
-      spr('p_'+topKey+'_'+botKey+'_'+G.dir+'_'+st,px+2,py-2);
-      if(G.carry){
-        const cx=G.dir==='left'?px-4:px+14;
-        const cy=py+5+(st?1:0);
-        spr('carry_'+G.carry,cx,cy);
-      }
-    }
-  });
-
-  drawList.sort((a,b)=>a.sortY-b.sortY);
-  for(const item of drawList)item.fn();
-
-  // 5. Crisp Game Boy Corner Brackets + Bouncing Pointer Chevron above Faced Object (NO boxy strokeRect!)
+  // 7. Crisp Floating Pixel Pointer Chevron above Active Interactable Object!
   const faced=facingObject();
-  if(faced&&!G.dlg&&!G.menu){
-    const fx=faced.tx*TS, fy=faced.ty*TS, fw=faced.w*TS, fh=faced.h*TS;
-    if((tick>>4)%2===0){
-      ctx.fillStyle=DMG_C0;
-      const b=5;
-      // 4 subtle corner brackets around base footprint
-      ctx.fillRect(fx,fy,b,1);ctx.fillRect(fx,fy,1,b);
-      ctx.fillRect(fx+fw-b,fy,b,1);ctx.fillRect(fx+fw-1,fy,1,b);
-      ctx.fillRect(fx,fy+fh-1,b,1);ctx.fillRect(fx,fy+fh-b,1,b);
-      ctx.fillRect(fx+fw-b,fy+fh-1,b,1);ctx.fillRect(fx+fw-1,fy+fh-b,1,b);
-    }
-    if(faced.id!=='minji'){
-      const topLift=(faced.id==='robe'||faced.id==='fridge'||faced.id==='tv'||faced.id==='washer'||faced.id==='bed')?16:8;
-      const ay=Math.max(4,fy-topLift+((tick>>4)&1));
-      const ax=Math.round(fx+fw/2);
-      // Cream halo + ink downward chevron pointer
-      ctx.fillStyle=DMG_C3;
-      ctx.fillRect(ax-4,ay-1,9,3);ctx.fillRect(ax-3,ay+2,7,1);ctx.fillRect(ax-2,ay+3,5,1);ctx.fillRect(ax-1,ay+4,3,1);
-      ctx.fillStyle=DMG_C0;
-      ctx.fillRect(ax-3,ay,7,2);ctx.fillRect(ax-2,ay+2,5,1);ctx.fillRect(ax-1,ay+3,3,1);ctx.fillRect(ax,ay+4,1,1);
-    }
+  if(faced&&!G.dlg&&!G.menu&&faced.id!=='minji'){
+    const ax=Math.round(faced.x+faced.w/2);
+    const topOffset=
+      faced.id==='door'?84:
+      (faced.id==='robe'||faced.id==='fridge'||faced.id==='stove')?78:
+      (faced.id==='window')?114:
+      (faced.id==='tv'||faced.id==='washer')?60:52;
+    const fy=floorY+(faced.x>=1200?4:0);
+    const ay=Math.max(stageY+9,fy-topOffset+((tick>>4)&1));
+    ctx.fillStyle=DMG_C3;
+    ctx.fillRect(ax-5,ay-1,11,3);ctx.fillRect(ax-4,ay+2,9,1);ctx.fillRect(ax-3,ay+3,7,1);ctx.fillRect(ax-2,ay+4,5,1);ctx.fillRect(ax-1,ay+5,3,1);
+    ctx.fillStyle=DMG_C0;
+    ctx.fillRect(ax-4,ay,9,2);ctx.fillRect(ax-3,ay+2,7,1);ctx.fillRect(ax-2,ay+3,5,1);ctx.fillRect(ax-1,ay+4,3,1);ctx.fillRect(ax,ay+5,1,1);
   }
 
   ctx.restore();
+
+  // 8. Minimal Pixel Apartment Cutaway Floor-Bar right below the floor slab (shows room position at a glance!)
+  const barW=130, barX=Math.round((CW-barW)/2), barY=stageY+roomH+12;
+  const curRm=roomAtX(G.px);
+  ctx.fillStyle=DMG_C1;ctx.fillRect(barX-1,barY-1,barW+2,7);
+  for(const r of ROOMS){
+    const rx=barX+Math.round((r.x0/WORLD_W)*barW);
+    const rw=Math.max(4,Math.round(((r.x1-r.x0)/WORLD_W)*barW)-1);
+    ctx.fillStyle=r.id===curRm?DMG_C2:DMG_C0;
+    ctx.fillRect(rx,barY,rw,5);
+  }
+  // Tiny Minji dot & Player cursor dot on floor-bar
+  const minjiDot=barX+Math.round((748/WORLD_W)*barW);
+  ctx.fillStyle=DMG_C2;ctx.fillRect(minjiDot,barY+1,2,3);
+  const playerDot=barX+Math.round((G.px/WORLD_W)*barW);
+  ctx.fillStyle=DMG_C3;ctx.fillRect(playerDot-1,barY,3,5);
 }
 
 /* ============================================================================
@@ -1520,7 +1535,7 @@ function showRoomToast(rm){
 }
 
 function updateHUD(){
-  const rm=roomAt(Math.floor((G.px+12)/TS),Math.floor((G.py+15)/TS));
+  const rm=roomAtX(G.px);
   if(rm!==G.lastRoom){G.lastRoom=rm;showRoomToast(rm)}
   document.getElementById('hudRoomKo').textContent=NAMES[rm][0];
   document.getElementById('hudRoomEn').textContent=NAMES[rm][1];
@@ -1546,27 +1561,16 @@ function updateHUD(){
 
 function stepLoop(){
   const d=activeDir();
-  if(d&&!G.dlg&&!G.menu){
+  if((d==='left'||d==='right')&&!G.dlg&&!G.menu){
     G.dir=d;
-    const sp=2.1;
-    let dx=d==='left'?-sp:d==='right'?sp:0;
-    let dy=d==='up'?-sp:d==='down'?sp:0;
-    let moved=false;
-    if(canStand(G.px+dx,G.py+dy)){G.px+=dx;G.py+=dy;moved=true}
-    else{
-      // Classic Zelda/Pokémon corner nudge so walking through doorways never snags!
-      if(dx!==0){
-        if(canStand(G.px+dx,G.py-3)){G.py-=1.5;moved=true}
-        else if(canStand(G.px+dx,G.py+3)){G.py+=1.5;moved=true}
-      }else if(dy!==0){
-        if(canStand(G.px-3,G.py+dy)){G.px-=1.5;moved=true}
-        else if(canStand(G.px+3,G.py+dy)){G.px+=1.5;moved=true}
-      }
-    }
+    const sp=2.45;
+    const nx=clampX(G.px+(d==='left'?-sp:sp));
+    const moved=nx!==G.px;
+    G.px=nx;
     G.moving=moved;
     if(moved){
       G.walkFrame++;G.stepDist+=sp;
-      if(G.stepDist>=21){G.stepDist=0;sfx('walk')}
+      if(G.stepDist>=24){G.stepDist=0;sfx('walk')}
     }
   }else{
     G.moving=false;
@@ -1628,12 +1632,17 @@ function setPadDir(dir,nx=0,ny=0){
   heldDirs.clear();
   set3dDpad(nx,ny);
   if(dir&&dir!==lastPadDir)haptic('tap');
+  const fresh=(dir&&dir!==lastPadDir);
   lastPadDir=dir;
   if(dir){
     if(G.menu){
       if(dir==='up'){G.menuSel=(G.menuSel-1+G.menu.options.length)%G.menu.options.length;sfx('blip');renderRpgMenu()}
       if(dir==='down'){G.menuSel=(G.menuSel+1)%G.menu.options.length;sfx('blip');renderRpgMenu()}
-    }else heldDirs.add(dir);
+    }else if(dir==='up'&&fresh&&!G.dlg&&facingObject()){
+      interact();
+    }else if(dir==='left'||dir==='right'){
+      heldDirs.add(dir);
+    }
   }
 }
 dpad.addEventListener('pointerdown',e=>{
@@ -1738,7 +1747,7 @@ document.addEventListener('click',e=>{
     speak(k,true,'m');
   }
   else if(c==='reset'){
-    modal.close();G.px=3*TS;G.py=5*TS;G.dir='down';G.lastRoom='bedroom';G.carry=null;G.fed=false;G.equip={top:null,bottom:null,socks:false};
+    modal.close();G.px=358;G.dir='right';G.lastRoom='bedroom';G.carry=null;G.fed=false;G.bedTidy=false;G.equip={top:null,bottom:null,socks:false};
     G.reqActive=false;closeDialogue();closeRpgMenu();sfx('quest');
   }
   else if(c==='close'){modal.close()}
@@ -1756,7 +1765,9 @@ document.addEventListener('keydown',e=>{
       set3dDpad(0,dir==='up'?-1:dir==='down'?1:0);
       if(dir==='up'){G.menuSel=(G.menuSel-1+G.menu.options.length)%G.menu.options.length;sfx('blip');renderRpgMenu()}
       if(dir==='down'){G.menuSel=(G.menuSel+1)%G.menu.options.length;sfx('blip');renderRpgMenu()}
-    }else{heldDirs.add(dir);syncKeyboard3dDpad()}
+    }else if(dir==='up'&&!e.repeat&&!G.dlg&&facingObject()){
+      interact();
+    }else if(dir==='left'||dir==='right'){heldDirs.add(dir);syncKeyboard3dDpad()}
     return;
   }
   if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat){haptic('heavy');if(deck3d)deck3d.setA(true);interact()}}
@@ -1792,9 +1803,9 @@ function openModal(type){
          '<p>1. Tap Safari&rsquo;s <strong>Share</strong> button (box with up arrow) at the bottom.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Open <strong>KR Game</strong> from your Home Screen icon.</p>';
   }else if(type==='help'){
     title='How to Play · KR Game';
-    body='<p><strong>Move:</strong> Hold or slide the thumb D-pad (or Arrow/WASD keys) to walk between all 5 rooms: Bedroom, Living Room, Kitchen, Laundry, and Entryway.</p>'+
-         '<p><strong>A Button:</strong> Interact with furniture or talk to your roommate <strong>민지 (Minji)</strong> in the living room for fun spoken Korean requests.</p>'+
-         '<p><strong>B Button &amp; SELECT:</strong> Hold <strong>B</strong> to peek English, press <strong>SELECT</strong> for word-by-word glosses, or tap any Korean word in dialogue to hear &amp; inspect it.</p>';
+    body='<p><strong>Move:</strong> Hold Left / Right on the D-pad (or Arrow/AD keys) to walk smoothly across all 5 connected rooms: Laundry, Bedroom, Living Room, Kitchen, and Entryway.</p>'+
+         '<p><strong>A Button (or Up):</strong> Open an object&rsquo;s Korean action menu or talk to your roommate <strong>민지 (Minji)</strong> in the living room.</p>'+
+         '<p><strong>B Button &amp; SELECT:</strong> Close menus, hold <strong>B</strong> to peek English, press <strong>SELECT</strong> for word-by-word glosses, or tap any Korean word in dialogue to hear &amp; inspect it.</p>';
   }else{
     const standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
     title='KR Game · Menu';
