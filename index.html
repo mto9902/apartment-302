@@ -1293,9 +1293,8 @@ function drawWorld(){
   if(!atlasReady)return;
 
   const worldW=MAP_W*TS, worldH=MAP_H*TS;
-  const targetY=G.dlg?CH*0.37:CH*0.48;
   let camX=worldW<=CW?Math.round((worldW-CW)/2):Math.max(0,Math.min(worldW-CW,Math.round(G.px+12-CW/2)));
-  let camY=worldH<=CH?Math.round((worldH-CH)/2):Math.max(0,Math.min(worldH-CH,Math.round(G.py+12-targetY)));
+  let camY=worldH<=CH?Math.round((worldH-CH)/2):Math.max(0,Math.min(worldH-CH,Math.round(G.py+12-CH*0.44)));
 
   ctx.save();
   ctx.translate(-camX,-camY);
