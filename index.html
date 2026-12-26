@@ -7,19 +7,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="KR Game">
-<title>KR Game</title>
+<meta name="apple-mobile-web-app-title" content="말판 · MALPAN">
+<title>말판 · MALPAN</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" type="image/png" href="/icon-180.png">
 <link rel="preload" as="image" href="hw/dmg-deck.png?v=2">
-<link rel="preload" as="image" href="art/dmg-side-atlas.png?v=1">
+<link rel="preload" as="image" href="art/malpan-atlas.png?v=1">
 <link rel="preload" as="image" href="art/dmg-frame.png?v=1">
 <link rel="preload" as="image" href="art/dmg-frame-sm.png?v=1">
 <style>
-/* KR Game — Walkable 4-Shade Game Boy DMG Korean Apartment RPG
-   Concept A Classic Warm Off-White DMG shell rendered in Blender 5.2 Cycles.
-   In-LCD UI grounded directly in Pokemon Crystal 9-slice pixel frames & Galmuri Korean bitmap fonts. */
+/* 말판 (MALPAN) — Reality-Rewriting Korean Clause Puzzle Cartridge
+   4-Shade Game Boy DMG palette (#e5ebd7, #a8b496, #566350, #182018),
+   Blender 5.2 -> Three.js 3D Concept A DMG shell, Pokemon Crystal 9-slice frames & Galmuri pixel fonts. */
 @font-face{font-family:'Galmuri11';src:url('fonts/Galmuri11.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Galmuri11';src:url('fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Galmuri9';src:url('fonts/Galmuri9.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -28,18 +28,13 @@
   --type:Geneva,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --px:'Galmuri11',"Apple SD Gothic Neo","Noto Sans KR",monospace;
   --pxs:'Galmuri9','Galmuri11',"Apple SD Gothic Neo","Noto Sans KR",monospace;
-  --mono:'Galmuri9',ui-monospace,Menlo,Monaco,monospace;
   --dmg-3:#e5ebd7;
   --dmg-2:#a8b496;
   --dmg-1:#566350;
   --dmg-0:#182018;
-  --paper:#e5ebd7;
-  --ink:#182018;
   --putty:#d2cfcb;
-  --bezel:#72757c;
   --navy:#25336d;
 }
-@font-face{font-family:ApartmentMenu;src:url('data:font/woff;base64,d09GRgABAAAAAAc8AAoAAAAAISgAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC4AAABgRRhEL2NtYXAAAAHEAAAAZAAAAIQCKQL6Z2x5ZgAAAogAAAOTAAAbpCGkIH9oZWFkAAAA9AAAADYAAAA2MD9wWmhoZWEAAAEsAAAAHQAAACQFwgLvaG10eAAAAZQAAAAwAAAAuFmAAABsb2NhAAACKAAAAF4AAABequ2kKm1heHAAAAFMAAAAGAAAACAARwBibmFtZQAABhwAAABfAAAAdRSjbERwb3N0AAAGfAAAAL0AAAHm25rgEQABAAAAAQAAfeSpnF8PPPUAAwQAAAAAAOdUFrEAAAAA51QWsQAA/4ACgAKAAAAAAwACAAAAAAAAeJxjYGRgYHb47wAkGYCggamBgZEBFegBAEI+ArgAAAB4nGNgZGBg0GNIYJBgAAEmBjQAABDDAKp4nGNgZvzEOIGBlYGFgTBgRObYAwGQUmCoZHb478DAwOzAcABNvQIDAwABiwXMAAB4nGNiYGBgwoUbEGxmJHHGAzjYIOwAEQOxmQ6gmgdTi6wHXQ0cO2AXh9kBAG1+BtR4nGNgYGBiYGBgBmIRIMkIplkYCoC0BIMAUISDQYHBisGZwZXBlyGAIZQhHChXzlD5/z9QhQKDAYMjUMYbKpPIUASW4f3/6f+B//v/7/q/4/+W/5v/r/q/8v8KsNlYAQDJuh0SAAAAAABrANEBGwFbAbsB+QJ1AsoDOQPDBAMEXQSMBOgFIwViBbgGFwZJBocG3AcZB48H3QgnCHwIrgjeCRcJZQmyCigKggrtCy0LdwvCDBMMWAy0DPINWQ21DdIN0gAAeJzNWT1vFDEQfb4QXRIgRzidQKKIThQUFBSnU4oUWKKgSEFBQUHBX/FP8x/LHvba3vW3xxsi4WjXm72LPPNm5s2zg7dQg4mVwBnWeIkNtniHD7jFR3zCZ3zBAXe4x1d8w3dge9zvzo+H3UFd5bn9Hc4wSCHEIKIbS1+pseJdAzcdXuGmai/NX8YTdzKv7Psub/Cq6UsSlXXhctYG6PtjkAwE63BVtWlCdF47/t28Y5MFFizz3Ao38IYcX2VLPbK+fbnvedHjIz4nSDX0PL5YkKJo41eOoY9fHD4Sdju99grEin/AD/w0Fu0LdeGj5Z73hFkwiAFSyEGZM2g0FZ7TNH6Yv3eygXX8mpQzDTbI5Y65yuU+ZTbRbmVXDyc/1HK8d97vcj6UbjS2iLx7P+Yf3Tudf7/wG3/CLIznUia2n+d4q/IRjyK461GdpMpd3t+iAkgcHzCZ5wPN7+tmNxp5feQongaKM1ExYEPMuIiZKJUSZNbM9Pmk6uiNyk5tM08wm7phjjFd5zND/ZaHBXREmLcCTS14qgGu6yYRC2JHBwWXlUwqqLewD0bKzLZoXksgl7+81M+2x0OwRkmjCHnSiCiPT/CaWqulKWY/iWL1TMxO064zKi6ivBEdQ4S1+vJs7VQuy2ptUi6teuvjLeBCW4+c9U3NIsKhl5XZRa50NCFrudTWRmqHIeIhy4s6/66reexphJyujuspjZijHS0bZzE5S0lOlgim4rKR6FCQSVQo1Wb0Y8q7Tf24vEPnn61SlHp6lM2JVqAhyq+rfdn4SlSM4dyqyraxbl9Ysa2b8Yq7ckHjOCoT9yE294uGdhg/JPLwRUE93IZqOlszulalnAqmtKJVKCkakULZB/rBdZtRyxm/Shrl0rIVz/f6dr/VC4TNlis5W0GNWA//eNfRUK/PaZvlyLxZilUkpVL/G8akUuWgcmAhY25IDHC/LEtcjbSypUeRKaOf5Qz0iWybkm/vGWjjjMnxw7nHP/FlsJZKlbOZItQ4gXDOtODc8lCwI7s30YLO/AjCudcim2YcYlzSKBpcJBe9QXMqo6R4LXMxLyatGpnOpGCDZ/Sm3yxt/yIlFZRNddyyJ74lxPxT31646Pvy/Jk47WwvzLOC6ugpScKJb7kKg4jaxJ+vtmDv+29Ind0W4Deh9WQUjTeLM6BVMRRuHpvLsgx4YXZsXmecdmlnx2A3ZhvXCeYv/wLzzDb8AHicLYoxDoAgFEMfSGJc3NwcvIKLOwdg4QYMxEWIIXB/P8QOfW1TwHCh6FKsw7s0s7QJZRZZdrY/a1lP+4ZSU8z1cDE3H+/2hILlJVCoJCJZeOBGanjhLXz64wOtIxFeAHicfY63WgNBEMZONmByzjnZJvo7PL4dKInvQkPH+1Oc3LKNmh3przrV/29UVXToMsMsc/SYZ4FFllhmhVXWWGeDTbbYZodd9tjngEOOOOaEU84454JLrrimz4AhN9xyxz0PPDLq/f581/XkSY5lyEa+yXf50bKppf+abFn0FX1FX5lI/5cip3fP8kW+SvvFfrFfPuVXy3RP2k27aTftpt20m/bC+3B/6Ak9oSf0hJ7QE+6Pqc/94/oPlZZkIQAAAA==') format('woff');font-weight:400 800;font-display:swap}
 *{box-sizing:border-box}
 html,body{
   margin:0;padding:0;width:100%;height:100%;height:100dvh;
@@ -60,10 +55,9 @@ button{
   background:transparent;color:inherit;font:inherit;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-svg{display:block;flex-shrink:0}
 [lang=ko]{word-break:keep-all;letter-spacing:-.02em}
 
-/* Concept A Physical DMG Handheld Shell (exact color-matched to Blender dmg-deck.png!) */
+/* Concept A Physical DMG Handheld Shell */
 .handheld{
   width:min(404px,94vw);
   height:min(820px,calc(100dvh - 26px));
@@ -81,7 +75,7 @@ svg{display:block;flex-shrink:0}
   padding-bottom:env(safe-area-inset-bottom);
 }
 
-/* Molded DMG Upper Header Groove & Hardware Utility Switches */
+/* Molded DMG Upper Header Groove */
 .top-strip{
   display:flex;align-items:center;gap:6px;
   padding:7px 14px 6px;
@@ -108,7 +102,7 @@ svg{display:block;flex-shrink:0}
 }
 .top-strip .right{margin-left:auto;display:flex;align-items:center;gap:6px}
 
-/* Sculpted DMG Slate-Gray Screen Lens Bezel (matches Blender Concept A!) */
+/* Sculpted DMG Slate-Gray Screen Lens Bezel */
 .bezel-wrap{
   flex:1;
   min-height:0;
@@ -134,7 +128,7 @@ svg{display:block;flex-shrink:0}
   position:relative;
   flex:1;
   min-height:0;
-  background:var(--dmg-0);
+  background:var(--dmg-3);
   border:2px solid #2b2e33;
   box-shadow:inset 0 2px 6px rgba(24,32,24,.34);
   overflow:hidden;
@@ -146,185 +140,251 @@ svg{display:block;flex-shrink:0}
   font-smooth:never;
 }
 
-/* Authentic Pokemon Crystal 9-slice pixel window borders (exact 2x nearest-neighbor pixels!) */
+/* Authentic Pokemon Crystal 9-slice pixel frames */
 .px-win{
-  border-style:solid;
-  border-width:12px;
-  border-color:transparent;
-  border-image:url('art/dmg-frame.png?v=1') 6 fill / 12px stretch;
-  image-rendering:pixelated;
-  background:transparent;
+  border-style:solid;border-width:10px;border-color:transparent;
+  border-image:url('art/dmg-frame.png?v=1') 6 fill / 10px stretch;
+  image-rendering:pixelated;background:transparent;
 }
 .px-tag{
-  border-style:solid;
-  border-width:10px;
-  border-color:transparent;
-  border-image:url('art/dmg-frame-sm.png?v=1') 5 fill / 10px stretch;
-  image-rendering:pixelated;
-  background:transparent;
+  border-style:solid;border-width:8px;border-color:transparent;
+  border-image:url('art/dmg-frame-sm.png?v=1') 5 fill / 8px stretch;
+  image-rendering:pixelated;background:transparent;
 }
 
-/* Minimal Unobtrusive Corner Room Sign & Contextual Status (NO web HUD bar!) */
-.lcd-hud{
-  position:absolute;top:5px;left:5px;right:5px;z-index:5;
-  display:flex;align-items:flex-start;justify-content:space-between;gap:6px;
-  pointer-events:none;
+/* ============================================================================
+   말판 (MALPAN) IN-LCD ARCHITECTURE: FIXED ZERO-SHIFT TOP DIORAMA + CLAUSE BOARD
+   ============================================================================ */
+.lcd-top{
+  flex:none;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:4px 7px;
+  background:var(--dmg-0);
+  color:var(--dmg-3);
+  font:700 11px/1.15 var(--px);
 }
-.hud-room{
-  display:inline-flex;align-items:baseline;gap:5px;
-  padding:0 3px;
-  font:700 11px/1.2 var(--px);
-  color:var(--dmg-0);
-  transition:transform 140ms steps(2);
+.lcd-top .st-title{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap}
+.lcd-top .st-num{color:var(--dmg-2);font:400 10px/1 var(--pxs)}
+.lcd-top .st-goal{
+  font:400 10px/1.1 var(--pxs);
+  color:var(--dmg-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.hud-room.flash{transform:translateY(2px)}
-.hud-room .hud-en{font:400 10px/1 var(--pxs);color:var(--dmg-1)}
-.hud-right{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.hud-badge{
-  padding:0 3px;
-  font:700 10px/1.2 var(--pxs);
-  color:var(--dmg-0);
-  pointer-events:auto;
-}
-.hud-badge.inv{background:var(--dmg-0);color:var(--dmg-3);padding:3px 6px;border:2px solid var(--dmg-3);box-shadow:0 0 0 2px var(--dmg-0)}
+.lcd-top .st-goal.done{color:var(--dmg-3);font-weight:700}
 
-/* Brief Room Entry Sign when crossing doorways (Pokemon Crystal map sign feel!) */
-.room-toast{
-  position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:7;
-  padding:1px 6px;
-  font:700 12px/1.2 var(--px);color:var(--dmg-0);white-space:nowrap;
-  opacity:0;pointer-events:none;transition:opacity 140ms ease;
+/* Upper Live Pixel Diorama */
+.stage-wrap{
+  position:relative;
+  flex:1 1 50%;
+  min-height:124px;
+  background:var(--dmg-3);
+  border-bottom:3px solid var(--dmg-0);
+  overflow:hidden;
 }
-.room-toast.show{opacity:1}
-.room-toast .rten{font:400 10px/1 var(--pxs);color:var(--dmg-1);margin-left:5px}
-
-/* Pixel Canvas fills LCD cleanly with razor-crisp integer pixel scaling */
-#gameCanvas{
+#stageCanvas{
   width:100%;height:100%;
   display:block;
   image-rendering:pixelated;
   image-rendering:crisp-edges;
-  background:var(--dmg-0);
-  cursor:pointer;
 }
-
-/* Subtle Native Game Boy Object Nameplate when facing an object (replaces web tooltip!) */
-.prompt-bar{
-  position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:6;
-  padding:0 5px;
-  font:700 12px/1.25 var(--px);color:var(--dmg-0);
-  white-space:nowrap;
-  display:none;align-items:center;gap:6px;
-  pointer-events:none;
-}
-.prompt-bar.show{display:flex}
-.prompt-bar .pcur{width:10px;height:13px;image-rendering:pixelated;animation:gbBlink 900ms steps(2) infinite}
-.prompt-bar .pen{font:400 10px/1 var(--pxs);color:var(--dmg-1)}
-@keyframes gbBlink{0%,100%{opacity:1}50%{opacity:.25}}
-
-/* Classic Game Boy DMG Dialogue Box (Pokemon Crystal 9-slice frame + Galmuri bitmap text!) */
-.dlg-overlay{
-  position:absolute;left:5px;right:5px;bottom:5px;z-index:8;
-  padding:3px 5px 4px;
-  color:var(--dmg-0);
+.audio-pill{
+  position:absolute;top:4px;right:4px;z-index:5;
+  padding:2px 5px;
+  background:var(--dmg-0);color:var(--dmg-3);
+  font:700 9px/1 var(--pxs);
   display:none;
 }
-.dlg-overlay.open{display:block}
-.dlg-speaker{
-  position:absolute;left:-4px;top:-38px;
-  padding:0 5px;
-  font:700 11px/1.2 var(--px);color:var(--dmg-0);
+.comic-bubble{
+  position:absolute;z-index:6;
+  transform:translate(-50%,-100%);
+  padding:2px 6px 2px;
+  background:var(--dmg-3);
+  color:var(--dmg-0);
+  border:2px solid var(--dmg-0);
+  box-shadow:0 2px 0 rgba(24,32,24,.35);
+  font:700 11px/1.2 var(--px);
+  white-space:nowrap;
+  pointer-events:none;
+  display:none;
+}
+.comic-bubble.show{display:block;animation:popIn 120ms steps(2)}
+.comic-bubble::after{
+  content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--dmg-0);
+}
+.clear-bar{
+  position:absolute;left:6px;right:6px;top:6px;z-index:8;
+  display:none;align-items:center;justify-content:space-between;gap:6px;
+  padding:1px 6px;
+  color:var(--dmg-0);
+  cursor:pointer;
+}
+.clear-bar.show{display:flex;animation:popIn 180ms steps(3)}
+.clear-bar .cb-msg{font:700 12px/1.2 var(--px);color:var(--dmg-0)}
+.clear-bar .cb-next{
+  padding:2px 6px;background:var(--dmg-0);color:var(--dmg-3);
+  font:700 10.5px/1.2 var(--px);white-space:nowrap;
+}
+@keyframes popIn{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* Lower 말판 Clause & Cluster Board */
+.board{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  background:var(--dmg-3);
+  padding:6px 6px 6px;
+  gap:5px;
+}
+
+/* Active Rule Rows */
+.rules{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.rule-row{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  padding:4px 5px;
+  background:var(--dmg-2);
+  border:2px solid var(--dmg-0);
+  box-shadow:inset 0 2px 0 rgba(229,235,215,.55);
+  min-height:38px;
+}
+.rule-tokens{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:3px 4px;
+}
+.tok-fixed{
+  font:700 12.5px/1.15 var(--px);
+  color:var(--dmg-0);
+  padding:0 1px;
   white-space:nowrap;
 }
-.dlg-speaker:empty{display:none}
-.dlg-body{display:flex;align-items:flex-start;gap:6px}
-.dlg-chunks{
-  flex:1;min-width:0;
-  display:flex;flex-wrap:wrap;gap:4px 7px;line-height:1.35;
+.tok-part{
+  font:700 11.5px/1.1 var(--px);
+  color:var(--dmg-1);
+  margin-left:-2px;
+  padding:1px 2px;
+  white-space:nowrap;
+  transition:background 90ms steps(2),color 90ms steps(2);
 }
-.chunk{
-  display:inline-flex;flex-direction:column;align-items:flex-start;
-  padding:1px 2px;text-align:left;
+.tok-part.flash{background:var(--dmg-0);color:var(--dmg-3)}
+.rule-play{
+  flex:none;
+  width:24px;height:24px;
+  display:grid;place-items:center;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
+  box-shadow:0 2px 0 var(--dmg-0);
 }
-.chunk .ck{
-  font:700 14px/1.25 var(--px);color:var(--dmg-0);
-  border-bottom:2px solid var(--dmg-2);
-  padding-bottom:1px;
-}
-.chunk .cg{font:400 10px/1.15 var(--pxs);color:var(--dmg-1);margin-top:2px}
-.chunk:active,.chunk.active{background:var(--dmg-0);color:var(--dmg-3)}
-.chunk:active .ck,.chunk.active .ck{color:var(--dmg-3);border-bottom-color:transparent}
-.chunk:active .cg,.chunk.active .cg{color:var(--dmg-2)}
-.dlg-en{
-  display:block;font:400 11px/1.35 var(--pxs);color:var(--dmg-1);margin-top:5px;
-}
-.dlg-side{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;align-self:stretch;flex:none}
-.dlg-spk{
-  width:26px;height:22px;display:grid;place-items:center;
-  padding:2px;
-}
-.dlg-spk img{width:22px;height:18px;image-rendering:pixelated;display:block}
-.dlg-spk:active,.dlg-spk.speaking{background:var(--dmg-2)}
-.dlg-next{
-  width:14px;height:10px;image-rendering:pixelated;display:block;
-  animation:gbBob 700ms steps(2) infinite;
-}
-@keyframes gbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+.rule-play img{width:15px;height:12px;image-rendering:pixelated;display:block}
+.rule-play:active{transform:translateY(1px);box-shadow:none;background:var(--dmg-2)}
 
-/* Wagotabi-style Tap-a-Word Pixel Gloss Card (anchored cleanly right above dialogue) */
-.word-pop{
-  position:absolute;left:7px;bottom:108px;z-index:11;
-  padding:1px 5px;max-width:calc(100% - 14px);
+/* Interactive Pixel Word Tiles (used in BOTH Rule Slots & Word Tray!) */
+.tile{
+  position:relative;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:34px;
+  padding:3px 6px 3px;
+  border:2px solid var(--dmg-0);
+  background:var(--dmg-3);
   color:var(--dmg-0);
-  display:none;align-items:center;gap:6px;
+  box-shadow:0 2px 0 var(--dmg-0),inset 0 1px 0 rgba(255,255,255,.5);
+  font:700 12px/1.15 var(--px);
+  white-space:nowrap;
+  transition:transform 70ms steps(2),background 70ms steps(2);
 }
-.word-pop.open{display:flex}
-.word-pop strong{font:700 13px/1.2 var(--px);display:block}
-.word-pop .wp-sub{display:block;font:400 10px/1.25 var(--pxs);color:var(--dmg-1);margin-top:2px}
+.tile .t-ko{display:block;font:700 12px/1.15 var(--px);color:inherit}
+.tile .t-en{display:block;font:400 8.5px/1.05 var(--pxs);color:var(--dmg-1);margin-top:1px}
+/* Subtle DMG ink type markers (NO web-app neon colors!) */
+.tile[data-kind="verb"]{border-top-width:3px}
+.tile[data-kind="mod"]{border-style:dashed}
+.tile.empty-slot{
+  background:transparent;
+  border:2px dashed var(--dmg-1);
+  box-shadow:none;
+  color:var(--dmg-1);
+  min-width:32px;
+  padding:3px 5px;
+}
+.tile.empty-slot .t-ko{font:700 11px/1.15 var(--pxs);color:var(--dmg-1)}
+/* Cursor focus */
+.tile.cur{
+  background:var(--dmg-0);
+  color:var(--dmg-3);
+  box-shadow:0 2px 0 var(--dmg-1);
+}
+.tile.cur .t-en{color:var(--dmg-2)}
+.tile.cur.empty-slot{background:var(--dmg-1);color:var(--dmg-3);border-color:var(--dmg-0)}
+.tile.cur.empty-slot .t-ko{color:var(--dmg-3)}
+/* Picked-up / Held tile */
+.tile.held{
+  transform:translateY(-3px);
+  background:var(--dmg-0);
+  color:var(--dmg-3);
+  box-shadow:0 4px 0 var(--dmg-1);
+  outline:2px solid var(--dmg-3);
+  outline-offset:-4px;
+}
+.tile.held .t-en{color:var(--dmg-2)}
+/* Compatible drop target pulse */
+.tile.compat{
+  background:var(--dmg-3);
+  outline:2px dashed var(--dmg-0);
+  outline-offset:1px;
+  animation:compatPulse 650ms steps(2) infinite;
+}
+.tile.compat.cur{background:var(--dmg-0);color:var(--dmg-3)}
+@keyframes compatPulse{0%,100%{box-shadow:0 2px 0 var(--dmg-0)}50%{box-shadow:0 2px 0 var(--dmg-1),inset 0 0 0 2px var(--dmg-2)}}
+/* Live Korean conjugation seam flash */
+.tile.flash{background:var(--dmg-0)!important;color:var(--dmg-3)!important}
+.tile.flash .t-en{color:var(--dmg-2)!important}
 
-/* Compact Classic Game Boy RPG Action Command Box (bottom-right, Pokemon/EarthBound feel!) */
-.rpg-menu{
-  position:absolute;right:5px;bottom:5px;max-height:calc(100% - 44px);
-  min-width:168px;max-width:calc(100% - 14px);z-index:9;
-  padding:1px 2px 2px;
-  color:var(--dmg-0);
-  display:none;flex-direction:column;overflow:hidden;
+/* Live Morphology / Feedback Bar */
+.info-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:3px 6px;
+  background:var(--dmg-0);
+  color:var(--dmg-3);
+  font:400 10px/1.25 var(--pxs);
+  min-height:22px;
 }
-.rpg-menu.open{display:flex}
-.rpg-menu-head{
-  padding:1px 4px 4px;margin-bottom:2px;
-  border-bottom:2px solid var(--dmg-2);
-  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+.info-bar .ib-ko{font:700 11px/1.2 var(--px);color:var(--dmg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info-bar .ib-en{font:400 9.5px/1.2 var(--pxs);color:var(--dmg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+
+/* Word Cluster Tray */
+.tray-wrap{
+  padding:4px 5px 5px;
+  border:2px solid var(--dmg-1);
+  background:rgba(168,180,150,.32);
 }
-.rpg-menu-head .mt-ko{font:700 12px/1.15 var(--px);color:var(--dmg-0)}
-.rpg-menu-head .mt-en{font:400 10px/1 var(--pxs);color:var(--dmg-1)}
-.rpg-menu-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
-.m-opt{
-  width:100%;padding:5px 5px 5px 3px;text-align:left;
-  display:flex;align-items:center;gap:6px;
-  color:var(--dmg-0);
+.tray-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:4px;
+  font:700 9px/1 var(--pxs);
+  color:var(--dmg-1);
+  letter-spacing:.02em;
 }
-.m-opt .cur{
-  width:11px;height:14px;flex:none;opacity:0;
-  image-rendering:pixelated;display:block;
-}
-.m-opt.sel{background:var(--dmg-2)}
-.m-opt.sel .cur{opacity:1}
-.m-opt .m-txt{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
-.m-opt .mko{font:700 13px/1.2 var(--px);color:var(--dmg-0)}
-.m-opt .men{font:400 10px/1.1 var(--pxs);color:var(--dmg-1)}
-.m-opt.sel .men{color:var(--dmg-0)}
-.m-opt .mtag{
-  margin-left:auto;padding:1px 4px;
-  background:var(--dmg-0);color:var(--dmg-3);
-  font:700 9px/1.1 var(--pxs);
+.tray{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 5px;
+  align-items:center;
 }
 
-/* Translation mode visibility */
-.mode-peek .hud-en,.mode-peek .pen,.mode-peek .dlg-en,.mode-peek .men,.mode-peek .rten,.mode-peek .mt-en{display:none}
-.mode-off .hud-en,.mode-off .pen,.mode-off .dlg-en,.mode-off .men,.mode-off .rten,.mode-off .mt-en{display:none}
-.xray .hud-en,.xray .pen,.xray .dlg-en,.xray .men,.xray .rten,.xray .mt-en{display:inline!important}
-.xray .dlg-en{display:block!important}
+/* EN Gloss Toggle (SELECT) */
+.en-off .t-en,.en-off .ib-en,.en-off .goal-en{display:none!important}
 
 /* ============================================================================
    LIVE 60FPS BLENDER 5.2 -> THREE.JS 3D DMG CONTROL DECK (REAL 3D SPRING PHYSICS!)
@@ -348,7 +408,6 @@ svg{display:block;flex-shrink:0}
   position:absolute;inset:0;width:100%;height:100%;
   display:block;pointer-events:none;z-index:2;
 }
-/* Invisible ergonomic ios-haptics v3.4.0 direct-label hitboxes (1px hidden switch inside label = zero slider dead-zones!) */
 .hit{
   position:absolute;z-index:5;background:transparent;
   display:block;cursor:pointer;
@@ -374,8 +433,7 @@ svg{display:block;flex-shrink:0}
 .hit-sel{left:27%;top:66%;width:19%;height:24%;border-radius:10px}
 .hit-sta{left:46%;top:66%;width:19%;height:24%;border-radius:10px}
 
-/* Modals (Words / Menu / Help) */
-/* Authentic Game Boy DMG Sub-Screen Modals (Words / Pause Menu / Help) */
+/* Authentic Game Boy DMG Sub-Screen Modals */
 dialog{
   padding:0;color:var(--dmg-0);
   border-style:solid;border-width:12px;border-color:transparent;
@@ -394,24 +452,18 @@ dialog::backdrop{background:rgba(24,32,24,.55)}
 }
 .mclose{border:2px solid var(--dmg-0);color:var(--dmg-0);background:var(--dmg-3);padding:0 6px;font:700 12px/1.3 var(--px)}
 .mclose:active{background:var(--dmg-0);color:var(--dmg-3)}
-.mbody{padding:4px 4px 6px;font:400 12px/1.6 var(--px);background:var(--dmg-3)}
+.mbody{padding:4px 4px 6px;font:400 12px/1.55 var(--px);background:var(--dmg-3)}
 .mbody p:first-child{margin-top:0}
 .opt-list button{
-  display:flex;justify-content:space-between;align-items:center;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
   width:100%;padding:8px 6px;border-bottom:2px solid var(--dmg-2);
-  font:700 12.5px/1.2 var(--px);text-align:left;color:var(--dmg-0);
+  font:700 12px/1.2 var(--px);text-align:left;color:var(--dmg-0);
 }
 .opt-list button:last-child{border-bottom:0}
-.opt-list button:active{background:var(--dmg-2)}
-.wrow{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  width:100%;padding:7px 5px;border-bottom:2px solid var(--dmg-2);text-align:left;
-  font:400 12px/1.2 var(--px);color:var(--dmg-0);
-}
-.wrow:last-child{border-bottom:0}
-.wrow:active{background:var(--dmg-2)}
+.opt-list button:active,.opt-list button.active{background:var(--dmg-2)}
+.opt-sub{font:400 10px/1.1 var(--pxs);color:var(--dmg-1);display:block;margin-top:2px}
 
-/* Full-bleed edge-to-edge on iPhone / Mobile (and Home Screen Standalone Full-Screen!) */
+/* Full-bleed edge-to-edge on iPhone / Mobile */
 @media(max-width:520px){
   html,body{background:linear-gradient(90deg,#d2d0cb 0%,#d2cfcb 50%,#d1cfcb 100%)}
   .handheld{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
@@ -422,61 +474,54 @@ dialog::backdrop{background:rgba(24,32,24,.55)}
   .top-strip{padding:4px 12px}
   .bezel-wrap{padding:4px 10px 0}
   .bezel{padding:6px 6px 8px}
+  .board{padding:4px 5px;gap:4px}
+  .tile{padding:2px 5px}
 }
 </style>
 </head>
 <body>
-<div class="handheld mode-on" id="handheld">
+<div class="handheld" id="handheld">
   <header class="top-strip">
-    <button type="button" class="chip" id="btnWords" data-c="words">Words</button>
-    <button type="button" class="chip" id="btnEn" data-c="enmode">EN: On</button>
+    <button type="button" class="chip" id="btnStages" data-c="stages">Stages · 1/6</button>
+    <button type="button" class="chip" id="btnEn" data-c="en">EN: On</button>
     <div class="right">
-      <button type="button" class="chip" id="btnWeather" data-c="weather">비 · Rain</button>
+      <button type="button" class="chip" id="btnReset" data-c="reset">Reset</button>
     </div>
   </header>
 
   <div class="bezel-wrap">
     <section class="bezel">
       <div class="lcd-frame" id="lcd">
-        <div class="lcd-hud">
-          <div class="hud-room px-tag"><span id="hudRoomKo" lang="ko">침실</span><span class="hud-en" id="hudRoomEn">Bedroom</span></div>
-          <div class="hud-right">
-            <span class="hud-badge px-tag" id="hudAudio" style="display:none">AUDIO 0%</span>
-            <span class="hud-badge inv" id="hudBreak" style="display:none">A/가</span>
-            <button type="button" class="hud-badge inv" id="hudReq" data-c="pingreq" style="display:none">민지 !</button>
-            <span class="hud-badge px-tag" id="hudCarry" style="display:none"></span>
+        <div class="lcd-top">
+          <div class="st-title">
+            <span class="st-num" id="stNum">1/6</span>
+            <span id="stTitle" lang="ko">고양이와 쥐</span>
+          </div>
+          <div class="st-goal" id="stGoal"></div>
+        </div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <canvas id="stageCanvas" width="240" height="160"></canvas>
+          <div class="comic-bubble" id="comicBubble" lang="ko"></div>
+          <span class="audio-pill" id="audioPill">AUDIO 0%</span>
+          <div class="clear-bar px-tag" id="clearBar" data-c="next">
+            <span class="cb-msg" id="clearMsg" lang="ko">★ 성공했어요!</span>
+            <span class="cb-next" id="clearNext">다음 STAGE ▶</span>
           </div>
         </div>
 
-        <canvas id="gameCanvas" width="240" height="256"></canvas>
-
-        <div class="room-toast px-tag" id="roomToast"><span id="rtKo" lang="ko"></span><span class="rten" id="rtEn"></span></div>
-        <div class="word-pop px-tag" id="wordPop"></div>
-
-        <div class="prompt-bar px-tag" id="promptBar">
-          <img class="pcur" src="art/dmg-cursor.png?v=1" alt="">
-          <span id="promptKo" lang="ko"></span>
-          <span class="pen" id="promptEn"></span>
-        </div>
-
-        <div class="rpg-menu px-win" id="rpgMenu">
-          <div class="rpg-menu-head"><span class="mt-ko" id="menuTitleKo" lang="ko"></span><span class="mt-en" id="menuTitleEn"></span></div>
-          <div class="rpg-menu-list" id="menuList"></div>
-        </div>
-
-        <div class="dlg-overlay px-win" id="dlgBox">
-          <span class="dlg-speaker px-tag" id="dlgSpeaker"></span>
-          <div class="dlg-body">
-            <div style="flex:1;min-width:0">
-              <div class="dlg-chunks" id="dlgChunks"></div>
-              <span class="dlg-en" id="dlgEn"></span>
+        <div class="board" id="board">
+          <div class="rules" id="rulesEl"></div>
+          <div class="info-bar" id="infoBar">
+            <span class="ib-ko" id="infoKo" lang="ko"></span>
+            <span class="ib-en" id="infoEn"></span>
+          </div>
+          <div class="tray-wrap">
+            <div class="tray-head">
+              <span id="trayLabel" lang="ko">말판 카드 · WORD CLUSTER</span>
+              <span id="trayHint">A/Tap: Swap</span>
             </div>
-            <div class="dlg-side">
-              <button type="button" class="dlg-spk" id="dlgSpk" data-c="replay" aria-label="Play audio">
-                <img src="art/dmg-spk.png?v=1" alt="">
-              </button>
-              <img class="dlg-next" src="art/dmg-next.png?v=1" alt="">
-            </div>
+            <div class="tray" id="trayEl"></div>
           </div>
         </div>
       </div>
@@ -493,10 +538,10 @@ dialog::backdrop{background:rgba(24,32,24,.55)}
       <label class="dpad-arm-hit da-left" aria-label="Left"><input type="checkbox" switch class="hap-in" tabindex="-1"></label>
       <label class="dpad-arm-hit da-right" aria-label="Right"><input type="checkbox" switch class="hap-in" tabindex="-1"></label>
     </div>
-    <label class="hit hit-b" id="btnB" aria-label="B button (Peek English / Back)"><input type="checkbox" switch class="hap-in" id="hapB" tabindex="-1"></label>
-    <label class="hit hit-a" id="btnA" aria-label="A button (Act / Talk)"><input type="checkbox" switch class="hap-in" id="hapA" tabindex="-1"></label>
-    <label class="hit hit-sel" id="btnSel" aria-label="SELECT (Word breakdown A/가)"><input type="checkbox" switch class="hap-in" id="hapSel" tabindex="-1"></label>
-    <label class="hit hit-sta" id="btnSta" aria-label="START (Menu)"><input type="checkbox" switch class="hap-in" id="hapSta" tabindex="-1"></label>
+    <label class="hit hit-b" id="btnB" aria-label="B button (Cancel / Replay)"><input type="checkbox" switch class="hap-in" id="hapB" tabindex="-1"></label>
+    <label class="hit hit-a" id="btnA" aria-label="A button (Pick / Swap)"><input type="checkbox" switch class="hap-in" id="hapA" tabindex="-1"></label>
+    <label class="hit hit-sel" id="btnSel" aria-label="SELECT (Toggle English Gloss)"><input type="checkbox" switch class="hap-in" id="hapSel" tabindex="-1"></label>
+    <label class="hit hit-sta" id="btnSta" aria-label="START (Stages & Menu)"><input type="checkbox" switch class="hap-in" id="hapSta" tabindex="-1"></label>
   </section>
 </div>
 
@@ -504,15 +549,13 @@ dialog::backdrop{background:rgba(24,32,24,.55)}
 
 <script>
 /* ============================================================================
-   1. ZERO-LATENCY NEURAL AUDIO SPRITE ENGINE (Cache API + Web Audio RAM)
-   Silence-trimmed SunHi (f) & InJoon (m) sprites decoded once into RAM (< 3ms play!)
+   1. ZERO-LATENCY NEURAL KOREAN VOICE SPRITE & RETRO DMG CHIPTUNE SFX
    ============================================================================ */
-let ac=null, noiseBuf=null, rainNode=null, rainGain=null, rainFilter=null, audioUnlocked=false;
+let ac=null, noiseBuf=null, audioUnlocked=false;
 let voiceOn=true, foleyOn=true, hapticsOn=true, slowSpeech=false;
-const AUDIO_CUES={"f|와, 정말 맛있어요!":["f",0.06,1.6714],"f|따뜻해요!":["f",1.8114,0.7799],"f|배고파요! 주방에서 달걀 부쳐 줘요!":["f",2.6713,3.6721],"f|우산":["f",6.4234,0.6155],"f|맛있어요!":["f",7.119,0.8693],"f|비가":["f",8.0683,0.5506],"f|심심해요! 텔레비전 좀 켜 줘요!":["f",8.6988,3.333],"f|창문":["f",12.1119,0.6373],"f|우산 고마워요! 이제 괜찮아요.":["f",12.8292,3.2206],"f|정말":["f",16.1298,0.6118],"f|오늘 쌀쌀해요! 옷장에서 스웨터 입어 봐요!":["f",16.8216,3.7268],"f|추워요! 창문 좀 닫아 줘요!":["f",20.6283,2.9268],"f|와요!":["f",23.6351,0.5558],"f|와, 재밌어요! 고마워요!":["f",24.2709,3.2178],"f|어울려요!":["f",27.5687,0.7901],"f|배고파요!":["f",28.4388,0.8494],"f|부쳐":["f",29.3682,0.6613],"f|아,":["f",30.1095,0.3843],"f|우와,":["f",30.5738,0.4565],"f|가져다줘요!":["f",31.1103,0.8625],"f|옷장에서":["f",32.0528,0.828],"f|재밌어요!":["f",32.9607,0.7913],"f|고마워요!":["f",33.8321,0.7927],"f|괜찮아요.":["f",34.7047,0.8085],"f|비가 와요! 현관에서 우산 가져다줘요!":["f",35.5933,3.7131],"f|현관에서":["f",39.3864,0.8959],"f|좀":["f",40.3623,0.4653],"f|쌀쌀해요!":["f",40.9076,0.8236],"f|아, 따뜻해요! 고마워요!":["f",41.8113,3.0841],"f|스웨터":["f",44.9754,0.8203],"f|주방에서":["f",45.8757,0.7991],"f|봐요!":["f",46.7548,0.5335],"f|이제":["f",47.3683,0.4673],"f|텔레비전":["f",47.9157,0.8492],"f|추워요!":["f",48.8448,0.6121],"f|와,":["f",49.537,0.3542],"f|켜":["f",49.9711,0.4023],"f|줘요!":["f",50.4535,0.5542],"f|닫아":["f",51.0876,0.5231],"f|심심해요!":["f",51.6908,0.7882],"f|달걀":["f",52.559,0.6621],"f|우와, 스웨터 잘 어울려요!":["f",53.301,2.2368],"f|입어":["f",55.6179,0.5282],"f|잘":["f",56.2261,0.5639],"f|오늘":["f",56.87,0.5321],"m|따뜻하다":["m",0.06,0.7463],"m|빗소리":["m",0.8863,0.567],"m|식탁이":["m",1.5333,0.6302],"m|소파":["m",2.2435,0.5602],"m|끝!":["m",2.8837,0.224],"m|가요.":["m",3.1877,0.448],"m|김치볶음밥":["m",3.7157,0.9677],"m|민지":["m",4.7634,0.5492],"m|일기 예보: 오늘 비가 와요!":["m",5.3926,1.6603],"m|지글지글!":["m",7.1329,0.7104],"m|걷다":["m",7.9233,0.5257],"m|우와":["m",8.529,0.3932],"m|괜찮다":["m",9.0022,0.743],"m|TV를":["m",9.8252,0.5417],"m|오다":["m",10.4469,0.4366],"m|김치를 꺼냈어요!":["m",10.9635,1.2422],"m|켰어요.":["m",12.2857,0.5735],"m|일기 예보: 오늘 날씨가 맑아요!":["m",12.9392,2.0156],"m|부쳤어요!":["m",15.0348,0.8093],"m|건조대가 비었어요.":["m",15.9241,1.3745],"m|식탁이 비었어요. 요리해서 먹어요!":["m",17.3786,3.9217],"m|밖":["m",21.3803,0.2253],"m|양말":["m",21.6856,0.5627],"m|놓다":["m",22.3283,0.5364],"m|입다":["m",22.9447,0.5298],"m|길":["m",23.5544,0.3542],"m|맑다":["m",23.9886,0.543],"m|먼저 세제를 넣어요!":["m",24.6115,1.43],"m|요리해서":["m",26.1215,0.6821],"m|우유":["m",26.8837,0.3833],"m|세제예요.":["m",27.347,0.7515],"m|달걀 프라이":["m",28.1785,0.9753],"m|심심하다":["m",29.2338,0.7479],"m|와":["m",30.0617,0.2555],"m|지글지글! 달걀을 부쳤어요!":["m",30.3972,3.3884],"m|소파에 잠깐 쉬었어요.":["m",33.8656,1.6965],"m|든든하다":["m",35.6421,0.7296],"m|넣어요!":["m",36.4517,0.5912],"m|아":["m",37.1229,0.2797],"m|셔츠":["m",37.4826,0.533],"m|마시다":["m",38.0956,0.5744],"m|김치볶음밥을":["m",38.75,1.1548],"m|다녀오겠습니다!":["m",39.9848,1.0005],"m|시원하다":["m",41.0653,0.7015],"m|아직":["m",41.8468,0.4452],"m|깨끗한 옷을 꺼냈어요!":["m",42.372,1.6558],"m|창문을 열었어요. 빗소리가 들려요!":["m",44.1078,3.7659],"m|부치다":["m",47.9537,0.5965],"m|불":["m",48.6302,0.3416],"m|막혀요.":["m",49.0519,0.5864],"m|옷을":["m",49.7183,0.5226],"m|세제를":["m",50.3209,0.6327],"m|주방":["m",51.0336,0.4763],"m|우산":["m",51.5898,0.4548],"m|불을":["m",52.1246,0.4367],"m|김치볶음밥 다 먹었어요! 든든해요!":["m",52.6413,4.1078],"m|가득해요.":["m",56.8291,0.6839],"m|가스레인지":["m",57.593,0.8536],"m|날씨가 맑게 바뀌었어요.":["m",58.5265,1.7585],"m|달걀":["m",60.365,0.4962],"m|창문을 열었어요.":["m",60.9412,1.1474],"m|쉬다":["m",62.1687,0.478],"m|스웨터":["m",62.7267,0.652],"m|일기":["m",63.4587,0.4549],"m|비다":["m",63.9935,0.4234],"m|끝났어요!":["m",64.497,0.7568],"m|먼저":["m",65.3338,0.5315],"m|갈아입다":["m",65.9453,0.7519],"m|마셨어요!":["m",66.7772,0.8032],"m|잘":["m",67.6604,0.3911],"m|젖은 옷":["m",68.1315,0.7029],"m|건조대에":["m",68.9144,0.7117],"m|따뜻한 스웨터를 입었어요!":["m",69.7061,1.7565],"m|빗소리가":["m",71.5426,0.6687],"m|비가":["m",72.2913,0.4169],"m|우산을 놓았어요.":["m",72.7882,1.164],"m|뉴스":["m",74.0322,0.5568],"m|세탁이":["m",74.669,0.6588],"m|뉴스:":["m",75.4078,0.5568],"m|껐어요.":["m",76.0446,0.5603],"m|끝나다":["m",76.6849,0.5532],"m|청바지를 입었어요!":["m",77.3181,1.3458],"m|놓았어요.":["m",78.7439,0.7047],"m|차갑다":["m",79.5286,0.6612],"m|세탁":["m",80.2698,0.5266],"m|TV를 껐어요.":["m",80.8764,0.9618],"m|가져와요!":["m",81.9183,0.5938],"m|막히다":["m",82.592,0.5889],"m|바람":["m",83.261,0.4481],"m|먹어요!":["m",83.789,0.5832],"m|드라마: 내 우산 어디 있어요?":["m",84.4522,1.9216],"m|쉬었어요.":["m",86.4538,0.7252],"m|좀":["m",87.259,0.4251],"m|일기 예보":["m",87.7642,0.7624],"m|드라마:":["m",88.6066,0.52],"m|예보":["m",89.2066,0.4692],"m|배고프다":["m",89.7558,0.7266],"m|널다":["m",90.5624,0.5645],"m|다":["m",91.2069,0.2526],"m|들려요!":["m",91.5395,0.5575],"m|끄다":["m",92.177,0.3665],"m|우산을":["m",92.6235,0.5617],"m|방향키로 걸어 보세요! 거실에 민지가 있어요.":["m",93.2651,4.5176],"m|비로":["m",97.8627,0.4455],"m|탁자":["m",98.3882,0.4825],"m|정말":["m",98.9507,0.5802],"m|춥다":["m",99.6109,0.5334],"m|볶았어요!":["m",100.2242,0.7786],"m|밖에 비가 와요! 우산을 챙겨요!":["m",101.0829,3.5829],"m|다녀오겠습니다":["m",104.7458,1.0598],"m|길이":["m",105.8856,0.4061],"m|가져다주다":["m",106.3717,0.796],"m|시원한 우유를 마셨어요!":["m",107.2476,1.709],"m|양말을":["m",109.0367,0.6282],"m|깨끗한":["m",109.7448,0.6421],"m|창문을 닫았어요.":["m",110.467,1.1001],"m|현관문":["m",111.647,0.6581],"m|달걀 프라이 다 먹었어요! 든든해요!":["m",112.3852,4.0346],"m|텔레비전":["m",116.4998,0.703],"m|청바지":["m",117.2827,0.6325],"m|차가워요!":["m",117.9952,0.6992],"m|옷장":["m",118.7744,0.5486],"m|건조대가 가득해요.":["m",119.403,1.38],"m|챙겼어요!":["m",120.8631,0.7777],"m|신었어요!":["m",121.7207,0.7873],"m|넣었어요.":["m",122.588,0.7647],"m|시원한":["m",123.4327,0.6059],"m|옷":["m",124.1186,0.3937],"m|불을 켰어요.":["m",124.5924,0.8745],"m|실내복이에요!":["m",125.5469,0.9795],"m|보통 속도로 말할게요.":["m",126.6064,1.5387],"m|김치":["m",128.2251,0.5857],"m|방향키":["m",128.8908,0.6566],"m|든든해요!":["m",129.6274,0.6435],"m|켜다":["m",130.3509,0.4218],"m|김치볶음밥을 볶았어요!":["m",130.8527,1.7951],"m|민지가":["m",132.7279,0.6035],"m|준비":["m",133.4114,0.4846],"m|준비 끝! 다녀오겠습니다!":["m",133.976,2.9754],"m|비었어요.":["m",137.0314,0.695],"m|보세요!":["m",137.8064,0.5492],"m|있어요.":["m",138.4356,0.5626],"m|건조대":["m",139.0782,0.6327],"m|스웨터를":["m",139.7909,0.7291],"m|먹다":["m",140.6,0.5539],"m|창문":["m",141.2339,0.506],"m|널었어요!":["m",141.82,0.7747],"m|거실에":["m",142.6746,0.5908],"m|천천히 말할게요.":["m",143.3455,1.1808],"m|챙기다":["m",144.6063,0.6116],"m|맛있다":["m",145.2979,0.6489],"m|신다":["m",146.0268,0.5828],"m|가다":["m",146.6896,0.4597],"m|넣었어요!":["m",147.2293,0.7818],"m|세탁기에 세제를 넣었어요!":["m",148.0912,1.8235],"m|세탁이 끝났어요!":["m",149.9946,1.2315],"m|빨래":["m",151.3061,0.4287],"m|재밌다":["m",151.8148,0.6828],"m|빨래를":["m",152.5776,0.5458],"m|벗다":["m",153.2034,0.5227],"m|현관":["m",153.8061,0.5192],"m|걸어":["m",154.4053,0.431],"m|꺼냈어요!":["m",154.9162,0.7223],"m|오늘":["m",155.7185,0.444],"m|서울":["m",156.2425,0.5192],"m|양말을 신었어요!":["m",156.8417,1.2554],"m|예보:":["m",158.1772,0.4692],"m|김치를":["m",158.7264,0.6232],"m|따뜻한":["m",159.4296,0.6512],"m|가스레인지로":["m",160.1608,0.8554],"m|달걀을":["m",161.0962,0.6051],"m|주다":["m",161.7813,0.4177],"m|우산을 챙겼어요!":["m",162.279,1.2068],"m|건조대가":["m",163.5658,0.7456],"m|볶다":["m",164.3915,0.5287],"m|세제":["m",165.0002,0.5182],"m|어울리다":["m",165.5984,0.6499],"m|양말을 벗었어요.":["m",166.3283,1.1993],"m|내":["m",167.6076,0.3202],"m|넣다":["m",168.0078,0.5663],"m|가져오다":["m",168.6541,0.6941],"m|와요!":["m",169.4282,0.4317],"m|침대가":["m",169.9399,0.6323],"m|닫다":["m",170.6522,0.5425],"m|세탁기":["m",171.2747,0.7095],"m|소파에":["m",172.0642,0.6027],"m|우유를":["m",172.747,0.6098],"m|거실":["m",173.4367,0.5519],"m|닫았어요.":["m",174.0686,0.6796],"m|있다":["m",174.8282,0.4828],"m|날씨가 비로 바뀌었어요.":["m",175.391,1.7448],"m|고맙다":["m",177.2159,0.6178],"m|세탁기에":["m",177.9136,0.7233],"m|실내복":["m",178.717,0.6093],"m|방향키로":["m",179.4062,0.7455],"m|셔츠를 입었어요!":["m",180.2318,1.2577],"m|침실에서":["m",181.5695,0.7248],"m|이제":["m",182.3742,0.425],"m|포근하다":["m",182.8792,0.6595],"m|포근해요!":["m",183.6187,0.5926],"m|일기 예보: 오늘 바람이 차가워요!":["m",184.2913,1.9641],"m|지글지글":["m",186.3354,0.7451],"m|보다":["m",187.1605,0.4487],"m|있어요?":["m",187.6892,0.6282],"m|깨끗하다":["m",188.3975,0.7413],"m|건조대에 옷을 널었어요!":["m",189.2188,1.6263],"m|날씨가":["m",190.9252,0.6446],"m|챙겨요!":["m",191.6498,0.648],"m|쌀쌀하게":["m",192.3777,0.7405],"m|입었어요!":["m",193.1983,0.7282],"m|들리다":["m",194.0064,0.5243],"m|날씨":["m",194.6107,0.5888],"m|바뀌다":["m",195.2795,0.5959],"m|바람이":["m",195.9554,0.4949],"m|침대":["m",196.5303,0.5513],"m|청바지를":["m",197.1615,0.7103],"m|셔츠를":["m",197.9518,0.6291],"m|먹었어요!":["m",198.6609,0.7665],"m|빨래를 넣었어요. 세제를 가져와요!":["m",199.5074,3.7311],"m|열었어요.":["m",203.3185,0.7183],"m|끝":["m",204.1168,0.2215],"m|식탁":["m",204.4183,0.5149],"m|어디":["m",205.0132,0.4013],"m|열다":["m",205.4945,0.5391],"m|불을 껐어요.":["m",206.1136,0.9179],"m|비":["m",207.1115,0.2825],"m|아직 실내복이에요! 침실에서 갈아입어요.":["m",207.474,4.2266],"m|갈아입어요.":["m",211.7807,0.821],"m|밖에":["m",212.6817,0.493],"m|벗었어요.":["m",213.2547,0.819],"m|달걀을 꺼냈어요! 가스레인지로 가요.":["m",214.1537,3.9295],"m|창문을":["m",218.1632,0.6066],"m|바뀌었어요.":["m",218.8498,0.8441],"m|침대가 포근해요!":["m",219.7739,1.1754],"m|맑아요!":["m",221.0293,0.5868],"m|날씨가 쌀쌀하게 바뀌었어요.":["m",221.6962,2.0727],"m|드라마":["m",223.8489,0.52],"m|요리하다":["m",224.4489,0.7008],"m|맑게":["m",225.2297,0.5632],"m|세탁실":["m",225.873,0.7714],"m|세탁 세제예요.":["m",226.7243,1.0335],"m|꺼내다":["m",227.8378,0.5739],"m|침실":["m",228.4917,0.6274],"m|뉴스: 오늘 서울 길이 막혀요.":["m",229.1991,1.88],"m|쌀쌀하다":["m",231.1591,0.7987],"m|냉장고":["m",232.0378,0.7067],"m|잠깐":["m",232.8246,0.561],"f|기분":["f",57.5622,0.5606],"f|안녕":["f",58.2028,0.6193],"f|안녕!":["f",58.902,0.6069],"f|안녕! 오늘 기분 좋아요?":["f",59.5889,2.8285],"f|좋다":["f",62.4975,0.5786],"f|좋아요?":["f",63.156,0.6873],"m|TV를 켰어요.":["m",233.5455,0.9505],"m|걷었어요!":["m",234.5761,0.7338],"m|기분":["m",235.3899,0.4537],"m|날씨가 바뀌었어요.":["m",235.9236,1.3594],"m|내 우산 어디 있어요?":["m",237.363,1.3567],"m|마르다":["m",238.7997,0.5953],"m|마른":["m",239.475,0.4518],"m|마른 옷을 걷었어요!":["m",240.0068,1.3465],"m|먼저 빨래를 넣어요!":["m",241.4334,1.3357],"m|문":["m",242.849,0.3512],"m|문이":["m",243.2802,0.4073],"m|문이 잘 잠겨 있어요.":["m",243.7675,1.446],"m|밖에 날씨가 맑아요!":["m",245.2935,1.395],"m|밖에 바람이 차가워요.":["m",246.7684,1.4209],"m|밖에 비가 와요.":["m",248.2693,1.07],"m|세제가":["m",249.4193,0.6113],"m|세제가 필요해요.":["m",250.1106,1.166],"m|세제를 넣었어요.":["m",251.3566,1.2056],"m|세탁기가":["m",252.6422,0.7346],"m|세탁기가 비었어요.":["m",253.4568,1.3765],"m|소파가":["m",254.9133,0.6545],"m|소파가 편해요!":["m",255.6478,1.0265],"m|식탁에":["m",256.7542,0.6081],"m|식탁에 앉았어요.":["m",257.4423,1.2459],"m|안녕":["m",258.7682,0.4679],"m|앉다":["m",259.3161,0.5139],"m|앉았어요.":["m",259.91,0.7235],"m|오늘 날씨가 맑아요!":["m",260.7135,1.3878],"m|오늘 바람이 차가워요!":["m",262.1812,1.3347],"m|오늘 비가 와요!":["m",263.5959,0.9991],"m|와요.":["m",264.675,0.454],"m|이불":["m",265.2091,0.5495],"m|이불을":["m",265.8385,0.5761],"m|이불을 정리했어요.":["m",266.4946,1.2527],"m|잠겨":["m",267.8273,0.4702],"m|잠그다":["m",268.3775,0.6365],"m|정리하다":["m",269.094,0.7336],"m|정리했어요.":["m",269.9076,0.8185],"m|좋다":["m",270.8061,0.5193],"m|차가워요.":["m",271.4054,0.6859],"m|편하다":["m",272.1713,0.5016],"m|편해요!":["m",272.753,0.4901],"m|필요하다":["m",273.3231,0.6364],"m|필요해요.":["m",274.0395,0.5858]};
-const SPRITE_URLS={f:'audio/voices-f.m4a?v=2',m:'audio/voices-m.m4a?v=2'};
-const voiceBuf={f:null,m:null};
-let activeVoiceNode=null, slowUrl=null, pendingSpeak=null, voiceReady=false;
+const MALPAN_CUES={"가":[0.06,0.3569],"강아지":[0.4969,0.6557],"강아지가 잤어요!":[1.2326,1.1626],"개다":[2.4752,0.4501],"경비":[3.0054,0.5812],"경비가 끄고 싶어요.":[3.6665,1.1615],"경비가 마시고 싶어요.":[4.9081,1.2853],"경비가 열고 싶어요.":[6.2733,1.2303],"경비가 자고 싶어요.":[7.5836,1.226],"경비가 잤어요!":[8.8897,1.0415],"경비가 지키고 싶어요.":[10.0112,1.343],"경비가 켜고 싶어요.":[11.4342,1.2006],"고양이":[12.7148,0.6337],"고양이가 나를 잡아요.":[13.4286,1.3473],"고양이가 나를 쫓아요!":[14.8558,1.4092],"고양이가 내려와요.":[16.345,1.2184],"고양이가 열쇠를 잡아요.":[17.6434,1.5461],"고양이가 열쇠를 쫓아요.":[19.2695,1.6307],"고양이가 올라가요!":[20.9801,1.2095],"고양이가 옷을 개요!":[22.2696,1.2058],"고양이가 옷을 벗어요.":[23.5554,1.3753],"고양이가 옷을 입어요!":[25.0107,1.21],"고양이가 자고 싶어요.":[26.3007,1.3624],"고양이가 자요.":[27.7431,0.9741],"고양이가 쥐를 잡아요.":[28.7972,1.4129],"고양이가 쥐를 쫓아요.":[30.2901,1.46],"깨끗해졌어요!":[31.8301,0.9438],"끄다":[32.8539,0.4415],"나":[33.3754,0.331],"나오다":[33.7863,0.6654],"내가 고양이를 잡아요.":[34.5318,1.2747],"내가 고양이를 쫓아요.":[35.8865,1.3386],"내가 나와요.":[37.3051,0.894],"내가 내려와요.":[38.279,0.9474],"내가 냉장고를 꺼요.":[39.3064,1.3078],"내가 냉장고를 닫아요.":[40.6943,1.3558],"내가 냉장고를 먹어요.":[42.1301,1.4202],"내가 냉장고를 열어요.":[43.6303,1.4136],"내가 냉장고를 켜요.":[45.1239,1.3427],"내가 들어가요.":[46.5466,0.8785],"내가 라디오를 꺼요.":[47.5051,1.1511],"내가 라디오를 마셔요.":[48.7361,1.2883],"내가 라디오를 열어요.":[50.1045,1.2785],"내가 라디오를 자요.":[51.463,1.1565],"내가 라디오를 지켜요.":[52.6995,1.3672],"내가 라디오를 켜요.":[54.1467,1.218],"내가 문을 꺼요.":[55.4447,0.9589],"내가 문을 마셔요.":[56.4836,1.107],"내가 문을 열어요!":[57.6706,1.064],"내가 문을 자요.":[58.8146,1.0068],"내가 문을 지켜요.":[59.9014,1.1883],"내가 문을 켜요.":[61.1696,1.0338],"내가 불을 꺼요.":[62.2834,0.9603],"내가 불을 닫아요.":[63.3237,1.0815],"내가 불을 먹어요.":[64.4853,1.0673],"내가 불을 열어요.":[65.6325,1.057],"내가 불을 켜요.":[66.7695,0.9987],"내가 빵을 꺼요.":[67.8482,1.0663],"내가 빵을 닫아요.":[68.9945,1.0985],"내가 빵을 먹어요!":[70.173,1.0954],"내가 빵을 열어요.":[71.3484,1.1253],"내가 빵을 켜요.":[72.5537,1.0406],"내가 열쇠를 잡아요!":[73.6743,1.2976],"내가 열쇠를 쫓아요.":[75.0519,1.3837],"내가 올라가요.":[76.5156,0.9596],"내가 옷을 개요!":[77.5552,0.9729],"내가 옷을 널어요.":[78.6081,0.9966],"내가 옷을 벗어요.":[79.6846,1.1003],"내가 옷을 봐요.":[80.8649,0.959],"내가 옷을 빨아요.":[81.9039,1.0317],"내가 옷을 입어요.":[83.0156,1.0296],"내가 자고 싶어요.":[84.1252,1.1017],"내가 자요.":[85.3069,0.716],"내가 쥐를 잡아요.":[86.1029,1.1372],"내가 쥐를 쫓아요.":[87.3201,1.2078],"내가 창문을 꺼요.":[88.6079,1.1907],"내가 창문을 닫아요.":[89.8787,1.2406],"내가 창문을 먹어요.":[91.1993,1.2697],"내가 창문을 열어요.":[92.5489,1.2639],"내가 창문을 켜요.":[93.8928,1.1718],"내려오다":[95.1446,0.7024],"냉장고":[95.927,0.7325],"널다":[96.7395,0.5535],"닫다":[97.373,0.5633],"들어가다":[98.0162,0.6557],"라디오":[98.7519,0.5447],"라디오가 시끄러워요!":[99.3766,1.2876],"를":[100.7442,0.4356],"마시다":[101.2599,0.6161],"먹다":[101.956,0.5794],"멍멍!":[102.6154,0.582],"문":[103.2774,0.4389],"문이 닫혔어요!":[103.7963,0.9233],"문이 열렸어요!":[104.7995,0.9813],"문이 잠겼어요!":[105.8608,1.0234],"민지":[106.9643,0.5914],"민지가 고양이를 쫓아요!":[107.6357,1.4751],"민지가 나와요.":[109.1908,1.0613],"민지가 내려와요.":[110.3321,1.1464],"민지가 들어가요.":[111.5585,1.0887],"민지가 올라가요.":[112.7272,1.1271],"민지가 옷을 개요.":[113.9343,1.1186],"민지가 옷을 벗어요.":[115.1329,1.2865],"민지가 옷을 입어요.":[116.4995,1.242],"민지가 자고 싶어요.":[117.8215,1.2492],"민지가 자요.":[119.1506,0.8818],"벗다":[120.1124,0.5234],"보다":[120.7158,0.4262],"보석":[121.222,0.4112],"보석을 찾았어요!":[121.7132,1.0817],"보통 속도로 말할게요.":[122.8749,1.4698],"불":[124.4247,0.4503],"비":[124.955,0.3553],"비가 안 와요!":[125.3903,0.8553],"비가 안 와요.":[126.3257,0.8349],"비가 와요.":[127.2406,0.7024],"빨다":[128.023,0.4982],"빵":[128.6012,0.3414],"성공했어요!":[129.0226,0.8403],"아직 더러워요!":[129.9429,0.9879],"아직 젖었어요!":[131.0108,1.064],"안":[132.1549,0.4815],"열다":[132.7163,0.54],"열쇠":[133.3363,0.6024],"열쇠가 고양이를 잡아요.":[134.0188,1.494],"열쇠가 고양이를 쫓아요.":[135.5927,1.5839],"열쇠가 나를 잡아요.":[137.2567,1.351],"열쇠가 나를 쫓아요.":[138.6877,1.4051],"열쇠가 쥐를 잡아요.":[140.1728,1.375],"열쇠가 쥐를 쫓아요.":[141.6278,1.4059],"오다":[143.1137,0.4755],"올라가다":[143.6692,0.7475],"옷":[144.4966,0.2151],"옷을 입고 있어요!":[144.7918,1.0737],"옷이 말랐어요!":[145.9455,0.9938],"을":[147.0193,0.3965],"이":[147.4958,0.3562],"입다":[147.932,0.4954],"자다":[148.5074,0.4897],"잡다":[149.0771,0.633],"쥐":[149.7901,0.3996],"쥐가 고양이를 쫓아요!":[150.2697,1.4146],"쥐가 나를 잡아요.":[151.7643,1.1231],"쥐가 나를 쫓아요!":[152.9674,1.2228],"쥐가 열쇠를 잡아요.":[154.2702,1.3505],"지키다":[155.7007,0.6376],"쫓다":[156.4183,0.5562],"창문":[157.0545,0.5763],"천천히 말할게요.":[157.7108,1.2121],"커피":[159.0029,0.5498],"커피가 없어요!":[159.6326,0.9572],"켜다":[160.6698,0.468]};
+const VOICE_URL='audio/malpan-voices.m4a?v=1';
+let voiceBuf=null, activeVoiceNode=null, slowUrl=null, pendingSpeak=null, voiceReady=false;
 
 const slowPlayer=new Audio();
 slowPlayer.preload='auto';
@@ -526,11 +569,6 @@ function applySlowRate(){
   }catch(e){}
 }
 slowPlayer.addEventListener('loadedmetadata',applySlowRate);
-const setSpk=on=>{const s=document.getElementById('dlgSpk');if(s)s.classList.toggle('speaking',!!on)};
-slowPlayer.addEventListener('play',()=>setSpk(true));
-slowPlayer.addEventListener('ended',()=>setSpk(false));
-slowPlayer.addEventListener('pause',()=>setSpk(false));
-slowPlayer.addEventListener('error',()=>setSpk(false));
 
 function getCtx(){
   if(!ac){
@@ -573,1030 +611,1615 @@ function sliceBufferToWavBlob(buf,startSec,durSec){
   return new Blob([ab],{type:'audio/wav'});
 }
 
-async function fetchCachedSprite(url,onBytes){
-  let cache=null;
-  try{if('caches' in window)cache=await caches.open('krgame-audio-v2')}catch(e){}
-  let res=cache?await cache.match(url):null;
-  if(!res){
-    res=await fetch(url);
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    if(cache){try{await cache.put(url,res.clone())}catch(e){}}
-  }
-  if(res.body&&res.body.getReader){
-    const reader=res.body.getReader();
-    const parts=[];
-    let got=0;
-    for(;;){
-      const {done,value}=await reader.read();
-      if(done)break;
-      parts.push(value);got+=value.byteLength;
-      onBytes(got);
-    }
-    const out=new Uint8Array(got);
-    let off=0;
-    for(const p of parts){out.set(p,off);off+=p.byteLength}
-    return out.buffer;
-  }
-  const ab=await res.arrayBuffer();
-  onBytes(ab.byteLength);
-  return ab;
-}
-
-async function initVoiceSprites(){
-  const badge=document.getElementById('hudAudio');
-  const expectedTotal=2095292;
-  const loaded={f:0,m:0};
-  const showPct=()=>{
-    if(!badge)return;
-    const pct=Math.min(99,Math.round(((loaded.f+loaded.m)/expectedTotal)*100));
-    badge.textContent='AUDIO '+pct+'%';
-    badge.style.display='inline';
-  };
+async function initVoiceSprite(){
+  const pill=document.getElementById('audioPill');
   try{
-    showPct();
+    if(pill){pill.style.display='block';pill.textContent='VOICE...'}
+    let cache=null;
+    try{if('caches' in window)cache=await caches.open('malpan-audio-v1')}catch(e){}
+    let res=cache?await cache.match(VOICE_URL):null;
+    if(!res){
+      res=await fetch(VOICE_URL);
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      if(cache){try{await cache.put(VOICE_URL,res.clone())}catch(e){}}
+    }
+    const ab=await res.arrayBuffer();
     const ctx=getCtx();
-    const [abF,abM]=await Promise.all([
-      fetchCachedSprite(SPRITE_URLS.f,n=>{loaded.f=n;showPct()}),
-      fetchCachedSprite(SPRITE_URLS.m,n=>{loaded.m=n;showPct()})
-    ]);
-    if(ctx){
-      const [bF,bM]=await Promise.all([ctx.decodeAudioData(abF.slice(0)),ctx.decodeAudioData(abM.slice(0))]);
-      voiceBuf.f=bF;voiceBuf.m=bM;voiceReady=true;
-    }
-    if(badge)badge.style.display='none';
-    if(pendingSpeak){
-      const p=pendingSpeak;pendingSpeak=null;
-      speak(p.text,p.force,p.voice);
-    }
+    if(ctx)voiceBuf=await ctx.decodeAudioData(ab.slice(0));
+    voiceReady=true;
+    if(pill)pill.style.display='none';
+    if(pendingSpeak){const t=pendingSpeak;pendingSpeak=null;speak(t)}
   }catch(e){
-    if(badge)badge.style.display='none';
+    if(pill)pill.style.display='none';
   }
 }
 
-function playNoise(dur,freq,q,gainPeak,type='bandpass',delay=0){
-  const ctx=ensureAudio();if(!ctx||!noiseBuf)return;
-  const t=ctx.currentTime+delay, src=ctx.createBufferSource();src.buffer=noiseBuf;
-  const flt=ctx.createBiquadFilter();flt.type=type;flt.frequency.setValueAtTime(freq,t);flt.Q.setValueAtTime(q,t);
-  const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(gainPeak,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  src.connect(flt);flt.connect(g);g.connect(ctx.destination);src.start(t,Math.random()*0.8,dur+0.04);
+function stopVoice(){
+  if(activeVoiceNode){try{activeVoiceNode.stop()}catch(e){}activeVoiceNode=null}
+  try{slowPlayer.pause()}catch(e){}
+  if(window.speechSynthesis){try{window.speechSynthesis.cancel()}catch(e){}}
 }
-function playTone(type,f0,f1,dur,vol,delay=0){
-  const ctx=ensureAudio();if(!ctx)return;
-  const t=ctx.currentTime+delay, o=ctx.createOscillator(), g=ctx.createGain();
-  o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
-  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+0.02);
+
+function findCue(text){
+  if(!text)return null;
+  const clean=text.trim();
+  if(MALPAN_CUES[clean])return MALPAN_CUES[clean];
+  const bare=clean.replace(/[.!?]+$/,'');
+  return MALPAN_CUES[bare]||MALPAN_CUES[bare+'.']||MALPAN_CUES[bare+'!']||null;
 }
+
+function speak(text){
+  if(!voiceOn||!text)return;
+  const cue=findCue(text);
+  if(!cue){
+    if(window.speechSynthesis){
+      try{
+        window.speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang='ko-KR';u.rate=slowSpeech?0.78:0.98;
+        window.speechSynthesis.speak(u);
+      }catch(e){}
+    }
+    return;
+  }
+  if(!voiceReady||!voiceBuf){pendingSpeak=text;return}
+  stopVoice();
+  const [startSec,durSec]=cue;
+  if(slowSpeech){
+    try{
+      if(slowUrl)URL.revokeObjectURL(slowUrl);
+      const blob=sliceBufferToWavBlob(voiceBuf,startSec,durSec);
+      slowUrl=URL.createObjectURL(blob);
+      slowPlayer.src=slowUrl;
+      applySlowRate();
+      slowPlayer.play().catch(()=>{});
+    }catch(e){}
+    return;
+  }
+  const ctx=ensureAudio();
+  if(!ctx)return;
+  try{
+    const src=ctx.createBufferSource();
+    src.buffer=voiceBuf;
+    src.connect(ctx.destination);
+    activeVoiceNode=src;
+    src.onended=()=>{if(activeVoiceNode===src)activeVoiceNode=null};
+    src.start(0,startSec,durSec);
+  }catch(e){}
+}
+
 function sfx(kind){
   if(!foleyOn)return;
-  try{
-    if(kind==='walk')playNoise(0.025,520,1.2,0.028,'lowpass');
-    else if(kind==='switch'){playTone('triangle',210,82,0.016,0.036);playNoise(0.008,1800,1.6,0.016,'bandpass')}
-    else if(kind==='switchUp'){playTone('triangle',165,115,0.011,0.018)}
-    else if(kind==='blip')playTone('square',560,340,0.03,0.03);
-    else if(kind==='cloth'){playNoise(0.11,1350,1.2,0.085,'bandpass')}
-    else if(kind==='door'){playTone('triangle',170,88,0.09,0.08);playNoise(0.05,600,1.4,0.04,'bandpass',0.02)}
-    else if(kind==='fridge'){playTone('sine',290,150,0.08,0.07);playNoise(0.08,2200,1.0,0.04,'highpass',0.02)}
-    else if(kind==='sizzle'){playNoise(0.35,3400,0.9,0.09,'highpass');playNoise(0.24,1700,1.3,0.05,'bandpass',0.05)}
-    else if(kind==='tv'){playTone('square',760,340,0.025,0.04);playNoise(0.09,1900,0.9,0.05,'bandpass',0.015)}
-    else if(kind==='eat'){playNoise(0.04,1500,1.5,0.055,'bandpass');playTone('sine',523,523,0.08,0.05,0.06);playTone('sine',659,659,0.13,0.055,0.13)}
-    else if(kind==='washer'){playNoise(0.2,420,1.0,0.055,'bandpass');[523,659,784,1046].forEach((f,i)=>playTone('sine',f,f,0.13,0.05,0.18+i*0.09))}
-    else if(kind==='quest'){[587,784,988].forEach((f,i)=>playTone('triangle',f,f,0.14,0.06,i*0.08))}
-    else if(kind==='buzz')playTone('sawtooth',165,135,0.11,0.045);
-  }catch(e){}
-}
-function updateRainAudio(){
-  const on=foleyOn&&audioUnlocked&&G.weather==='rain';
-  if(!on){if(rainGain&&ac){try{rainGain.gain.setTargetAtTime(0.0001,ac.currentTime,0.15)}catch(e){}}return}
-  const ctx=ensureAudio();if(!ctx||!noiseBuf)return;
-  if(!rainNode){
-    rainNode=ctx.createBufferSource();rainNode.buffer=noiseBuf;rainNode.loop=true;
-    rainFilter=ctx.createBiquadFilter();rainFilter.type='lowpass';
-    rainGain=ctx.createGain();rainGain.gain.setValueAtTime(0.0001,ctx.currentTime);
-    rainNode.connect(rainFilter);rainFilter.connect(rainGain);rainGain.connect(ctx.destination);rainNode.start();
+  const ctx=ensureAudio();if(!ctx)return;
+  const t=ctx.currentTime;
+  const tone=(f1,f2,dur,type='square',vol=0.055,delay=0)=>{
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(f1,t+delay);
+    if(f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(40,f2),t+delay+dur);
+    g.gain.setValueAtTime(vol,t+delay);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+delay+dur);
+    o.connect(g);g.connect(ctx.destination);
+    o.start(t+delay);o.stop(t+delay+dur+0.02);
+  };
+  const burst=(dur,hp,lp,vol=0.07,delay=0)=>{
+    if(!noiseBuf)return;
+    const s=ctx.createBufferSource();s.buffer=noiseBuf;
+    const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=(hp+lp)/2;f.Q.value=1.2;
+    const g=ctx.createGain();g.gain.setValueAtTime(vol,t+delay);g.gain.exponentialRampToValueAtTime(0.0001,t+delay+dur);
+    s.connect(f);f.connect(g);g.connect(ctx.destination);
+    s.start(t+delay);s.stop(t+delay+dur+0.02);
+  };
+  if(kind==='switch'){tone(135,58,0.022,'triangle',0.045);burst(0.012,1800,3200,0.028)}
+  else if(kind==='switchUp'){tone(210,130,0.015,'triangle',0.022)}
+  else if(kind==='blip'){tone(640,760,0.035,'square',0.032)}
+  else if(kind==='pick'){tone(440,660,0.065,'square',0.042)}
+  else if(kind==='drop'){tone(520,780,0.05,'square',0.045);tone(780,980,0.06,'square',0.038,0.045)}
+  else if(kind==='cancel'){tone(380,260,0.06,'square',0.036)}
+  else if(kind==='bonk'){tone(190,95,0.12,'triangle',0.085);burst(0.07,200,700,0.05)}
+  else if(kind==='splash'){burst(0.22,900,2600,0.07);tone(320,560,0.08,'sine',0.04,0.05)}
+  else if(kind==='door'){tone(240,180,0.09,'square',0.05);tone(360,420,0.08,'square',0.04,0.07)}
+  else if(kind==='bark'){tone(280,140,0.08,'sawtooth',0.06);tone(300,150,0.09,'sawtooth',0.06,0.11)}
+  else if(kind==='clear'){
+    [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,f,i===3?0.24:0.09,'square',0.05,i*0.085));
   }
-  rainFilter.frequency.setTargetAtTime(G.windowOpen?1850:480,ctx.currentTime,0.18);
-  rainGain.gain.setTargetAtTime(G.windowOpen?0.042:0.011,ctx.currentTime,0.18);
-}
-function stopVoice(){
-  if(activeVoiceNode){try{activeVoiceNode.onended=null;activeVoiceNode.stop()}catch(e){}activeVoiceNode=null}
-  try{slowPlayer.pause();slowPlayer.currentTime=0}catch(e){}
-  setSpk(false);
-}
-function speak(text,force=false,voice='m'){
-  if(!text||(!voiceOn&&!force))return;
-  const clean=String(text).trim();
-  const cue=AUDIO_CUES[voice+'|'+clean]||AUDIO_CUES['m|'+clean]||AUDIO_CUES['f|'+clean];
-  if(!cue)return;
-  const [v,startSec,durSec]=cue;
-  const buf=voiceBuf[v];
-  if(!buf){pendingSpeak={text:clean,force,voice};return}
-  stopVoice();
-  const ctx=ensureAudio();
-  if(!slowSpeech&&ctx){
-    try{
-      const src=ctx.createBufferSource();
-      src.buffer=buf;
-      src.connect(ctx.destination);
-      activeVoiceNode=src;
-      setSpk(true);
-      src.onended=()=>{if(activeVoiceNode===src){activeVoiceNode=null;setSpk(false)}};
-      src.start(0,startSec,durSec);
-      return;
-    }catch(e){}
-  }
-  // Pitch-preserved Slow mode (0.78x) sliced from RAM AudioBuffer in < 0.5ms!
-  try{
-    if(slowUrl)URL.revokeObjectURL(slowUrl);
-    slowUrl=URL.createObjectURL(sliceBufferToWavBlob(buf,startSec,durSec));
-    slowPlayer.src=slowUrl;
-    applySlowRate();
-    const p=slowPlayer.play();
-    if(p&&p.catch)p.catch(()=>{});
-  }catch(e){}
 }
 
 /* ============================================================================
-   2. STRUCTURED WORD-BY-WORD KOREAN SENTENCES (Zero Dead Words)
+   2. KOREAN MORPHOLOGY ENGINE (Live Batchim Particles + Verb Conjugation!)
    ============================================================================ */
-const L=(chunks,en)=>({chunks,ko:chunks.map(c=>c[0]).join(' '),en});
-const NAMES={
-  bedroom:['침실','Bedroom'],living:['거실','Living Room'],kitchen:['주방','Kitchen'],laundry:['세탁실','Laundry'],entry:['현관','Entryway'],
-  robe:['옷장','wardrobe'],bed:['침대','bed'],window:['창문','window'],
-  sofa:['소파','sofa'],tv:['텔레비전','TV'],table:['탁자','table'],
-  fridge:['냉장고','fridge'],stove:['가스레인지','stove'],eatTable:['식탁','dining table'],
-  washer:['세탁기','washer'],soap:['세제','detergent'],rack:['건조대','drying rack'],
-  umbrella:['우산','umbrella'],door:['현관문','front door'],minji:['민지','Minji (roommate)'],
-  shirt:['셔츠','shirt'],sweater:['스웨터','sweater'],jeans:['청바지','jeans'],socks:['양말','socks'],
-  egg:['달걀','egg'],milk:['우유','milk'],kimchi:['김치','kimchi'],wetShirt:['젖은 옷','wet clothes'],
-  fried:['달걀 프라이','fried egg'],bok:['김치볶음밥','kimchi rice']
+function hasBatchim(word){
+  if(!word)return false;
+  const code=word.charCodeAt(word.length-1);
+  if(code<0xAC00||code>0xD7A3)return false;
+  return (code-0xAC00)%28!==0;
+}
+function subjectParticle(noun){
+  if(noun==='나')return {base:'내',part:'가',fused:true};
+  return {base:noun,part:hasBatchim(noun)?'이':'가',fused:false};
+}
+function objectParticle(noun){
+  return hasBatchim(noun)?'을':'를';
+}
+
+const WORDS={
+  // Nouns
+  '고양이':{kind:'noun',en:'cat',obj:'cat'},
+  '쥐':{kind:'noun',en:'mouse',obj:'mouse'},
+  '열쇠':{kind:'noun',en:'key',obj:'key'},
+  '나':{kind:'noun',en:'I / me',obj:'me'},
+  '민지':{kind:'noun',en:'Minji',obj:'minji'},
+  '옷':{kind:'noun',en:'clothes',obj:'cloth'},
+  '비':{kind:'noun',en:'rain',obj:'weather'},
+  '불':{kind:'noun',en:'light',obj:'lamp'},
+  '창문':{kind:'noun',en:'window',obj:'window'},
+  '냉장고':{kind:'noun',en:'fridge',obj:'fridge'},
+  '빵':{kind:'noun',en:'bread',obj:'bread'},
+  '경비':{kind:'noun',en:'guard',obj:'guard'},
+  '라디오':{kind:'noun',en:'radio',obj:'radio'},
+  '문':{kind:'noun',en:'door',obj:'door'},
+  // Modifiers / Grammar
+  '안':{kind:'mod',en:'not',desc:'안 · not (negates the verb!)'},
+  // Verbs (with polite ~아/어요 + desire ~고 싶어요 forms + morphology seam!)
+  '쫓다':{kind:'verb',en:'chase',polite:'쫓아요',want:'쫓고 싶어요',seam:'쫓+아요'},
+  '잡다':{kind:'verb',en:'grab',polite:'잡아요',want:'잡고 싶어요',seam:'잡+아요'},
+  '보다':{kind:'verb',en:'look',polite:'봐요',want:'보고 싶어요',seam:'보+아요→봐요'},
+  '빨다':{kind:'verb',en:'wash',polite:'빨아요',want:'빨고 싶어요',seam:'빨+아요'},
+  '널다':{kind:'verb',en:'hang dry',polite:'널어요',want:'널고 싶어요',seam:'널+어요'},
+  '개다':{kind:'verb',en:'fold',polite:'개요',want:'개고 싶어요',seam:'개+요'},
+  '입다':{kind:'verb',en:'wear',polite:'입어요',want:'입고 싶어요',seam:'입+어요'},
+  '벗다':{kind:'verb',en:'take off',polite:'벗어요',want:'벗고 싶어요',seam:'벗+어요'},
+  '올라가다':{kind:'verb',en:'go up',polite:'올라가요',want:'올라가고 싶어요',seam:'올라가+요'},
+  '내려오다':{kind:'verb',en:'come down',polite:'내려와요',want:'내려오고 싶어요',seam:'내려오+아요'},
+  '들어가다':{kind:'verb',en:'go in',polite:'들어가요',want:'들어가고 싶어요',seam:'들어가+요'},
+  '나오다':{kind:'verb',en:'come out',polite:'나와요',want:'나오고 싶어요',seam:'나오+아요'},
+  '켜다':{kind:'verb',en:'turn on',polite:'켜요',want:'켜고 싶어요',seam:'켜+요'},
+  '끄다':{kind:'verb',en:'turn off',polite:'꺼요',want:'끄고 싶어요',seam:'끄+어요→꺼요'},
+  '열다':{kind:'verb',en:'open',polite:'열어요',want:'열고 싶어요',seam:'열+어요'},
+  '닫다':{kind:'verb',en:'close',polite:'닫아요',want:'닫고 싶어요',seam:'닫+아요'},
+  '먹다':{kind:'verb',en:'eat',polite:'먹어요',want:'먹고 싶어요',seam:'먹+어요'},
+  '지키다':{kind:'verb',en:'guard',polite:'지켜요',want:'지키고 싶어요',seam:'지키+어요'},
+  '자다':{kind:'verb',en:'sleep',polite:'자요',want:'자고 싶어요',seam:'자+요'},
+  '마시다':{kind:'verb',en:'drink',polite:'마셔요',want:'마시고 싶어요',seam:'마시+어요'},
+  '오다':{kind:'verb',en:'fall/come',polite:'와요',want:'오고 싶어요',seam:'오+아요→와요'},
 };
 
+function conjugate(word,form){
+  const w=WORDS[word];
+  if(!w)return word||'···';
+  if(w.kind!=='verb')return word;
+  return form==='want'?w.want:w.polite;
+}
+
 /* ============================================================================
-   3. CONTINUOUS 5-ROOM SIDE-SCROLLER SEOUL APARTMENT (Cutaway Elevation!)
-   Rooms from left to right: Laundry -> Bedroom -> Living Room -> Kitchen -> Entryway
+   3. SIX HANDCRAFTED STAGES (Vocabulary Clusters + Core Korean Grammar!)
    ============================================================================ */
-const WORLD_W=1360;
-const ROOMS=[
-  {id:'laundry', x0:0,    x1:226,  style:'tile',  step:0},
-  {id:'bedroom', x0:238,  x1:548,  style:'wood',  step:0},
-  {id:'living',  x0:560,  x1:876,  style:'wood',  step:0},
-  {id:'kitchen', x0:888,  x1:1188, style:'tile',  step:0},
-  {id:'entry',   x0:1200, x1:1360, style:'entry', step:4}
-];
-const DIVIDERS=[226, 548, 876, 1188]; // 12px structural archway walls between rooms
-
-function roomAtX(px){
-  for(const r of ROOMS){if(px<=r.x1+6)return r.id}
-  return 'entry';
-}
-function floorStepAtX(px){
-  return px>=1196?4:0;
-}
-
-/* Interactive Objects along the continuous side-scroller elevation (clean non-overlapping zones!) */
-const OBJECTS=[
-  // Laundry (0..226)
-  {id:'washer',   x:24,   w:48, z0:10,   z1:82,   ko:'세탁기', en:'Washer'},
-  {id:'soap',     x:84,   w:28, z0:82,   z1:118,  ko:'세제',   en:'Detergent'},
-  {id:'window',   x:116,  w:56, z0:118,  z1:164,  ko:'창문',   en:'Window', winKind:'sm'},
-  {id:'rack',     x:164,  w:54, z0:164,  z1:218,  ko:'건조대', en:'Drying rack'},
-  // Bedroom (238..548)
-  {id:'robe',     x:260,  w:56, z0:246,  z1:326,  ko:'옷장',   en:'Wardrobe'},
-  {id:'window',   x:334,  w:56, z0:326,  z1:396,  ko:'창문',   en:'Window', winKind:'sm'},
-  {id:'bed',      x:436,  w:80, z0:418,  z1:530,  ko:'침대',   en:'Bed'},
-  // Living Room (560..876)
-  {id:'sofa',     x:574,  w:76, z0:566,  z1:654,  ko:'소파',   en:'Sofa'},
-  {id:'window',   x:660,  w:72, z0:654,  z1:724,  ko:'창문',   en:'Window', winKind:'lg'},
-  {id:'minji',    x:734,  w:28, z0:724,  z1:776,  ko:'민지',   en:'Minji'},
-  {id:'tv',       x:812,  w:54, z0:798,  z1:870,  ko:'텔레비전', en:'TV'},
-  // Kitchen (888..1188)
-  {id:'stove',    x:940,  w:54, z0:926,  z1:1004, ko:'가스레인지', en:'Gas stove'},
-  {id:'fridge',   x:1034, w:38, z0:1022, z1:1084, ko:'냉장고', en:'Fridge'},
-  {id:'eatTable', x:1096, w:68, z0:1084, z1:1178, ko:'식탁',   en:'Dining table'},
-  // Entryway (1200..1360)
-  {id:'umbrella', x:1214, w:24, z0:1202, z1:1246, ko:'우산',   en:'Umbrella'},
-  {id:'door',     x:1292, w:54, z0:1276, z1:1352, ko:'현관문', en:'Front door'}
-];
-
-/* Roommate Minji's Optional Playful Slice-of-Life Korean Requests (Pure Sandbox Loop!) */
-const REQUESTS=[
+const STAGE_DEFS=[
   {
-    id:'close_win',
-    setup:()=>{G.weather='rain';G.windowOpen=true;updateRainAudio()},
-    ask:L([['추워요!','cold!','춥다 — cold'],['창문','window','창문'],['좀','please','좀'],['닫아','close','닫다 — close'],['줘요!','for me!','주다 — do for me']],'I am cold! Please close the window!'),
-    check:()=>!G.windowOpen,
-    thanks:L([['아,','ah,','아'],['따뜻해요!','warm!','따뜻하다 — warm'],['고마워요!','thank you!','고맙다 — thank you']],'Ah, nice and warm! Thank you!')
+    id:'catmouse',
+    titleKo:'고양이와 쥐',
+    titleEn:'Cat & Mouse',
+    goalKo:'열쇠 잡기',
+    goalEn:'Get the key',
+    clusterLabel:'이/가 vs 을/를 · SUBJECT & OBJECT',
+    rules:[
+      {
+        id:'r0',
+        tokens:[
+          {slot:'subj',kind:'noun',role:'subj',init:'고양이'},
+          {slot:'obj',kind:'noun',role:'obj',init:'쥐'},
+          {slot:'verb',kind:'verb',form:'polite',init:'쫓다'},
+        ]
+      }
+    ],
+    tray:['열쇠','나','잡다'],
+    introKo:'고양이가 쥐를 쫓아요.',
+    introEn:'Cat chases mouse — swap who chases who!',
   },
   {
-    id:'bring_umbrella',
-    setup:()=>{G.weather='rain';if(G.carry==='umbrella')G.carry=null;updateRainAudio()},
-    ask:L([['비가','rain','비'],['와요!','is falling','오다 — rain'],['현관에서','in entryway','현관'],['우산','umbrella','우산'],['가져다줘요!','bring me!','가져다주다 — bring']],'It is raining! Bring me the umbrella from the entryway!'),
-    check:()=>G.carry==='umbrella',
-    onDone:()=>{G.carry=null},
-    thanks:L([['우산','umbrella','우산'],['고마워요!','thanks!','고맙다 — thank you'],['이제','now','이제'],['괜찮아요.','all good','괜찮다 — okay']],'Thanks for the umbrella! All good now.')
+    id:'laundry',
+    titleKo:'비 오는 빨래',
+    titleEn:'Rainy Laundry',
+    goalKo:'깨끗한 옷 개기',
+    goalEn:'Fold clean dry clothes',
+    clusterLabel:'옷 동사 + 안 · CLOTHES CLUSTER & NOT',
+    rules:[
+      {
+        id:'r0',
+        tokens:[
+          {fixed:'비가'},
+          {slot:'neg',kind:'mod',allowEmpty:true,init:null},
+          {fixed:'와요'},
+        ]
+      },
+      {
+        id:'r1',
+        tokens:[
+          {fixed:'내가'},
+          {fixed:'옷을'},
+          {slot:'verb',kind:'verb',form:'polite',init:'보다'},
+        ]
+      }
+    ],
+    tray:['안','빨다','널다','개다','입다','벗다'],
+    introKo:'비가 와요. 옷을 빨고 말려서 개 봐요!',
+    introEn:'Wash → stop rain (안) → hang dry → fold!',
   },
   {
-    id:'turn_tv',
-    setup:()=>{G.tv=false},
-    ask:L([['심심해요!','bored!','심심하다 — bored'],['텔레비전','TV','텔레비전'],['좀','please','좀'],['켜','turn on','켜다 — turn on'],['줘요!','for me!','주다 — do for me']],'I am bored! Please turn on the TV!'),
-    check:()=>G.tv,
-    thanks:L([['와,','wow,','와'],['재밌어요!','fun!','재밌다 — fun'],['고마워요!','thanks!','고맙다 — thank you']],'Ooh, fun! Thank you!')
+    id:'floors',
+    titleKo:'2층과 1층',
+    titleEn:'Up & Down',
+    goalKo:'보석 꺼내서 내려오기',
+    goalEn:'Get gem & return to 1F',
+    clusterLabel:'방향 동사 · UP / DOWN / IN / OUT',
+    rules:[
+      {
+        id:'r0',
+        tokens:[
+          {fixed:'민지가'},
+          {slot:'vMinji',kind:'verb',form:'polite',allowEmpty:true,init:null},
+        ]
+      },
+      {
+        id:'r1',
+        tokens:[
+          {fixed:'내가'},
+          {slot:'vMe',kind:'verb',form:'polite',allowEmpty:true,init:null},
+        ]
+      }
+    ],
+    tray:['올라가다','내려오다','들어가다','나오다'],
+    introKo:'2층 스위치로 문을 열고 보석을 꺼내요!',
+    introEn:'Step on 2F switch, go in, come out, reunite!',
   },
   {
-    id:'bring_egg',
-    setup:()=>{G.dish='';if(G.carry==='fried')G.carry=null},
-    ask:L([['배고파요!','hungry!','배고프다 — hungry'],['주방에서','in kitchen','주방'],['달걀','egg','달걀'],['부쳐','fry','부치다 — pan-fry'],['줘요!','for me!','주다 — do for me']],'I am hungry! Please fry an egg in the kitchen for me!'),
-    check:()=>G.carry==='fried',
-    onDone:()=>{G.carry=null},
-    thanks:L([['와,','wow,','와'],['정말','really','정말'],['맛있어요!','delicious!','맛있다 — delicious']],'Wow, so delicious!')
+    id:'midnight',
+    titleKo:'밤의 간식',
+    titleEn:'Midnight Snack',
+    goalKo:'몰래 빵 먹기',
+    goalEn:'Sneak the bread',
+    clusterLabel:'반대말 짝 · ON/OFF & OPEN/CLOSE',
+    rules:[
+      {
+        id:'r0',
+        tokens:[
+          {fixed:'내가'},
+          {slot:'obj',kind:'noun',role:'obj',init:'불'},
+          {slot:'verb',kind:'verb',form:'polite',init:'켜다'},
+        ]
+      }
+    ],
+    tray:['창문','냉장고','빵','끄다','열다','닫다','먹다'],
+    introKo:'불이 켜지고 창문이 열려서 강아지가 깨어 있어요!',
+    introEn:'Turn off light & close window to hush the dog!',
   },
   {
-    id:'wear_sweater',
-    setup:()=>{G.weather='chilly';if(G.equip.top==='sweater')G.equip.top=null;updateRainAudio()},
-    ask:L([['오늘','today','오늘'],['쌀쌀해요!','is chilly','쌀쌀하다 — chilly'],['옷장에서','from wardrobe','옷장'],['스웨터','sweater','스웨터'],['입어','wear','입다 — wear'],['봐요!','try!','보다 — try']],'Chilly today! Try wearing the sweater from the wardrobe!'),
-    check:()=>G.equip.top==='sweater',
-    thanks:L([['우와,','whoa,','우와'],['스웨터','sweater','스웨터'],['잘','well','잘'],['어울려요!','suits you!','어울리다 — suit']],'Whoa, that sweater looks great on you!')
+    id:'guard',
+    titleKo:'경비의 마음',
+    titleEn:"Guard's Mind",
+    goalKo:'문 열고 나가기',
+    goalEn:'Open door & exit',
+    clusterLabel:'~고 싶어요 · WANT TO + ACTION',
+    rules:[
+      {
+        id:'r0',
+        tokens:[
+          {fixed:'경비가'},
+          {slot:'wantVerb',kind:'verb',form:'want',init:'지키다'},
+        ]
+      },
+      {
+        id:'r1',
+        tokens:[
+          {fixed:'내가'},
+          {slot:'obj',kind:'noun',role:'obj',init:'라디오'},
+          {slot:'actVerb',kind:'verb',form:'polite',init:'켜다'},
+        ]
+      }
+    ],
+    tray:['문','끄다','열다','자다','마시다'],
+    introKo:'경비가 문을 지키고 싶어요. 마음을 바꿔 봐요!',
+    introEn:'Rewrite what the guard wants (~고 싶어요)!',
+  },
+  {
+    id:'sandbox',
+    titleKo:'302호 마법판',
+    titleEn:'Room 302 Sandbox',
+    goalKo:'자유 문장 놀이',
+    goalEn:'Free grammar playground',
+    clusterLabel:'자유 조합 · MIX ALL CLUSTERS',
+    rules:[
+      {
+        id:'r0',
+        tokens:[
+          {slot:'subj',kind:'noun',role:'subj',init:'고양이'},
+          {fixed:'옷을'},
+          {slot:'verb',kind:'verb',form:'polite',init:'입다'},
+        ]
+      },
+      {
+        id:'r1',
+        tokens:[
+          {fixed:'비가'},
+          {slot:'neg',kind:'mod',allowEmpty:true,init:null},
+          {fixed:'와요'},
+        ]
+      }
+    ],
+    tray:['나','민지','안','개다','벗다','올라가다','내려오다','자다'],
+    introKo:'자유롭게 말을 바꿔 보세요! 고양이가 옷을 입어요!',
+    introEn:'Mix any subject, verb & 안 to play with the room!',
   }
 ];
 
 /* ============================================================================
-   4. GAME STATE
+   4. GAME STATE, MORPHOLOGICAL EXECUTION & STAGE SIMULATION ENGINE
    ============================================================================ */
-const DB='krgame.rpg.v1';
-const G={
-  px:358, dir:'right', walkFrame:0, moving:false, stepDist:0, lastRoom:'bedroom',
-  weather:'rain', windowOpen:true, tv:false, channel:0, flame:false, bedTidy:false,
-  dish:'', carry:null, fed:false, washerLoad:null, soap:false, washed:false, washerSpinUntil:0, rackHasCloth:false,
-  equip:{top:null,bottom:null,socks:false},
-  reqIdx:0, reqActive:false,
-  enMode:'on', breakdown:false,
-  words:{}, examples:{},
-  dlg:null, dlgSpeaker:'KR Game', dlgVoice:'m',
-  menu:null, menuSel:0
+const S={
+  stageIdx:0,
+  cleared:{},
+  enOn:true,
+  slots:{},       // slotId -> word or null
+  tray:[],        // array of word or null
+  cursor:0,       // index into flat focusable targets list
+  held:null,      // {type:'slot'|'tray', id|idx, word, kind}
+  flashIds:new Set(),
+  infoKo:'',
+  infoEn:'',
+  st:null,        // current stage world animation state
+  tick:0,
 };
 
-try{
-  const saved=JSON.parse(localStorage.getItem(DB));
-  if(saved){
-    G.enMode=saved.enMode||'on';G.breakdown=!!saved.breakdown;
-    G.words=saved.words||{};G.examples=saved.examples||{};
-    if(saved.equip)G.equip=saved.equip;
-  }
-}catch(e){}
-function saveMeta(){try{localStorage.setItem(DB,JSON.stringify({enMode:G.enMode,breakdown:G.breakdown,words:G.words,examples:G.examples,equip:G.equip}))}catch(e){}}
-function rem(ko,en,ex){if(!ko||!en)return;if(!G.words[ko])G.words[ko]=en;if(ex)G.examples[ko]=ex;saveMeta();updateTopBar()}
-
-/* ============================================================================
-   5. SIDE-SCROLLER MOVEMENT BOUNDS & PROXIMITY OBJECT TARGETING
-   ============================================================================ */
-function clampX(x){return Math.max(18,Math.min(WORLD_W-18,x))}
-function facingObject(){
-  const cx=G.px;
-  for(const o of OBJECTS){
-    if(cx>=o.z0&&cx<=o.z1)return o;
-  }
-  return null;
+function makeInitialWorld(idx){
+  if(idx===0) return {
+    catBlocking:true, hasKey:false,
+    me:{x:28,y:84,tx:28,ty:84,dir:'r',pose:'idle'},
+    cat:{x:126,y:96,tx:126,ty:96,dir:'r',pose:'chase'},
+    mouse:{x:194,y:103,tx:194,ty:103,dir:'l',pose:'idle'},
+    key:{x:164,y:96,holder:null},
+    bubble:null, sparkles:0, cleared:false
+  };
+  if(idx===1) return {
+    raining:true, cloth:'muddy', wearing:false, packed:false,
+    me:{x:56,y:84,tx:56,ty:84,dir:'r',pose:'idle'},
+    suds:0, bubble:null, sparkles:0, cleared:false
+  };
+  if(idx===2) return {
+    pos:{me:'1f',minji:'1f'},
+    gemHolder:null,
+    me:{x:48,y:86,tx:48,ty:86,dir:'r',pose:'idle'},
+    minji:{x:86,y:86,tx:86,ty:86,dir:'r',pose:'idle'},
+    bubble:null, sparkles:0, cleared:false
+  };
+  if(idx===3) return {
+    lightOn:true, winOpen:true, fridgeOpen:false, breadEaten:false,
+    me:{x:36,y:84,tx:36,ty:84,dir:'r',pose:'idle'},
+    dog:{x:126,y:94,tx:126,ty:94,dir:'l',pose:'awake'},
+    bubble:null, sparkles:0, cleared:false
+  };
+  if(idx===4) return {
+    radioOn:true, guardState:'guard', doorOpen:false, exited:false,
+    me:{x:30,y:84,tx:30,ty:84,dir:'r',pose:'idle'},
+    guard:{x:172,y:84,tx:172,ty:84,dir:'l',pose:'idle'},
+    bubble:null, sparkles:0, cleared:false
+  };
+  // Stage 6 Sandbox
+  return {
+    raining:true, catShirt:true, clothState:'dry',
+    me:{x:44,y:84,tx:44,ty:84,dir:'r',pose:'idle'},
+    minji:{x:152,y:84,tx:152,ty:84,dir:'l',pose:'idle'},
+    cat:{x:102,y:96,tx:102,ty:96,dir:'r',pose:'shirt'},
+    bubble:null, sparkles:0, cleared:false
+  };
 }
 
-/* ============================================================================
-   6. DIALOGUE & RPG MENU UI
-   ============================================================================ */
-function showDialogue(speaker,msg,autoSpeak=true){
-  G.dlg=msg;G.dlgSpeaker=speaker;G.dlgVoice=speaker.startsWith('민지')?'f':'m';
-  msg.chunks.forEach(c=>{if(c[2])rem(c[2].split(' — ')[0],c[1],[msg.ko,msg.en])});
-  renderDialogue();
-  if(autoSpeak)speak(msg.ko,false,G.dlgVoice);
-}
-function closeDialogue(){
-  G.dlg=null;
-  document.getElementById('dlgBox').classList.remove('open');
-  document.getElementById('wordPop').classList.remove('open');
-}
-function renderDialogue(){
-  const box=document.getElementById('dlgBox');
-  if(!G.dlg){box.classList.remove('open');return}
-  document.getElementById('dlgSpeaker').textContent=G.dlgSpeaker;
-  document.getElementById('dlgEn').textContent=G.dlg.en;
-  document.getElementById('dlgChunks').innerHTML=G.dlg.chunks.map((c,i)=>
-    '<button type="button" class="chunk" data-chunk="'+i+'">'+
-      '<span class="ck" lang="ko">'+c[0]+'</span>'+
-      (G.breakdown?'<span class="cg">'+c[1]+'</span>':'')+
-    '</button>'
-  ).join('');
-  box.classList.add('open');
-}
-function showWordPop(chunk){
-  const pop=document.getElementById('wordPop');
-  const dlg=document.getElementById('dlgBox');
-  const spk=document.getElementById('dlgSpeaker');
-  const hasSpk=spk&&spk.textContent.trim().length>0;
-  pop.style.bottom=(dlg&&dlg.classList.contains('open')?dlg.offsetHeight+(hasSpk?34:12):14)+'px';
-  pop.innerHTML='<div><strong lang="ko">'+chunk[0]+'</strong><span class="wp-sub">'+chunk[1]+(chunk[2]&&chunk[2]!==chunk[0]?' · '+chunk[2]:'')+'</span></div>';
-  pop.classList.add('open');
-  rem(chunk[2]?chunk[2].split(' — ')[0]:chunk[0],chunk[1],[G.dlg.ko,G.dlg.en]);
-  speak(chunk[0],true,G.dlgVoice||'m');
-  clearTimeout(showWordPop.t);
-  showWordPop.t=setTimeout(()=>pop.classList.remove('open'),3200);
+function setBubble(x,y,text,dur=135){
+  S.st.bubble={x,y,text,t:dur};
 }
 
-function openRpgMenu(titleKo,titleEn,options,objId=''){
-  closeDialogue();
-  G.menu={titleKo,titleEn,options,objId};G.menuSel=0;
-  renderRpgMenu();
+function loadStage(idx,silent=false){
+  S.stageIdx=idx;
+  const def=STAGE_DEFS[idx];
+  S.slots={};
+  def.rules.forEach(r=>{
+    r.tokens.forEach(tk=>{
+      if(tk.slot)S.slots[tk.slot]=tk.init;
+    });
+  });
+  S.tray=def.tray.slice();
+  S.held=null;
+  S.cursor=0;
+  S.st=makeInitialWorld(idx);
+  S.infoKo=def.introKo;
+  S.infoEn=def.introEn;
+  document.getElementById('clearBar').classList.remove('show');
+  renderUI();
+  if(!silent){
+    const firstSentence=buildRuleSentence(def.rules[0]);
+    if(firstSentence.ko)speak(firstSentence.ko);
+  }
 }
-function closeRpgMenu(){
-  G.menu=null;
-  document.getElementById('rpgMenu').classList.remove('open');
-}
-function renderRpgMenu(){
-  const box=document.getElementById('rpgMenu');
-  if(!G.menu){box.classList.remove('open');return}
-  document.getElementById('menuTitleKo').textContent=G.menu.titleKo;
-  document.getElementById('menuTitleEn').textContent=G.menu.titleEn||'';
-  document.getElementById('menuList').innerHTML=G.menu.options.map((o,i)=>
-    '<button type="button" class="m-opt'+(i===G.menuSel?' sel':'')+'" data-mopt="'+i+'">'+
-      '<img class="cur" src="art/dmg-cursor.png?v=1" alt="">'+
-      '<span class="m-txt"><span class="mko" lang="ko">'+o.ko+'</span><span class="men">'+o.en+'</span></span>'+
-      (o.tag?'<span class="mtag">'+o.tag+'</span>':'')+
-    '</button>'
-  ).join('');
-  box.classList.add('open');
-}
 
-/* ============================================================================
-   7. WORLD INTERACTIONS — Consistent RPG Action Menu on EVERY Object!
-   Press A on any furniture or Minji -> compact 2-4 verb Korean action box.
-   ============================================================================ */
-function interact(){
-  ensureAudio();
-  if(G.menu){
-    const opt=G.menu.options[G.menuSel];
-    if(opt){opt.fn()}
-    return;
-  }
-  if(G.dlg){sfx('blip');closeDialogue();return}
-
-  const obj=facingObject();
-  if(!obj){sfx('blip');return}
-  rem(obj.ko,obj.en);
-  sfx('blip');
-
-  // 1. MINJI (Roommate)
-  if(obj.id==='minji'){
-    const req=REQUESTS[G.reqIdx];
-    const ready=G.reqActive&&req.check();
-    const opts=[];
-    if(ready){
-      opts.push({ko:'부탁 끝내기',en:'Finish request',fn:()=>{
-        closeRpgMenu();
-        if(req.onDone)req.onDone();
-        G.reqActive=false;G.reqIdx=(G.reqIdx+1)%REQUESTS.length;
-        sfx('quest');showDialogue('민지',req.thanks);updateHUD();
-      }});
-    }
-    opts.push({ko:'말 걸기',en:'Talk',fn:()=>{
-      closeRpgMenu();
-      if(!G.reqActive){G.reqActive=true;if(req.setup)req.setup()}
-      sfx('blip');showDialogue('민지',req.ask);updateHUD();
-    }});
-    opts.push({ko:'인사하기',en:'Say hello',fn:()=>{
-      closeRpgMenu();sfx('blip');
-      showDialogue('민지',L([['안녕!','Hi!','안녕'],['오늘','today','오늘'],['기분','mood','기분'],['좋아요?','good?','좋다 — good']],'Hi! Feeling good today?'));
-    }});
-    openRpgMenu('민지','Minji',opts,'minji');
-    return;
-  }
-
-  // 2. WARDROBE (Doors visibly swing open while menu is open!)
-  if(obj.id==='robe'){
-    sfx('door');
-    openRpgMenu('옷장','Wardrobe',[
-      {ko:'셔츠 입기',en:'Wear shirt',tag:G.equip.top==='shirt'?'ON':'',fn:()=>{G.equip.top='shirt';sfx('cloth');closeRpgMenu();showDialogue('옷장',L([['셔츠를','shirt','셔츠'],['입었어요!','put on!','입다 — wear']],'Put on the shirt!'));updateHUD()}},
-      {ko:'스웨터 입기',en:'Wear sweater',tag:G.equip.top==='sweater'?'ON':'',fn:()=>{G.equip.top='sweater';sfx('cloth');closeRpgMenu();showDialogue('옷장',L([['따뜻한','warm','따뜻하다'],['스웨터를','sweater','스웨터'],['입었어요!','put on!','입다 — wear']],'Put on the warm sweater!'));updateHUD()}},
-      {ko:'청바지 입기',en:'Wear jeans',tag:G.equip.bottom==='jeans'?'ON':'',fn:()=>{G.equip.bottom='jeans';sfx('cloth');closeRpgMenu();showDialogue('옷장',L([['청바지를','jeans','청바지'],['입었어요!','put on!','입다 — wear']],'Put on the jeans!'));updateHUD()}},
-      {ko:'양말 신기',en:'Wear socks',tag:G.equip.socks?'ON':'',fn:()=>{G.equip.socks=!G.equip.socks;sfx('cloth');closeRpgMenu();showDialogue('옷장',L([['양말을','socks','양말'],[G.equip.socks?'신었어요!':'벗었어요.',G.equip.socks?'put on':'took off',G.equip.socks?'신다 — wear socks':'벗다 — take off']],G.equip.socks?'Put on socks!':'Took off socks.'));updateHUD()}}
-    ],'robe');
-    return;
-  }
-
-  // 3. BED (Visibly smooths or rumples the quilted duvet!)
-  if(obj.id==='bed'){
-    openRpgMenu('침대','Bed',[
-      {ko:'눕기',en:'Lie down',fn:()=>{G.bedTidy=false;closeRpgMenu();sfx('cloth');showDialogue('침대',L([['침대가','bed','침대'],['포근해요!','is cozy!','포근하다 — cozy']],'The bed feels cozy!'))}},
-      {ko:'이불 정리',en:'Make bed',fn:()=>{G.bedTidy=true;closeRpgMenu();sfx('cloth');showDialogue('침대',L([['이불을','blanket','이불'],['정리했어요.','tidied up','정리하다 — tidy']],'Made the bed neatly.'))}}
-    ],'bed');
-    return;
-  }
-
-  // 4. WINDOW (Open / Close + Look outside for weather)
-  if(obj.id==='window'){
-    openRpgMenu('창문','Window',[
-      G.windowOpen
-        ? {ko:'창문 닫기',en:'Close window',fn:()=>{G.windowOpen=false;closeRpgMenu();sfx('door');updateRainAudio();showDialogue('창문',L([['창문을','window','창문'],['닫았어요.','closed','닫다 — close']],'Closed the window.'))}}
-        : {ko:'창문 열기',en:'Open window',fn:()=>{G.windowOpen=true;closeRpgMenu();sfx('door');updateRainAudio();if(G.weather==='rain'){showDialogue('창문',L([['창문을','window','창문'],['열었어요.','opened','열다 — open'],['빗소리가','rain sound','빗소리'],['들려요!','is heard!','들리다 — hear']],'Opened the window—you can hear the rain!'))}else{showDialogue('창문',L([['창문을','window','창문'],['열었어요.','opened','열다 — open']],'Opened the window.'))}}},
-      {ko:'밖 보기',en:'Look outside',fn:()=>{
-        closeRpgMenu();sfx('blip');
-        if(G.weather==='rain')showDialogue('창문',L([['밖에','outside','밖'],['비가','rain','비'],['와요.','is falling','오다 — fall']],'It is raining outside.'));
-        else if(G.weather==='chilly')showDialogue('창문',L([['밖에','outside','밖'],['바람이','wind','바람'],['차가워요.','is cold','차갑다 — cold']],'A cold wind is blowing outside.'));
-        else showDialogue('창문',L([['밖에','outside','밖'],['날씨가','weather','날씨'],['맑아요!','is clear!','맑다 — clear']],'It is clear and sunny outside!'));
-      }}
-    ],'window');
-    return;
-  }
-
-  // 5. SOFA
-  if(obj.id==='sofa'){
-    openRpgMenu('소파','Sofa',[
-      {ko:'잠깐 쉬기',en:'Rest a bit',fn:()=>{closeRpgMenu();sfx('cloth');showDialogue('소파',L([['소파에','on sofa','소파'],['잠깐','briefly','잠깐'],['쉬었어요.','rested','쉬다 — rest']],'Rested on the sofa.'))}},
-      {ko:'앉기',en:'Sit down',fn:()=>{closeRpgMenu();sfx('cloth');showDialogue('소파',L([['소파가','sofa','소파'],['편해요!','is comfy!','편하다 — comfy']],'The sofa is comfy!'))}}
-    ],'sofa');
-    return;
-  }
-
-  // 6. TV (Radically Simplified: Turn On -> Watch Weather / Watch Drama / Turn Off!)
-  if(obj.id==='tv'){
-    const opts=G.tv ? [
-      {ko:'날씨 보기',en:'Weather',fn:()=>{
-        closeRpgMenu();sfx('tv');
-        if(G.weather==='rain')showDialogue('TV',L([['오늘','today','오늘'],['비가','rain','비'],['와요!','rains!','오다 — fall']],'Rain in the forecast today!'));
-        else if(G.weather==='chilly')showDialogue('TV',L([['오늘','today','오늘'],['바람이','wind','바람'],['차가워요!','is cold!','차갑다 — cold']],'Cold wind in the forecast today!'));
-        else showDialogue('TV',L([['오늘','today','오늘'],['날씨가','weather','날씨'],['맑아요!','is clear!','맑다 — clear']],'Clear skies today!'));
-      }},
-      {ko:'드라마 보기',en:'Drama',fn:()=>{
-        closeRpgMenu();sfx('tv');
-        showDialogue('TV',L([['내','my','내'],['우산','umbrella','우산'],['어디','where','어디'],['있어요?','is it?','있다 — be']],'Drama: "Where is my umbrella?"'));
-      }},
-      {ko:'끄기',en:'Turn off',fn:()=>{
-        G.tv=false;closeRpgMenu();sfx('tv');
-        showDialogue('TV',L([['TV를','TV','텔레비전'],['껐어요.','turned off','끄다 — turn off']],'Turned off the TV.'));
-      }}
-    ] : [
-      {ko:'켜기',en:'Turn on',fn:()=>{
-        G.tv=true;closeRpgMenu();sfx('tv');
-        showDialogue('TV',L([['TV를','TV','텔레비전'],['켰어요.','turned on','켜다 — turn on']],'Turned on the TV.'));
-      }}
-    ];
-    openRpgMenu('텔레비전','TV',opts,'tv');
-    return;
-  }
-
-  // 7. FRIDGE
-  if(obj.id==='fridge'){
-    sfx('fridge');
-    openRpgMenu('냉장고','Fridge',[
-      {ko:'우유 마시기',en:'Drink milk',fn:()=>{G.fed=true;sfx('eat');closeRpgMenu();showDialogue('냉장고',L([['시원한','cool','시원하다'],['우유를','milk','우유'],['마셨어요!','drank!','마시다 — drink']],'Drank cold milk!'));updateHUD()}},
-      {ko:'달걀 꺼내기',en:'Take egg',fn:()=>{G.carry='egg';sfx('fridge');closeRpgMenu();showDialogue('냉장고',L([['달걀을','egg','달걀'],['꺼냈어요!','took out!','꺼내다 — take out'],['가스레인지로','to stove','가스레인지'],['가요.','go','가다 — go']],'Took an egg! Walk to the gas stove.'));updateHUD()}},
-      {ko:'김치 꺼내기',en:'Take kimchi',fn:()=>{G.carry='kimchi';sfx('fridge');closeRpgMenu();showDialogue('냉장고',L([['김치를','kimchi','김치'],['꺼냈어요!','took out!','꺼내다 — take out']],'Took out kimchi!'));updateHUD()}}
-    ],'fridge');
-    return;
-  }
-
-  // 8. GAS STOVE
-  if(obj.id==='stove'){
-    const opts=[];
-    if(G.carry==='egg'){
-      opts.push({ko:'달걀 부치기',en:'Fry egg',fn:()=>{
-        G.flame=true;G.carry='fried';closeRpgMenu();sfx('sizzle');
-        showDialogue('가스레인지',L([['지글지글!','sizzle!','지글지글'],['달걀을','egg','달걀'],['부쳤어요!','fried!','부치다 — pan-fry']],'Sizzle! Fried an egg!'));
-        updateHUD();
-      }});
-    }
-    if(G.carry==='kimchi'){
-      opts.push({ko:'김치 볶기',en:'Stir-fry',fn:()=>{
-        G.flame=true;G.carry='bok';closeRpgMenu();sfx('sizzle');
-        showDialogue('가스레인지',L([['김치볶음밥을','kimchi rice','김치볶음밥'],['볶았어요!','stir-fried!','볶다 — stir-fry']],'Stir-fried kimchi fried rice!'));
-        updateHUD();
-      }});
-    }
-    opts.push(G.flame
-      ? {ko:'불 끄기',en:'Flame off',fn:()=>{G.flame=false;closeRpgMenu();sfx('blip');showDialogue('가스레인지',L([['불을','flame','불'],['껐어요.','turned off','끄다 — turn off']],'Turned off the stove.'))}}
-      : {ko:'불 켜기',en:'Flame on',fn:()=>{G.flame=true;closeRpgMenu();sfx('sizzle');showDialogue('가스레인지',L([['불을','flame','불'],['켰어요.','turned on','켜다 — turn on']],'Turned on the stove.'))}}
-    );
-    openRpgMenu('가스레인지','Stove',opts,'stove');
-    return;
-  }
-
-  // 9. DINING TABLE
-  if(obj.id==='eatTable'){
-    const opts=[];
-    if(G.carry==='fried'||G.carry==='bok'){
-      opts.push({ko:'밥 먹기',en:'Eat meal',fn:()=>{
-        const d=G.carry;G.carry=null;G.fed=true;G.flame=false;closeRpgMenu();sfx('eat');
-        showDialogue('식탁',L([[NAMES[d][0],'meal',NAMES[d][0]],['다','all','다'],['먹었어요!','ate!','먹다 — eat'],['든든해요!','full!','든든하다 — full']],'Ate the '+NAMES[d][1]+'! Feeling full!'));
-        updateHUD();
-      }});
-    }
-    opts.push({ko:'앉기',en:'Sit down',fn:()=>{
-      closeRpgMenu();sfx('blip');
-      showDialogue('식탁',L([['식탁에','at table','식탁'],['앉았어요.','sat down','앉다 — sit']],'Sat down at the dining table.'));
-    }});
-    openRpgMenu('식탁','Table',opts,'eatTable');
-    return;
-  }
-
-  // 10. WASHER
-  if(obj.id==='washer'){
-    const opts=[];
-    if(!G.washerLoad){
-      opts.push({ko:'빨래 넣기',en:'Load laundry',fn:()=>{
-        G.washerLoad='shirt';G.washed=false;G.soap=false;closeRpgMenu();sfx('door');
-        showDialogue('세탁기',L([['빨래를','laundry','빨래'],['넣었어요.','put in','넣다 — put in'],['세제를','detergent','세제'],['가져와요!','bring!','가져오다 — bring']],'Loaded laundry. Add detergent next to it!'));
-        updateHUD();
-      }});
-    }else if(!G.washed){
-      opts.push({ko:'세탁하기',en:'Start wash',fn:()=>{
-        closeRpgMenu();
-        if(!G.soap){
-          sfx('buzz');
-          showDialogue('세탁기',L([['먼저','first','먼저'],['세제를','detergent','세제'],['넣어요!','add!','넣다 — put in']],'Add detergent from the bottle next to it first!'));
-        }else{
-          G.washed=true;G.washerSpinUntil=performance.now()+2800;sfx('washer');
-          showDialogue('세탁기',L([['세탁이','washing','세탁'],['끝났어요!','finished!','끝나다 — finish']],'Wash cycle finished! Take it out and hang it up.'));
-        }
-        updateHUD();
-      }});
+function buildRuleSentence(rule){
+  const parts=[];
+  const seams=[];
+  for(const tk of rule.tokens){
+    if(tk.fixed){
+      parts.push(tk.fixed);
+      seams.push(tk.fixed);
     }else{
-      opts.push({ko:'빨래 꺼내기',en:'Take out',fn:()=>{
-        G.washerLoad=null;G.carry='wetShirt';G.soap=false;G.washed=false;closeRpgMenu();sfx('cloth');
-        showDialogue('세탁기',L([['깨끗한','clean','깨끗하다'],['옷을','clothes','옷'],['꺼냈어요!','took out!','꺼내다 — take out']],'Took out clean laundry! Hang it on the rack.'));
-        updateHUD();
-      }});
+      const w=S.slots[tk.slot];
+      if(!w)continue;
+      if(tk.role==='subj'){
+        const sp=subjectParticle(w);
+        parts.push(sp.base+sp.part);
+        seams.push(sp.fused?'나+가→내가':(sp.base+'+'+sp.part));
+      }else if(tk.role==='obj'){
+        const p=objectParticle(w);
+        parts.push(w+p);
+        seams.push(w+'+'+p);
+      }else if(tk.kind==='verb'){
+        const conj=conjugate(w,tk.form);
+        parts.push(conj);
+        const info=WORDS[w];
+        seams.push(tk.form==='want'?(w.slice(0,-1)+'+고 싶어요'):(info?info.seam:conj));
+      }else{
+        parts.push(w);
+        seams.push(w);
+      }
     }
-    opts.push({ko:'상태 보기',en:'Check',fn:()=>{
-      closeRpgMenu();sfx('blip');
-      if(!G.washerLoad)showDialogue('세탁기',L([['세탁기가','washer','세탁기'],['비었어요.','is empty','비다 — empty']],'The washer is empty.'));
-      else if(G.washed)showDialogue('세탁기',L([['세탁이','washing','세탁'],['끝났어요!','finished!','끝나다 — finish']],'Clean clothes are ready to take out!'));
-      else if(G.soap)showDialogue('세탁기',L([['세제를','detergent','세제'],['넣었어요.','added','넣다 — put in']],'Detergent is in—ready to wash!'));
-      else showDialogue('세탁기',L([['세제가','detergent','세제'],['필요해요.','is needed','필요하다 — need']],'Needs detergent before starting.'));
-    }});
-    openRpgMenu('세탁기','Washer',opts,'washer');
-    return;
+  }
+  return {ko:parts.join(' '),seam:seams.join(' · ')};
+}
+
+function triggerClear(msgKo='★ 성공했어요!'){
+  if(S.st.cleared)return;
+  S.st.cleared=true;
+  S.st.sparkles=120;
+  S.cleared[STAGE_DEFS[S.stageIdx].id]=true;
+  sfx('clear');
+  const cb=document.getElementById('clearBar');
+  document.getElementById('clearMsg').textContent=msgKo;
+  document.getElementById('clearNext').textContent=S.stageIdx<STAGE_DEFS.length-1?'다음 STAGE ▶':'자유놀이 ★';
+  cb.classList.add('show');
+  renderTopBar();
+}
+
+function executeRule(ruleIdx,flashSlotIds=[]){
+  const def=STAGE_DEFS[S.stageIdx];
+  const rule=def.rules[ruleIdx];
+  const sent=buildRuleSentence(rule);
+  S.flashIds=new Set(flashSlotIds);
+  setTimeout(()=>{S.flashIds.clear();renderBoard()},380);
+
+  if(sent.ko)speak(sent.ko);
+
+  const st=S.st;
+  let enOut='';
+
+  // ---------------- STAGE 1: 고양이와 쥐 (이/가 vs 을/를) ----------------
+  if(def.id==='catmouse'){
+    const subj=S.slots.subj, obj=S.slots.obj, verb=S.slots.verb;
+    const sEn=WORDS[subj]?.en||subj, oEn=WORDS[obj]?.en||obj, vEn=WORDS[verb]?.en||verb;
+    enOut=sEn+' '+vEn+'s '+oEn;
+
+    if(subj==='열쇠'){
+      sfx('bonk');
+      setBubble(st.key.x,st.key.y-10,'달그락?');
+      enOut='A key cannot '+vEn+' anyone!';
+    }else if(subj==='쥐'&&obj==='고양이'&&verb==='쫓다'){
+      sfx('drop');
+      st.catBlocking=false;
+      st.mouse.tx=138;st.mouse.dir='l';st.mouse.pose='fierce';
+      st.cat.tx=196;st.cat.ty=42;st.cat.dir='l';st.cat.pose='scared';
+      setBubble(196,26,'야옹!!');
+      enOut='Mouse chases cat up onto the shelf!';
+    }else if(subj==='고양이'&&obj==='쥐'&&verb==='쫓다'){
+      sfx('bonk');
+      st.catBlocking=true;
+      st.cat.tx=126;st.cat.ty=96;st.cat.dir='r';st.cat.pose='chase';
+      st.mouse.tx=198;st.mouse.dir='l';st.mouse.pose='idle';
+      setBubble(136,80,'야옹!');
+      enOut='Cat chases mouse & blocks the key!';
+    }else if(subj==='나'&&obj==='열쇠'&&verb==='잡다'){
+      if(st.catBlocking){
+        sfx('bonk');
+        st.me.tx=88;st.me.dir='r';
+        setTimeout(()=>{if(S.stageIdx===0&&S.st===st)st.me.tx=32},450);
+        setBubble(st.cat.x,st.cat.y-12,'야옹! 못 지나가!');
+        enOut='Blocked! Cat is guarding the key!';
+      }else{
+        st.hasKey=true;
+        st.me.tx=148;st.me.dir='r';st.me.pose='cheer';
+        st.key.holder='me';
+        setBubble(154,66,'열쇠 잡았다!');
+        enOut='You grabbed the key!';
+        triggerClear('★ 열쇠를 잡았어요!');
+      }
+    }else if(subj==='고양이'&&obj==='열쇠'&&verb==='잡다'){
+      sfx('bonk');
+      st.catBlocking=true;
+      st.cat.tx=154;st.cat.ty=94;st.cat.pose='idle';
+      setBubble(160,78,'내 거야!');
+      enOut='Cat pounces on the key!';
+    }else if(subj==='쥐'&&obj==='열쇠'&&verb==='잡다'){
+      sfx('bonk');
+      st.mouse.tx=st.catBlocking?188:172;
+      setBubble(172,88,st.catBlocking?'무서워!':'무거워!');
+      enOut=st.catBlocking?'Too scared of cat!':'Too heavy for tiny mouse!';
+    }else if(subj==='고양이'&&obj==='나'&&verb==='쫓다'){
+      sfx('bonk');
+      st.cat.tx=72;st.cat.ty=96;st.cat.dir='l';st.cat.pose='chase';
+      st.me.tx=14;st.me.dir='l';
+      setBubble(24,68,'으악!');
+      enOut='Yikes! The cat chases you!';
+    }else if(subj==='나'&&obj==='고양이'&&verb==='쫓다'){
+      sfx('bonk');
+      st.me.tx=84;st.me.dir='r';
+      setTimeout(()=>{if(S.stageIdx===0&&S.st===st)st.me.tx=36},500);
+      setBubble(st.cat.x,st.cat.y-12,'흥!');
+      enOut='Cat ignores you! Who scares cats?';
+    }else if(subj==='쥐'&&obj==='나'&&verb==='쫓다'){
+      sfx('bonk');
+      st.mouse.tx=96;st.mouse.dir='l';st.mouse.pose='fierce';
+      st.me.tx=16;
+      setBubble(24,68,'깜짝야!');
+      enOut='The mouse chases you!';
+    }else{
+      sfx('blip');
+      setBubble(110,76,'?');
+    }
   }
 
-  // 11. DETERGENT
-  if(obj.id==='soap'){
-    openRpgMenu('세제','Detergent',[
-      {ko:'세제 넣기',en:'Add detergent',fn:()=>{
-        closeRpgMenu();
-        if(!G.washerLoad){
-          sfx('buzz');
-          showDialogue('세제',L([['먼저','first','먼저'],['빨래를','laundry','빨래'],['넣어요!','put in!','넣다 — put in']],'Load laundry into the washer first!'));
-        }else{
-          G.soap=true;sfx('fridge');
-          showDialogue('세제',L([['세탁기에','in washer','세탁기'],['세제를','detergent','세제'],['넣었어요!','added!','넣다 — put in']],'Added detergent! Now run the washer.'));
+  // ---------------- STAGE 2: 비 오는 빨래 (옷 Verb Cluster + 안) ----------------
+  else if(def.id==='laundry'){
+    const isNeg=S.slots.neg==='안';
+    const verb=S.slots.verb;
+    if(ruleIdx===0){
+      st.raining=!isNeg;
+      if(!st.raining){
+        sfx('drop');
+        setBubble(188,36,'해가 떴어요!');
+        enOut='It does NOT rain — sunny sky!';
+        // If shirt was already hanging wet on line, sun dries it right now!
+        if(st.cloth==='hang_wet'){
+          st.cloth='hang_dry';
+          st.sparkles=45;
+          setTimeout(()=>{
+            if(S.stageIdx===1&&S.st===st){
+              setBubble(126,46,'말랐어요!');
+              speak('옷이 말랐어요!');
+            }
+          },650);
         }
-      }},
-      {ko:'살펴보기',en:'Look at',fn:()=>{
-        closeRpgMenu();sfx('blip');
-        showDialogue('세제',L([['세탁','laundry','세탁'],['세제예요.','detergent','세제']],'Laundry detergent.'));
-      }}
-    ],'soap');
-    return;
-  }
-
-  // 12. DRYING RACK
-  if(obj.id==='rack'){
-    const opts=[];
-    if(G.carry==='wetShirt'){
-      opts.push({ko:'빨래 널기',en:'Hang clothes',fn:()=>{
-        G.carry=null;G.rackHasCloth=true;closeRpgMenu();sfx('cloth');
-        showDialogue('건조대',L([['건조대에','on rack','건조대'],['옷을','clothes','옷'],['널었어요!','hung!','널다 — hang']],'Hung the clean clothes on the rack!'));
-        updateHUD();
-      }});
-    }
-    if(G.rackHasCloth){
-      opts.push({ko:'빨래 걷기',en:'Take down',fn:()=>{
-        G.rackHasCloth=false;closeRpgMenu();sfx('cloth');
-        showDialogue('건조대',L([['마른','dry','마르다 — dry'],['옷을','clothes','옷'],['걷었어요!','took down!','걷다 — take in']],'Took down the dry clothes!'));
-        updateHUD();
-      }});
-    }
-    opts.push({ko:'살펴보기',en:'Check rack',fn:()=>{
-      closeRpgMenu();sfx('blip');
-      showDialogue('건조대',L([['건조대가','rack','건조대'],[G.rackHasCloth?'가득해요.':'비었어요.',G.rackHasCloth?'has clothes':'empty',G.rackHasCloth?'널다 — hung':'비다 — empty']],G.rackHasCloth?'Clean clothes are drying here.':'The drying rack is empty.'));
-    }});
-    openRpgMenu('건조대','Rack',opts,'rack');
-    return;
-  }
-
-  // 13. UMBRELLA STAND
-  if(obj.id==='umbrella'){
-    openRpgMenu('우산','Umbrella',[
-      G.carry==='umbrella'
-        ? {ko:'우산 놓기',en:'Put back',fn:()=>{G.carry=null;closeRpgMenu();sfx('door');showDialogue('현관',L([['우산을','umbrella','우산'],['놓았어요.','put down','놓다 — put down']],'Put the umbrella back.'));updateHUD()}}
-        : {ko:'우산 챙기기',en:'Take umbrella',fn:()=>{G.carry='umbrella';closeRpgMenu();sfx('door');showDialogue('현관',L([['우산을','umbrella','우산'],['챙겼어요!','grabbed!','챙기다 — bring']],'Grabbed the umbrella!'));updateHUD()}}
-    ],'umbrella');
-    return;
-  }
-
-  // 14. FRONT DOOR
-  if(obj.id==='door'){
-    openRpgMenu('현관문','Front Door',[
-      {ko:'나가기',en:'Go outside',fn:()=>{
-        closeRpgMenu();
-        if(!G.equip.top||!G.equip.bottom){
-          sfx('buzz');
-          showDialogue('현관문',L([['아직','still','아직'],['실내복이에요!','indoor clothes','실내복'],['침실에서','in bedroom','침실'],['갈아입어요.','change!','갈아입다 — change']],'Still in indoor clothes! Change in the bedroom.'));
-        }else if(G.weather==='rain'&&G.carry!=='umbrella'){
-          sfx('buzz');
-          showDialogue('현관문',L([['밖에','outside','밖'],['비가','rain','비'],['와요!','falls','오다 — rain'],['우산을','umbrella','우산'],['챙겨요!','take!','챙기다 — take']],'It is raining! Grab the umbrella right beside the door!'));
+      }else{
+        sfx('splash');
+        setBubble(188,36,'비가 와요!');
+        enOut='It starts raining again!';
+        if(st.cloth==='hang_dry'){st.cloth='hang_wet'}
+      }
+    }else{
+      if(verb==='보다'){
+        st.me.tx=56;st.me.dir='r';st.me.pose='idle';
+        setBubble(64,66,st.cloth==='muddy'?'더러워요!':st.cloth==='wet'?'젖었어요!':'깨끗해요!');
+        enOut='I look at the clothes.';
+      }else if(verb==='빨다'){
+        if(st.wearing){
+          sfx('bonk');
+          st.me.tx=94;
+          setBubble(96,64,'입고 있어요!');
+          enOut='Take it off (벗다) before washing!';
         }else{
-          sfx('quest');
-          showDialogue('현관문',L([['준비','ready','준비'],['끝!','done!','끝'],['다녀오겠습니다!','I am heading out!','다녀오겠습니다 — leaving home']],'All ready! I am heading out!'));
+          sfx('splash');
+          st.me.tx=76;st.me.dir='r';st.suds=60;
+          st.cloth='wet';
+          setBubble(98,66,'뽀득뽀득!');
+          enOut='Washed clean in tub! (Still wet)';
         }
-      }},
-      {ko:'문 확인',en:'Check lock',fn:()=>{
-        closeRpgMenu();sfx('door');
-        showDialogue('현관문',L([['문이','door','문'],['잘','well','잘'],['잠겨','locked','잠그다 — lock'],['있어요.','is','있다 — be']],'The door is locked securely.'));
-      }}
-    ],'door');
+      }else if(verb==='널다'){
+        if(st.wearing){
+          sfx('bonk');
+          setBubble(st.me.x,64,'먼저 벗어요!');
+          enOut='Take it off (벗다) first!';
+        }else if(st.cloth==='muddy'){
+          sfx('bonk');
+          st.me.tx=120;
+          setBubble(122,64,'아직 더러워요!');
+          enOut='Still muddy! Wash (빨다) first!';
+        }else if(st.raining){
+          sfx('splash');
+          st.me.tx=120;st.cloth='hang_wet';
+          setBubble(128,46,'비에 젖어요!');
+          enOut='Rain drenches it! Stop rain with 안!';
+        }else{
+          sfx('drop');
+          st.me.tx=120;st.cloth='hang_dry';st.sparkles=45;
+          setBubble(128,46,'말랐어요!');
+          enOut='Sunny breeze dried the clothes crisp!';
+        }
+      }else if(verb==='입다'){
+        st.me.tx=66;st.me.dir='r';
+        st.wearing=true;
+        if(st.cloth==='muddy'||st.cloth==='wet'||st.cloth==='hang_wet'){
+          sfx('bonk');
+          setBubble(72,64,st.cloth==='muddy'?'으악! 진흙!':'으악! 축축해!');
+          enOut='Ew! Wearing messy/wet clothes! Use 벗다!';
+        }else{
+          sfx('drop');
+          st.me.pose='cheer';
+          setBubble(72,64,'깔끔해! 개야지!');
+          enOut='Fresh! Take off (벗다) & fold (개다) to pack!';
+        }
+      }else if(verb==='벗다'){
+        if(st.wearing){
+          sfx('drop');
+          st.wearing=false;st.me.pose='idle';
+          if(st.cloth==='hang_dry')st.cloth='dry';
+          setBubble(72,64,'벗었어요!');
+          enOut='Took the shirt off cleanly!';
+        }else{
+          sfx('blip');
+          setBubble(72,64,'이미 벗었어요!');
+          enOut='Already wearing undershirt!';
+        }
+      }else if(verb==='개다'){
+        if(st.wearing){
+          sfx('bonk');
+          setBubble(st.me.x,64,'입고 있어요!');
+          enOut='Take it off (벗다) to fold it!';
+        }else if(st.cloth==='muddy'){
+          sfx('bonk');
+          setBubble(158,64,'아직 더러워요!');
+          enOut='Too muddy to fold! Wash (빨다) first!';
+        }else if(st.cloth==='wet'||st.cloth==='hang_wet'){
+          sfx('bonk');
+          setBubble(158,64,'아직 젖었어요!');
+          enOut='Too wet to fold! Hang dry (널다) in sun!';
+        }else{
+          st.cloth='folded';st.packed=true;
+          st.me.tx=176;st.me.dir='r';st.me.pose='cheer';
+          setBubble(184,64,'착착! 깔끔!');
+          enOut='Folded crisp & packed into the suitcase!';
+          triggerClear('★ 깨끗하게 갰어요!');
+        }
+      }
+    }
   }
+
+  // ---------------- STAGE 3: 2층과 1층 (올라가다/내려오다/들어가다/나오다) ----------------
+  else if(def.id==='floors'){
+    const who=ruleIdx===0?'minji':'me';
+    const other=who==='me'?'minji':'me';
+    const verb=ruleIdx===0?S.slots.vMinji:S.slots.vMe;
+    const actor=st[who];
+    const doorOpen=()=>st.pos.me==='2f'||st.pos.minji==='2f';
+
+    if(!verb){enOut='Pick a motion verb!';}
+    else if(verb==='올라가다'){
+      if(st.pos[who]==='1f'){
+        sfx('door');
+        st.pos[who]='2f';
+        actor.tx=who==='me'?112:134;actor.ty=28;actor.dir='r';
+        setBubble(actor.tx+12,18,'문이 열렸어요!');
+        enOut=(who==='me'?'I go':'Minji goes')+' UP to 2F — vault opens!';
+      }else if(st.pos[who]==='2f'){
+        sfx('blip');setBubble(actor.tx+12,18,'이미 2층!');
+        enOut='Already upstairs on 2F!';
+      }else{
+        sfx('bonk');setBubble(actor.tx+12,72,'먼저 나와요!');
+        enOut='Come out (나오다) of the vault first!';
+      }
+    }else if(verb==='내려오다'){
+      if(st.pos[who]==='2f'){
+        sfx('door');
+        st.pos[who]='1f';
+        actor.tx=who==='me'?48:84;actor.ty=86;actor.dir='l';
+        const trapped=st.pos[other]==='vault'&&!doorOpen();
+        setBubble(actor.tx+12,72,trapped?'어? 문 닫혔다!':'1층 도착!');
+        enOut=trapped?'Oops! Vault closed with partner inside!':(who==='me'?'I come':'Minji comes')+' DOWN to 1F!';
+      }else{
+        sfx('blip');setBubble(actor.tx+12,72,'이미 1층!');
+        enOut='Already downstairs on 1F!';
+      }
+    }else if(verb==='들어가다'){
+      if(st.pos[who]==='1f'){
+        if(doorOpen()){
+          sfx('drop');
+          st.pos[who]='vault';
+          actor.tx=198;actor.ty=86;actor.dir='r';
+          if(!st.gemHolder){st.gemHolder=who;st.sparkles=45;setBubble(204,72,'보석 찾았다!')}
+          else setBubble(204,72,'들어왔어요!');
+          enOut=(who==='me'?'I go IN & grab':'Minji goes IN & grabs')+' the gem!';
+        }else{
+          sfx('bonk');
+          actor.tx=146;
+          setTimeout(()=>{if(S.stageIdx===2&&S.st===st&&st.pos[who]==='1f')actor.tx=who==='me'?48:84},420);
+          setBubble(168,70,'문이 잠겼어요!');
+          enOut='Locked! Someone must go UP (올라가다) first!';
+        }
+      }else if(st.pos[who]==='2f'){
+        sfx('bonk');setBubble(actor.tx+12,18,'1층에 있어요!');
+        enOut='Vault is on 1F — come down first!';
+      }else{
+        sfx('blip');setBubble(actor.tx+12,72,'이미 안이에요!');
+        enOut='Already inside the vault!';
+      }
+    }else if(verb==='나오다'){
+      if(st.pos[who]==='vault'){
+        if(doorOpen()){
+          sfx('drop');
+          st.pos[who]='1f';
+          actor.tx=who==='me'?48:84;actor.ty=86;actor.dir='l';
+          setBubble(actor.tx+12,72,'나왔어요!');
+          enOut=(who==='me'?'I come':'Minji comes')+' OUT with the gem!';
+        }else{
+          sfx('bonk');
+          setBubble(204,70,'열어 줘요!');
+          enOut='Trapped! Send partner UP (올라가다) to open!';
+        }
+      }else{
+        sfx('blip');setBubble(actor.tx+12,st.pos[who]==='2f'?18:72,'이미 밖이에요!');
+        enOut='Already outside the vault!';
+      }
+    }
+    // Check stage 3 clear: gem obtained & both reunited safely on 1F!
+    if(st.gemHolder&&st.pos.me==='1f'&&st.pos.minji==='1f'){
+      st.me.pose='cheer';st.minji.pose='cheer';
+      triggerClear('★ 보석을 꺼냈어요!');
+    }
+  }
+
+  // ---------------- STAGE 4: 밤의 간식 (켜다/끄다, 열다/닫다, 먹다) ----------------
+  else if(def.id==='midnight'){
+    const obj=S.slots.obj, verb=S.slots.verb;
+    const syncDog=()=>{
+      if(!st.lightOn&&!st.winOpen){
+        if(st.dog.pose!=='sleep'){
+          st.dog.pose='sleep';
+          setBubble(st.dog.x,st.dog.y-10,'Zzz...');
+          setTimeout(()=>{if(S.stageIdx===3&&S.st===st&&st.dog.pose==='sleep')speak('강아지가 잤어요!')},850);
+        }
+      }else{
+        st.dog.pose='awake';
+      }
+    };
+    if(obj==='불'&&(verb==='켜다'||verb==='끄다')){
+      st.lightOn=(verb==='켜다');
+      sfx(st.lightOn?'blip':'door');
+      st.me.tx=54;st.me.dir='r';
+      setBubble(96,26,st.lightOn?'환해요!':'어두워요!');
+      enOut=st.lightOn?'Light turned ON — bright!':'Light turned OFF — dark & cozy!';
+      syncDog();
+    }else if(obj==='창문'&&(verb==='열다'||verb==='닫다')){
+      st.winOpen=(verb==='열다');
+      sfx('door');
+      st.me.tx=72;st.me.dir='r';
+      setBubble(74,48,st.winOpen?'바람 쌩쌩!':'조용해요!');
+      enOut=st.winOpen?'Window opened — breezy!':'Window closed — quiet!';
+      syncDog();
+    }else if(obj==='냉장고'&&(verb==='열다'||verb==='닫다')){
+      if(verb==='열다'){
+        if(st.dog.pose!=='sleep'){
+          sfx('bark');
+          st.me.tx=96;st.dog.pose='bark';
+          setTimeout(()=>{if(S.stageIdx===3&&S.st===st){st.me.tx=36;if(st.dog.pose==='bark')st.dog.pose='awake'}},550);
+          setBubble(st.dog.x,st.dog.y-14,'멍멍!!');
+          enOut='Dog spots you! Turn off light & close window!';
+        }else{
+          sfx('door');
+          st.fridgeOpen=true;st.me.tx=170;st.me.dir='r';
+          setBubble(194,54,'빵이 있어요!');
+          enOut='Fridge quietly opened — bread inside!';
+        }
+      }else{
+        sfx('door');st.fridgeOpen=false;enOut='Closed the fridge.';
+      }
+    }else if(obj==='빵'&&verb==='먹다'){
+      if(!st.fridgeOpen){
+        sfx('bonk');setBubble(190,64,'냉장고 안에!');
+        enOut='Open the fridge (냉장고를 열다) first!';
+      }else{
+        st.breadEaten=true;st.me.tx=174;st.me.pose='cheer';
+        setBubble(178,64,'냠냠! 맛있어!');
+        enOut='Yum! Midnight bread eaten quietly!';
+        triggerClear('★ 빵을 맛있게 먹었어요!');
+      }
+    }else{
+      // Hilarious wrong Korean verb-object collocation!
+      sfx('bonk');
+      const hint=obj==='불'?'불은 켜다/끄다!':obj==='빵'?'빵은 먹다!':'창문/냉장고는 열다/닫다!';
+      setBubble(st.me.x+10,64,hint);
+      enOut='Weird pair! '+hint;
+    }
+  }
+
+  // ---------------- STAGE 5: 경비의 마음 (~고 싶어요 + Action) ----------------
+  else if(def.id==='guard'){
+    const wv=S.slots.wantVerb, obj=S.slots.obj, av=S.slots.actVerb;
+    const applyGuardMind=()=>{
+      if(wv==='자다'){
+        if(st.radioOn){
+          sfx('bonk');
+          st.guardState='annoyed';
+          st.guard.tx=96;st.guard.dir='l';st.guard.pose='idle';
+          setTimeout(()=>{
+            if(S.stageIdx===4&&S.st===st&&st.radioOn){st.guard.tx=172;st.guardState='guard'}
+          },900);
+          setBubble(100,66,'시끄러워요!');
+          return 'Too loud to sleep! Turn off the radio!';
+        }else{
+          sfx('drop');
+          st.guardState='sleep';
+          st.guard.tx=94;st.guard.ty=76;st.guard.pose='sleep';
+          setBubble(106,72,'Zzz...');
+          return 'Guard falls fast asleep on the bench!';
+        }
+      }else if(wv==='마시다'){
+        sfx('bonk');
+        st.guardState='coffee';
+        st.guard.tx=146;st.guard.dir='l';st.guard.pose='coffee';
+        setTimeout(()=>{
+          if(S.stageIdx===4&&S.st===st&&S.slots.wantVerb==='마시다'){
+            st.guard.tx=172;st.guard.pose='idle';st.guardState='guard';
+          }
+        },1100);
+        setBubble(142,64,'커피가 없어요!');
+        return 'Coffee machine is empty! Try making him sleep!';
+      }else if(wv==='지키다'){
+        st.guardState='guard';
+        st.guard.tx=172;st.guard.ty=84;st.guard.dir='l';st.guard.pose='idle';
+        setBubble(172,64,'지킬 거야!');
+        return 'Guard wants to guard the door.';
+      }else{
+        sfx('blip');
+        st.guardState='guard';
+        st.guard.tx=172;st.guard.ty=84;st.guard.pose='idle';
+        setBubble(172,64,'음...?');
+        return 'Guard wants to '+(WORDS[wv]?.en||wv)+'... still by the door!';
+      }
+    };
+
+    if(ruleIdx===0){
+      enOut=applyGuardMind();
+    }else{
+      if(obj==='라디오'&&(av==='끄다'||av==='켜다')){
+        st.radioOn=(av==='켜다');
+        sfx(st.radioOn?'blip':'door');
+        st.me.tx=46;st.me.dir='r';
+        setBubble(56,66,st.radioOn?'♪ 시끌시끌!':'조용해졌어요!');
+        enOut=st.radioOn?'Radio turned ON!':'Radio turned OFF — peaceful silence!';
+        if(wv==='자다'){
+          setTimeout(()=>{if(S.stageIdx===4&&S.st===st)applyGuardMind()},420);
+        }
+      }else if(obj==='문'&&av==='열다'){
+        if(st.guardState!=='sleep'){
+          sfx('bonk');
+          st.me.tx=142;st.me.dir='r';
+          setTimeout(()=>{if(S.stageIdx===4&&S.st===st)st.me.tx=30},480);
+          setBubble(172,64,'안 돼요!');
+          enOut='Guard blocks the door! Make him sleep (~고 싶어요)!';
+        }else{
+          st.doorOpen=true;st.exited=true;
+          st.me.tx=202;st.me.dir='r';st.me.pose='cheer';
+          setBubble(202,64,'나가요!');
+          enOut='Snuck right past the sleeping guard!';
+          triggerClear('★ 문을 열고 나갔어요!');
+        }
+      }else{
+        sfx('bonk');
+        setBubble(st.me.x+14,64,'이상한 조합!');
+        enOut='Try turning off 라디오 or opening 문!';
+      }
+    }
+  }
+
+  // ---------------- STAGE 6: 302호 마법판 (Free Sandbox!) ----------------
+  else if(def.id==='sandbox'){
+    if(ruleIdx===1){
+      st.raining=(S.slots.neg!=='안');
+      sfx(st.raining?'splash':'drop');
+      setBubble(194,30,st.raining?'비가 와요!':'해가 떴어요!');
+      enOut=st.raining?'Rain falls over Room 302!':'Rain stops — sunny sky!';
+    }else{
+      const subj=S.slots.subj, verb=S.slots.verb;
+      const actor=subj==='고양이'?st.cat:(subj==='민지'?st.minji:st.me);
+      if(verb==='입다'){
+        sfx('drop');
+        if(subj==='고양이'){st.catShirt=true;st.cat.pose='shirt';setBubble(st.cat.x,st.cat.y-12,'야옹! 멋져!')}
+        else{actor.pose='cheer';setBubble(actor.x,actor.y-14,'옷 입었어요!')}
+        enOut=(WORDS[subj]?.en||subj)+' wears the clothes!';
+      }else if(verb==='벗다'){
+        sfx('blip');
+        if(subj==='고양이'){st.catShirt=false;st.cat.pose='idle';setBubble(st.cat.x,st.cat.y-12,'시원해!')}
+        else{actor.pose='idle';setBubble(actor.x,actor.y-14,'벗었어요!')}
+        enOut=(WORDS[subj]?.en||subj)+' takes off the clothes!';
+      }else if(verb==='개다'){
+        sfx('drop');st.clothState='folded';st.sparkles=35;
+        setBubble(actor.x,actor.y-14,'착착 개기!');
+        enOut=(WORDS[subj]?.en||subj)+' folds the clothes neatly!';
+      }else if(verb==='올라가다'){
+        sfx('door');
+        actor.ty=subj==='고양이'?40:28;
+        setBubble(actor.x,14,'2층으로!');
+        enOut=(WORDS[subj]?.en||subj)+' goes UP to the loft!';
+      }else if(verb==='내려오다'){
+        sfx('door');
+        actor.ty=subj==='고양이'?96:84;
+        setBubble(actor.x,68,'1층으로!');
+        enOut=(WORDS[subj]?.en||subj)+' comes DOWN to 1F!';
+      }else if(verb==='자다'){
+        sfx('blip');
+        actor.pose='sleep';
+        setBubble(actor.x,actor.y-10,'Zzz...');
+        enOut=(WORDS[subj]?.en||subj)+' curls up for a nap!';
+      }
+    }
+  }
+
+  S.infoKo=sent.seam;
+  S.infoEn=enOut;
+  renderBoard();
 }
 
 /* ============================================================================
-   8. 4-SHADE GAME BOY DMG SIDE-SCROLLER CUTAWAY RENDERER
-   Full-height elevation sprites crafted in art/build_dmg_side_atlas.py.
-   Zero vertical camera shift; UI menus & dialogue nest cleanly below floor slab!
+   5. BOARD UI, CURSOR NAVIGATION & PICK/SWAP INTERACTION
    ============================================================================ */
-const DMG_C0='#182018', DMG_C1='#566350', DMG_C2='#a8b496', DMG_C3='#e5ebd7';
-const ATLAS_SPR={"door":[2,2,54,80],"stove_off":[58,2,54,76],"stove_on_0":[114,2,54,76],"stove_on_1":[170,2,54,76],"stove_on_2":[226,2,54,76],"robe_closed":[282,2,56,74],"robe_open":[340,2,78,74],"fridge_closed":[420,2,38,72],"fridge_open":[460,2,48,72],"win_lg_chilly_0_0":[510,2,72,58],"win_lg_chilly_0_1":[584,2,72,58],"win_lg_chilly_1_0":[658,2,72,58],"win_lg_chilly_1_1":[732,2,72,58],"win_lg_clear_0_0":[806,2,72,58],"win_lg_clear_0_1":[880,2,72,58],"win_lg_clear_1_0":[2,84,72,58],"win_lg_clear_1_1":[76,84,72,58],"win_lg_rain_0_0":[150,84,72,58],"win_lg_rain_0_1":[224,84,72,58],"win_lg_rain_1_0":[298,84,72,58],"win_lg_rain_1_1":[372,84,72,58],"tv_off":[446,84,54,56],"tv_on_0":[502,84,54,56],"tv_on_1":[558,84,54,56],"washer_empty":[614,84,48,54],"washer_load":[664,84,48,54],"washer_spin_0":[714,84,48,54],"washer_spin_1":[764,84,48,54],"washer_spin_2":[814,84,48,54],"washer_spin_3":[864,84,48,54],"win_sm_chilly_0_0":[914,84,56,54],"win_sm_chilly_0_1":[2,144,56,54],"win_sm_chilly_1_0":[60,144,56,54],"win_sm_chilly_1_1":[118,144,56,54],"win_sm_clear_0_0":[176,144,56,54],"win_sm_clear_0_1":[234,144,56,54],"win_sm_clear_1_0":[292,144,56,54],"win_sm_clear_1_1":[350,144,56,54],"win_sm_rain_0_0":[408,144,56,54],"win_sm_rain_0_1":[466,144,56,54],"win_sm_rain_1_0":[524,144,56,54],"win_sm_rain_1_1":[582,144,56,54],"cooker":[640,144,34,52],"shoe_cab":[676,144,36,52],"sink":[714,144,38,52],"bed_normal":[754,144,80,48],"bed_tidy":[836,144,80,48],"nightstand":[918,144,26,48],"plant":[946,144,32,48],"umb_empty":[980,144,24,48],"umb_full":[2,200,24,48],"minji_left_0":[28,200,28,46],"minji_left_1":[58,200,28,46],"minji_right_0":[88,200,28,46],"minji_right_1":[118,200,28,46],"p_none_jeans_0_left_0":[148,200,28,46],"p_none_jeans_0_left_1":[178,200,28,46],"p_none_jeans_0_left_2":[208,200,28,46],"p_none_jeans_0_left_3":[238,200,28,46],"p_none_jeans_0_right_0":[268,200,28,46],"p_none_jeans_0_right_1":[298,200,28,46],"p_none_jeans_0_right_2":[328,200,28,46],"p_none_jeans_0_right_3":[358,200,28,46],"p_none_jeans_1_left_0":[388,200,28,46],"p_none_jeans_1_left_1":[418,200,28,46],"p_none_jeans_1_left_2":[448,200,28,46],"p_none_jeans_1_left_3":[478,200,28,46],"p_none_jeans_1_right_0":[508,200,28,46],"p_none_jeans_1_right_1":[538,200,28,46],"p_none_jeans_1_right_2":[568,200,28,46],"p_none_jeans_1_right_3":[598,200,28,46],"p_none_none_0_left_0":[628,200,28,46],"p_none_none_0_left_1":[658,200,28,46],"p_none_none_0_left_2":[688,200,28,46],"p_none_none_0_left_3":[718,200,28,46],"p_none_none_0_right_0":[748,200,28,46],"p_none_none_0_right_1":[778,200,28,46],"p_none_none_0_right_2":[808,200,28,46],"p_none_none_0_right_3":[838,200,28,46],"p_none_none_1_left_0":[868,200,28,46],"p_none_none_1_left_1":[898,200,28,46],"p_none_none_1_left_2":[928,200,28,46],"p_none_none_1_left_3":[958,200,28,46],"p_none_none_1_right_0":[988,200,28,46],"p_none_none_1_right_1":[2,250,28,46],"p_none_none_1_right_2":[32,250,28,46],"p_none_none_1_right_3":[62,250,28,46],"p_shirt_jeans_0_left_0":[92,250,28,46],"p_shirt_jeans_0_left_1":[122,250,28,46],"p_shirt_jeans_0_left_2":[152,250,28,46],"p_shirt_jeans_0_left_3":[182,250,28,46],"p_shirt_jeans_0_right_0":[212,250,28,46],"p_shirt_jeans_0_right_1":[242,250,28,46],"p_shirt_jeans_0_right_2":[272,250,28,46],"p_shirt_jeans_0_right_3":[302,250,28,46],"p_shirt_jeans_1_left_0":[332,250,28,46],"p_shirt_jeans_1_left_1":[362,250,28,46],"p_shirt_jeans_1_left_2":[392,250,28,46],"p_shirt_jeans_1_left_3":[422,250,28,46],"p_shirt_jeans_1_right_0":[452,250,28,46],"p_shirt_jeans_1_right_1":[482,250,28,46],"p_shirt_jeans_1_right_2":[512,250,28,46],"p_shirt_jeans_1_right_3":[542,250,28,46],"p_shirt_none_0_left_0":[572,250,28,46],"p_shirt_none_0_left_1":[602,250,28,46],"p_shirt_none_0_left_2":[632,250,28,46],"p_shirt_none_0_left_3":[662,250,28,46],"p_shirt_none_0_right_0":[692,250,28,46],"p_shirt_none_0_right_1":[722,250,28,46],"p_shirt_none_0_right_2":[752,250,28,46],"p_shirt_none_0_right_3":[782,250,28,46],"p_shirt_none_1_left_0":[812,250,28,46],"p_shirt_none_1_left_1":[842,250,28,46],"p_shirt_none_1_left_2":[872,250,28,46],"p_shirt_none_1_left_3":[902,250,28,46],"p_shirt_none_1_right_0":[932,250,28,46],"p_shirt_none_1_right_1":[962,250,28,46],"p_shirt_none_1_right_2":[992,250,28,46],"p_shirt_none_1_right_3":[2,298,28,46],"p_sweater_jeans_0_left_0":[32,298,28,46],"p_sweater_jeans_0_left_1":[62,298,28,46],"p_sweater_jeans_0_left_2":[92,298,28,46],"p_sweater_jeans_0_left_3":[122,298,28,46],"p_sweater_jeans_0_right_0":[152,298,28,46],"p_sweater_jeans_0_right_1":[182,298,28,46],"p_sweater_jeans_0_right_2":[212,298,28,46],"p_sweater_jeans_0_right_3":[242,298,28,46],"p_sweater_jeans_1_left_0":[272,298,28,46],"p_sweater_jeans_1_left_1":[302,298,28,46],"p_sweater_jeans_1_left_2":[332,298,28,46],"p_sweater_jeans_1_left_3":[362,298,28,46],"p_sweater_jeans_1_right_0":[392,298,28,46],"p_sweater_jeans_1_right_1":[422,298,28,46],"p_sweater_jeans_1_right_2":[452,298,28,46],"p_sweater_jeans_1_right_3":[482,298,28,46],"p_sweater_none_0_left_0":[512,298,28,46],"p_sweater_none_0_left_1":[542,298,28,46],"p_sweater_none_0_left_2":[572,298,28,46],"p_sweater_none_0_left_3":[602,298,28,46],"p_sweater_none_0_right_0":[632,298,28,46],"p_sweater_none_0_right_1":[662,298,28,46],"p_sweater_none_0_right_2":[692,298,28,46],"p_sweater_none_0_right_3":[722,298,28,46],"p_sweater_none_1_left_0":[752,298,28,46],"p_sweater_none_1_left_1":[782,298,28,46],"p_sweater_none_1_left_2":[812,298,28,46],"p_sweater_none_1_left_3":[842,298,28,46],"p_sweater_none_1_right_0":[872,298,28,46],"p_sweater_none_1_right_1":[902,298,28,46],"p_sweater_none_1_right_2":[932,298,28,46],"p_sweater_none_1_right_3":[962,298,28,46],"rack_empty":[2,346,54,46],"rack_full":[58,346,54,46],"soap":[114,346,28,44],"sofa":[144,346,76,44],"table_empty":[222,346,68,44],"table_meal":[292,346,68,44],"kit_cabinets":[362,346,72,26],"pendant_lamp":[436,346,24,24],"wall_frame":[462,346,28,24],"wall_shelf":[492,346,40,20],"wall_clock":[534,346,18,18],"carry_bok":[554,346,14,16],"carry_egg":[570,346,14,16],"carry_fried":[586,346,14,16],"carry_kimchi":[602,346,14,16],"carry_umbrella":[618,346,14,16],"carry_wetShirt":[634,346,14,16],"emote_ask":[650,346,16,15],"emote_done":[668,346,16,15],"slippers":[686,346,16,8]};
+function getFocusables(){
+  const def=STAGE_DEFS[S.stageIdx];
+  const list=[];
+  def.rules.forEach((r,ri)=>{
+    r.tokens.forEach(tk=>{
+      if(tk.slot){
+        list.push({type:'slot',ruleIdx:ri,slot:tk.slot,kind:tk.kind,role:tk.role||null,form:tk.form||'polite',allowEmpty:!!tk.allowEmpty});
+      }
+    });
+  });
+  S.tray.forEach((w,ti)=>{
+    const kind=w?(WORDS[w]?.kind||'noun'):'any';
+    list.push({type:'tray',trayIdx:ti,kind});
+  });
+  return list;
+}
+
+function getWordAt(item){
+  return item.type==='slot'?S.slots[item.slot]:S.tray[item.trayIdx];
+}
+
+function isCompatible(held,target){
+  if(!held||!target)return false;
+  // Same spot? Not a swap target
+  if(held.type===target.type&&((held.type==='slot'&&held.slot===target.slot)||(held.type==='tray'&&held.trayIdx===target.trayIdx)))return false;
+  const tw=getWordAt(target);
+  if(target.type==='slot'){
+    if(target.kind!==held.kind)return false;
+    // If held came from a non-empty-allowed slot and target is empty, disallow leaving a required slot empty
+    if(!tw&&held.type==='slot'&&!held.allowEmpty)return false;
+    return true;
+  }else{
+    // Target is a tray cell!
+    if(!tw){
+      // Empty tray cell accepts any tile from an allowEmpty slot (e.g., pulling 안 back out to tray!)
+      return held.type==='slot'&&held.allowEmpty;
+    }
+    const tKind=WORDS[tw]?.kind;
+    if(tKind!==held.kind)return false;
+    return true;
+  }
+}
+
+function updateFocusInfo(){
+  const list=getFocusables();
+  if(!list.length)return;
+  S.cursor=Math.max(0,Math.min(list.length-1,S.cursor));
+  const cur=list[S.cursor];
+  const w=getWordAt(cur);
+  if(S.held){
+    const hw=WORDS[S.held.word];
+    S.infoKo='['+S.held.word+'] 바꿀 칸 선택 (A)';
+    S.infoEn='Holding "'+S.held.word+'" ('+(hw?hw.en:'')+') → pick slot';
+  }else if(w&&WORDS[w]){
+    const info=WORDS[w];
+    const kindLbl=info.kind==='noun'?'명사 · Noun':info.kind==='verb'?'동사 · Verb':'문법 · Grammar';
+    S.infoKo=w+(info.kind==='verb'?' ('+info.polite+')':'')+' — '+info.en;
+    S.infoEn=kindLbl;
+  }else{
+    S.infoKo='빈 칸 · Empty slot';
+    S.infoEn='Drop a matching word here';
+  }
+  document.getElementById('infoKo').textContent=S.infoKo;
+  document.getElementById('infoEn').textContent=S.infoEn;
+}
+
+function activateTarget(item){
+  // If stage clear ribbon is open and user presses A on hardware button, advance!
+  const list=getFocusables();
+  if(!item)item=list[S.cursor];
+  if(!item)return;
+
+  if(!S.held){
+    const w=getWordAt(item);
+    if(!w){
+      // Tapping an empty slot while holding nothing: if there's a matching tile in tray (e.g. 안!), auto-highlight it or beep!
+      sfx('blip');return;
+    }
+    const kind=WORDS[w]?.kind||'noun';
+    S.held={type:item.type,slot:item.slot,trayIdx:item.trayIdx,ruleIdx:item.ruleIdx,allowEmpty:item.allowEmpty,word:w,kind};
+    sfx('pick');
+    speak(w);
+    updateFocusInfo();
+    renderBoard();
+    return;
+  }
+
+  // Pressing the exact same held tile a second time:
+  // If there is ONLY ONE compatible rule slot, auto-drop into it for effortless 1-thumb flow!
+  const same=(S.held.type===item.type&&((item.type==='slot'&&S.held.slot===item.slot)||(item.type==='tray'&&S.held.trayIdx===item.trayIdx)));
+  if(same){
+    if(S.held.type==='tray'){
+      const validSlots=list.filter(t=>t.type==='slot'&&isCompatible(S.held,t));
+      if(validSlots.length===1){
+        performSwap(S.held,validSlots[0]);
+        return;
+      }
+    }else if(S.held.type==='slot'&&S.held.allowEmpty){
+      const emptyTray=list.find(t=>t.type==='tray'&&!getWordAt(t));
+      if(emptyTray){
+        performSwap(S.held,emptyTray);
+        return;
+      }
+    }
+    S.held=null;sfx('cancel');updateFocusInfo();renderBoard();
+    return;
+  }
+
+  if(isCompatible(S.held,item)){
+    performSwap(S.held,item);
+  }else{
+    // If user tapped another non-empty tile of a DIFFERENT kind, smoothly switch pickup to that tile!
+    const w=getWordAt(item);
+    if(w&&WORDS[w]){
+      S.held={type:item.type,slot:item.slot,trayIdx:item.trayIdx,ruleIdx:item.ruleIdx,allowEmpty:item.allowEmpty,word:w,kind:WORDS[w].kind};
+      sfx('pick');speak(w);updateFocusInfo();renderBoard();
+    }else{
+      sfx('bonk');
+    }
+  }
+}
+
+function performSwap(a,b){
+  const wa=getWordAt(a), wb=getWordAt(b);
+  if(a.type==='slot')S.slots[a.slot]=wb; else S.tray[a.trayIdx]=wb;
+  if(b.type==='slot')S.slots[b.slot]=wa; else S.tray[b.trayIdx]=wa;
+  S.held=null;
+  sfx('drop');
+
+  // Determine which rule(s) changed and execute immediately!
+  const changedRules=new Set();
+  const flashed=[];
+  if(a.type==='slot'){changedRules.add(a.ruleIdx);flashed.push(a.slot)}
+  if(b.type==='slot'){changedRules.add(b.ruleIdx);flashed.push(b.slot)}
+  if(changedRules.size===0)changedRules.add(0);
+  renderBoard();
+  for(const ri of changedRules){
+    executeRule(ri,flashed);
+  }
+}
+
+function moveCursor(dir){
+  const list=getFocusables();
+  if(!list.length)return;
+  const def=STAGE_DEFS[S.stageIdx];
+  // Build visual rows of focusable indices so Up/Down jumps cleanly between Rule rows and Tray!
+  const rows=[];
+  let idx=0;
+  def.rules.forEach(r=>{
+    const row=[];
+    r.tokens.forEach(tk=>{if(tk.slot)row.push(idx++)});
+    if(row.length)rows.push(row);
+  });
+  const trayRow=[];
+  for(let i=0;i<S.tray.length;i++)trayRow.push(idx++);
+  if(trayRow.length)rows.push(trayRow);
+
+  let rIdx=0, cIdx=0;
+  for(let r=0;r<rows.length;r++){
+    const c=rows[r].indexOf(S.cursor);
+    if(c>=0){rIdx=r;cIdx=c;break}
+  }
+  if(dir==='left')cIdx=(cIdx-1+rows[rIdx].length)%rows[rIdx].length;
+  else if(dir==='right')cIdx=(cIdx+1)%rows[rIdx].length;
+  else if(dir==='up'){
+    rIdx=(rIdx-1+rows.length)%rows.length;
+    cIdx=Math.min(cIdx,rows[rIdx].length-1);
+  }else if(dir==='down'){
+    rIdx=(rIdx+1)%rows.length;
+    cIdx=Math.min(cIdx,rows[rIdx].length-1);
+  }
+  S.cursor=rows[rIdx][cIdx];
+  sfx('blip');
+  updateFocusInfo();
+  renderBoard();
+}
+
+function renderTopBar(){
+  const def=STAGE_DEFS[S.stageIdx];
+  const n=(S.stageIdx+1)+'/'+STAGE_DEFS.length;
+  document.getElementById('btnStages').textContent='Stages · '+n;
+  document.getElementById('btnEn').textContent='EN: '+(S.enOn?'On':'Off');
+  document.getElementById('handheld').classList.toggle('en-off',!S.enOn);
+  document.getElementById('stNum').textContent=n;
+  document.getElementById('stTitle').textContent=def.titleKo;
+  const goalEl=document.getElementById('stGoal');
+  const solved=!!S.cleared[def.id];
+  goalEl.classList.toggle('done',solved);
+  goalEl.innerHTML=(solved?'★ ':'')+def.goalKo+'<span class="goal-en"> · '+def.goalEn+'</span>';
+}
+
+function renderBoard(){
+  const def=STAGE_DEFS[S.stageIdx];
+  const list=getFocusables();
+  const rulesEl=document.getElementById('rulesEl');
+  const trayEl=document.getElementById('trayEl');
+  document.getElementById('trayLabel').textContent=def.clusterLabel;
+  document.getElementById('trayHint').textContent=S.held?'Pick slot · B cancel':'A/Tap: Swap';
+
+  let fi=0;
+  let rulesHtml='';
+  def.rules.forEach((r,ri)=>{
+    let toks='';
+    r.tokens.forEach(tk=>{
+      if(tk.fixed){
+        toks+='<span class="tok-fixed" lang="ko">'+tk.fixed+'</span>';
+      }else{
+        const myIdx=fi++;
+        const item=list[myIdx];
+        const w=S.slots[tk.slot];
+        const isCur=(S.cursor===myIdx);
+        const isHeld=(S.held&&S.held.type==='slot'&&S.held.slot===tk.slot);
+        const isComp=isCompatible(S.held,item);
+        const isFl=S.flashIds.has(tk.slot);
+
+        let dispKo='···', dispEn='', partHtml='';
+        if(w){
+          if(tk.role==='subj'){
+            const sp=subjectParticle(w);
+            dispKo=sp.fused?sp.base+sp.part:sp.base;
+            dispEn=WORDS[w]?.en||'';
+            if(!sp.fused)partHtml='<span class="tok-part'+(isFl?' flash':'')+'" lang="ko">'+sp.part+'</span>';
+          }else if(tk.role==='obj'){
+            dispKo=w;
+            dispEn=WORDS[w]?.en||'';
+            partHtml='<span class="tok-part'+(isFl?' flash':'')+'" lang="ko">'+objectParticle(w)+'</span>';
+          }else if(tk.kind==='verb'){
+            dispKo=conjugate(w,tk.form);
+            dispEn=(tk.form==='want'?'want ':'')+(WORDS[w]?.en||'');
+          }else{
+            dispKo=w;dispEn=WORDS[w]?.en||'';
+          }
+        }
+        const cls=['tile',!w?'empty-slot':'',isCur?'cur':'',isHeld?'held':'',isComp?'compat':'',isFl?'flash':''].filter(Boolean).join(' ');
+        toks+='<button type="button" class="'+cls+'" data-fi="'+myIdx+'" data-kind="'+tk.kind+'">'+
+              '<span class="t-ko" lang="ko">'+dispKo+'</span>'+
+              (dispEn?'<span class="t-en">'+dispEn+'</span>':'')+
+              '</button>'+partHtml;
+      }
+    });
+    rulesHtml+='<div class="rule-row"><div class="rule-tokens">'+toks+'</div>'+
+               '<button type="button" class="rule-play" data-run="'+ri+'" aria-label="Play sentence"><img src="art/dmg-spk.png?v=1" alt=""></button></div>';
+  });
+  rulesEl.innerHTML=rulesHtml;
+
+  let trayHtml='';
+  S.tray.forEach((w,ti)=>{
+    const myIdx=fi++;
+    const item=list[myIdx];
+    const isCur=(S.cursor===myIdx);
+    const isHeld=(S.held&&S.held.type==='tray'&&S.held.trayIdx===ti);
+    const isComp=isCompatible(S.held,item);
+    const info=w?WORDS[w]:null;
+    const cls=['tile',!w?'empty-slot':'',isCur?'cur':'',isHeld?'held':'',isComp?'compat':''].filter(Boolean).join(' ');
+    trayHtml+='<button type="button" class="'+cls+'" data-fi="'+myIdx+'" data-kind="'+(info?info.kind:'mod')+'">'+
+              '<span class="t-ko" lang="ko">'+(w||'···')+'</span>'+
+              (info?'<span class="t-en">'+info.en+'</span>':'')+
+              '</button>';
+  });
+  trayEl.innerHTML=trayHtml;
+
+  document.getElementById('infoKo').textContent=S.infoKo;
+  document.getElementById('infoEn').textContent=S.infoEn;
+}
+
+function renderUI(){
+  renderTopBar();
+  renderBoard();
+}
+
+/* ============================================================================
+   6. 4-SHADE GAME BOY DMG LIVE PIXEL DIORAMA RENDERER (240 x 126, 60 FPS)
+   ============================================================================ */
+const ATLAS_META={"fridge_closed":[2,2,34,54],"fridge_open":[38,2,34,54],"door_closed":[74,2,30,50],"door_open":[106,2,30,50],"vault_closed":[138,2,28,48],"vault_open":[168,2,28,48],"win_closed":[198,2,38,38],"win_open":[238,2,38,38],"coffee_mach":[278,2,26,36],"guard_cheer_l":[306,2,24,34],"guard_cheer_r":[332,2,24,34],"guard_coffee_l":[358,2,24,34],"guard_coffee_r":[384,2,24,34],"guard_idle_l":[410,2,24,34],"guard_idle_r":[436,2,24,34],"guard_sleep":[462,2,24,34],"guard_walk_l":[2,58,24,34],"guard_walk_r":[28,58,24,34],"me_cheer_l":[54,58,24,34],"me_cheer_r":[80,58,24,34],"me_clean_cheer_l":[106,58,24,34],"me_clean_cheer_r":[132,58,24,34],"me_clean_idle_l":[158,58,24,34],"me_clean_idle_r":[184,58,24,34],"me_clean_sleep":[210,58,24,34],"me_clean_walk_l":[236,58,24,34],"me_clean_walk_r":[262,58,24,34],"me_idle_l":[288,58,24,34],"me_idle_r":[314,58,24,34],"me_muddy_cheer_l":[340,58,24,34],"me_muddy_cheer_r":[366,58,24,34],"me_muddy_idle_l":[392,58,24,34],"me_muddy_idle_r":[418,58,24,34],"me_muddy_sleep":[444,58,24,34],"me_muddy_walk_l":[470,58,24,34],"me_muddy_walk_r":[2,94,24,34],"me_sleep":[28,94,24,34],"me_under_cheer_l":[54,94,24,34],"me_under_cheer_r":[80,94,24,34],"me_under_idle_l":[106,94,24,34],"me_under_idle_r":[132,94,24,34],"me_under_sleep":[158,94,24,34],"me_under_walk_l":[184,94,24,34],"me_under_walk_r":[210,94,24,34],"me_walk_l":[236,94,24,34],"me_walk_r":[262,94,24,34],"minji_cheer_l":[288,94,24,34],"minji_cheer_r":[314,94,24,34],"minji_idle_l":[340,94,24,34],"minji_idle_r":[366,94,24,34],"minji_sleep":[392,94,24,34],"minji_walk_l":[418,94,24,34],"minji_walk_r":[444,94,24,34],"sun":[470,94,28,28],"cloth_hang_dry":[2,130,24,24],"cloth_hang_wet":[28,130,24,24],"cloud_rain":[54,130,40,24],"dog_awake_l":[96,130,28,24],"dog_awake_r":[126,130,28,24],"dog_bark_l":[156,130,28,24],"dog_bark_r":[186,130,28,24],"dog_sleep":[216,130,28,24],"washtub":[246,130,36,24],"washtub_suds":[284,130,36,24],"bench":[322,130,48,22],"cat_chase_l":[372,130,26,22],"cat_chase_r":[400,130,26,22],"cat_idle_l":[428,130,26,22],"cat_idle_r":[456,130,26,22],"cat_scared_l":[484,130,26,22],"cat_scared_r":[2,156,26,22],"cat_shirt_l":[30,156,26,22],"cat_shirt_r":[58,156,26,22],"cat_sleep":[86,156,26,22],"lamp_off":[114,156,28,22],"lamp_on":[144,156,28,22],"suitcase_open":[174,156,30,22],"suitcase_packed":[206,156,30,22],"radio_off":[238,156,26,20],"radio_on":[266,156,26,20],"cloth_dry":[294,156,26,18],"cloth_muddy":[322,156,26,18],"cloth_wet":[350,156,26,18],"mousehole":[378,156,18,18],"gem":[398,156,16,16],"mouse_fierce_l":[416,156,22,16],"mouse_fierce_r":[440,156,22,16],"mouse_idle_l":[464,156,22,16],"mouse_idle_r":[488,156,22,16],"bread":[2,180,20,14],"cloth_folded":[24,180,22,14],"key":[48,180,16,14],"cushion":[66,180,28,12],"note":[96,180,10,12],"shelf":[108,180,48,12],"sparkle":[158,180,11,11],"switch_down":[171,180,24,10],"switch_up":[197,180,24,10]};
 const atlasImg=new Image();
 let atlasReady=false;
 atlasImg.onload=()=>{atlasReady=true};
-atlasImg.src='art/dmg-side-atlas.png?v=1';
+atlasImg.src='art/malpan-atlas.png?v=1';
 
-const canvas=document.getElementById('gameCanvas');
+const stageWrap=document.getElementById('stageWrap');
+const bubbleEl=document.getElementById('comicBubble');
+const canvas=document.getElementById('stageCanvas');
 const ctx=canvas.getContext('2d');
-const lcdEl=document.getElementById('lcd');
-let CW=240, CH=280, tick=0, lastCamX=240;
+ctx.imageSmoothingEnabled=false;
+const C0='#182018', C1='#566350', C2='#a8b496', C3='#e5ebd7';
+let CH=126, YOFF=0;
 
-function syncCanvasSize(){
-  const r=lcdEl.getBoundingClientRect();
-  if(!r.width||!r.height)return;
-  const dpr=window.devicePixelRatio||1;
-  // Crisp ~224-252px wide viewport -> exact integer physical Retina scaling, generous full-height room framing!
-  const physScale=Math.max(1,Math.round((r.width*dpr)/236));
-  const nw=Math.max(180,Math.round((r.width*dpr)/physScale));
-  const nh=Math.max(200,Math.round((r.height*dpr)/physScale));
-  if(nw!==CW||nh!==CH){CW=nw;CH=nh;canvas.width=CW;canvas.height=CH;ctx.imageSmoothingEnabled=false}
-}
-syncCanvasSize();
-if(window.ResizeObserver)new ResizeObserver(syncCanvasSize).observe(lcdEl);
-window.addEventListener('resize',syncCanvasSize);
-
-function spr(key,dx,dy){
-  const s=ATLAS_SPR[key];
-  if(!s||!atlasReady)return;
-  ctx.drawImage(atlasImg,s[0],s[1],s[2],s[3],dx|0,dy|0,s[2],s[3]);
-}
-
-function drawRoomShell(r, stageY, roomH){
-  const x0=r.x0, rw=r.x1-r.x0, st=r.step||0;
-  // Architectural cutaway ceiling slab & crown molding
-  ctx.fillStyle=DMG_C1;ctx.fillRect(x0,stageY,rw,5);
-  ctx.fillStyle=DMG_C2;ctx.fillRect(x0,stageY,rw,1);
-  ctx.fillStyle=DMG_C0;ctx.fillRect(x0,stageY+5,rw,1);
-  ctx.fillStyle=DMG_C3;ctx.fillRect(x0,stageY+6,rw,1);
-
-  const wallTop=stageY+7;
-  const floorTop=stageY+roomH-16+st;
-  const wallH=floorTop-wallTop;
-
-  if(r.style==='wood'||r.style==='entry'){
-    // Calm warm sage plaster upper wall w/ wide subtle vertical highlight stripes
-    const wainH=28;
-    const upH=wallH-wainH;
-    ctx.fillStyle=DMG_C2;ctx.fillRect(x0,wallTop,rw,upH);
-    ctx.fillStyle=DMG_C3;
-    for(let wx=x0;wx<x0+rw;wx+=16)ctx.fillRect(wx,wallTop,1,upH);
-    // Molded dado rail + vertical wood wainscoting
-    const wy=wallTop+upH;
-    ctx.fillStyle=DMG_C0;ctx.fillRect(x0,wy,rw,1);
-    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,wy+1,rw,1);
-    ctx.fillStyle=DMG_C1;ctx.fillRect(x0,wy+2,rw,wainH-2);
-    for(let wx=x0;wx<x0+rw;wx+=12){
-      ctx.fillStyle=DMG_C0;ctx.fillRect(wx,wy+2,1,wainH-2);
-      ctx.fillStyle=DMG_C2;ctx.fillRect(wx+1,wy+2,1,wainH-2);
-    }
-    // Baseboard trim
-    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,floorTop-3,rw,1);
-    ctx.fillStyle=DMG_C2;ctx.fillRect(x0,floorTop-2,rw,2);
-  }else{
-    // Clean kitchen & laundry ceramic subway wall tiles
-    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,wallTop,rw,wallH);
-    ctx.fillStyle=DMG_C2;
-    for(let ty=wallTop+7;ty<floorTop;ty+=8)ctx.fillRect(x0,ty,rw,1);
-    let ri=0;
-    for(let ty=wallTop;ty<floorTop;ty+=8,ri++){
-      for(let tx=x0+(ri%2?7:0);tx<x0+rw;tx+=14){
-        ctx.fillRect(tx,ty,1,Math.min(7,floorTop-ty));
-      }
-    }
-    // Subtle lower tile wainscot tint
-    ctx.fillStyle=DMG_C1;ctx.fillRect(x0,floorTop-2,rw,2);
+function syncCanvasAspect(){
+  const r=stageWrap.getBoundingClientRect();
+  if(r.width<20||r.height<20)return;
+  const targetH=Math.max(126,Math.min(230,Math.round(240*r.height/r.width)));
+  if(canvas.height!==targetH){
+    canvas.width=240;canvas.height=targetH;
+    ctx.imageSmoothingEnabled=false;
   }
+  CH=canvas.height;
+  // Push baseline 126px diorama downward cleanly to bottom of square-pixel frame, leaving airy wall/sky above!
+  YOFF=Math.max(0,CH-126);
+}
+window.addEventListener('resize',syncCanvasAspect);
 
-  // Perspective floor strip (15px deep!)
-  ctx.fillStyle=DMG_C0;ctx.fillRect(x0,floorTop,rw,1);
-  if(r.style==='entry'){
-    // Stepped-down dark terrazzo Korean Hyeongwan tiles!
-    ctx.fillStyle=DMG_C2;ctx.fillRect(x0,floorTop+1,rw,14);
-    ctx.fillStyle=DMG_C1;ctx.fillRect(x0,floorTop+7,rw,1);
-    for(let tx=x0;tx<x0+rw;tx+=14){
-      ctx.fillRect(tx,floorTop+1,1,14);
-      ctx.fillStyle=DMG_C3;ctx.fillRect(tx+3,floorTop+3,1,1);ctx.fillRect(tx+9,floorTop+10,1,1);
-      ctx.fillStyle=DMG_C1;
-    }
-  }else if(r.style==='tile'){
-    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,floorTop+1,rw,14);
-    ctx.fillStyle=DMG_C2;ctx.fillRect(x0,floorTop+7,rw,1);
-    for(let tx=x0;tx<x0+rw;tx+=16){
-      ctx.fillRect(tx,floorTop+1,1,14);
-      if(((tx-x0)/16)%2===0)ctx.fillRect(tx+2,floorTop+9,12,4);
-    }
-  }else{
-    // Warm staggered oak floorboards
-    ctx.fillStyle=DMG_C3;ctx.fillRect(x0,floorTop+1,rw,14);
-    ctx.fillStyle=DMG_C2;
-    ctx.fillRect(x0,floorTop+5,rw,1);ctx.fillRect(x0,floorTop+10,rw,1);
-    for(let tx=x0;tx<x0+rw;tx+=24){
-      ctx.fillRect(tx,floorTop+1,1,4);
-      ctx.fillRect(tx+12,floorTop+6,1,4);
-      ctx.fillRect(tx+5,floorTop+11,1,4);
-    }
+function spr(name,x,y){
+  if(!atlasReady||!ATLAS_META[name])return;
+  const [sx,sy,sw,sh]=ATLAS_META[name];
+  ctx.drawImage(atlasImg,sx,sy,sw,sh,Math.round(x),Math.round(y),sw,sh);
+}
+function lerpEntity(e){
+  if(!e)return false;
+  const dx=e.tx-e.x, dy=e.ty-e.y;
+  const moving=Math.hypot(dx,dy)>1.2;
+  e.x+=dx*0.16; e.y+=dy*0.16;
+  if(Math.abs(dx)<0.6)e.x=e.tx;
+  if(Math.abs(dy)<0.6)e.y=e.ty;
+  return moving;
+}
+function drawReticle(x,y,w,h){
+  const p=Math.floor(S.tick/18)%2?1:0;
+  const x0=Math.round(x-2-p), y0=Math.round(y-2-p), x1=Math.round(x+w+2+p), y1=Math.round(y+h+2+p);
+  ctx.fillStyle=C0;
+  ctx.fillRect(x0,y0,5,2);ctx.fillRect(x0,y0,2,5);
+  ctx.fillRect(x1-5,y0,5,2);ctx.fillRect(x1-2,y0,2,5);
+  ctx.fillRect(x0,y1-2,5,2);ctx.fillRect(x0,y1-5,2,5);
+  ctx.fillRect(x1-5,y1-2,5,2);ctx.fillRect(x1-2,y1-5,2,5);
+}
+function updateDomBubble(b){
+  if(!b){
+    if(bubbleEl.classList.contains('show'))bubbleEl.classList.remove('show');
+    return;
   }
-
-  // Thick architectural concrete floor cutaway slab (Katana ZERO / A Space for the Unbound feel!)
-  ctx.fillStyle=DMG_C0;ctx.fillRect(x0,floorTop+15,rw,1);
-  ctx.fillStyle=DMG_C2;ctx.fillRect(x0,floorTop+16,rw,1);
-  ctx.fillStyle=DMG_C1;ctx.fillRect(x0,floorTop+17,rw,4);
-  ctx.fillStyle=DMG_C0;ctx.fillRect(x0,floorTop+21,rw,1);
+  const px=Math.max(18,Math.min(82,(b.x/240)*100));
+  const py=Math.max(16,Math.min(86,((b.y+YOFF)/CH)*100));
+  bubbleEl.textContent=b.text;
+  bubbleEl.style.left=px.toFixed(1)+'%';
+  bubbleEl.style.top=py.toFixed(1)+'%';
+  if(!bubbleEl.classList.contains('show'))bubbleEl.classList.add('show');
+}
+function drawFloor(y,plank=true){
+  ctx.fillStyle=C0;ctx.fillRect(0,y,240,2);
+  ctx.fillStyle=C2;ctx.fillRect(0,y+2,240,CH-y-2);
+  ctx.fillStyle=C1;ctx.fillRect(0,y+8,240,CH-y-8);
+  if(plank){
+    ctx.fillStyle=C0;
+    for(let x=14;x<240;x+=28)ctx.fillRect(x,y+2,1,6);
+  }
+}
+function drawWallpaper(yBot){
+  ctx.fillStyle=C3;ctx.fillRect(0,0,240,yBot);
+  ctx.fillStyle=C2;
+  for(let x=0;x<240;x+=18)ctx.fillRect(x,0,1,yBot-16);
+  ctx.fillStyle=C2;ctx.fillRect(0,yBot-16,240,16);
+  ctx.fillStyle=C1;ctx.fillRect(0,yBot-16,240,2);
 }
 
-function drawWorld(){
-  tick++;
-  ctx.fillStyle=DMG_C0;ctx.fillRect(0,0,CW,CH);
-  if(!atlasReady)return;
+function getHighlightedObj(){
+  const w=S.held?S.held.word:getWordAt(getFocusables()[S.cursor]||{type:'tray',trayIdx:-1});
+  return w&&WORDS[w]?.obj?WORDS[w].obj:null;
+}
 
-  // Constant vertical framing: top header space (0..stageY), 134px apartment cutaway, lower menu/dialogue zone!
-  const roomH=134;
-  const stageY=Math.round(Math.max(34,Math.min(54,CH*0.145)));
-  const floorY=stageY+roomH-6; // exact ground plane where furniture & characters stand!
+function drawStage(){
+  S.tick++;
+  syncCanvasAspect();
+  const def=STAGE_DEFS[S.stageIdx];
+  const st=S.st;
+  const hi=getHighlightedObj();
+  const walkTick=Math.floor(S.tick/8)%2;
 
-  // Smooth horizontal camera only (ZERO vertical shift EVER!)
-  const camX=Math.max(0,Math.min(WORLD_W-CW,Math.round(G.px-CW/2)));
-  lastCamX=camX;
+  ctx.clearRect(0,0,240,CH);
+  // Pre-fill upper extension cleanly per stage so square-pixel height feels totally natural!
+  if(def.id==='laundry'||def.id==='sandbox'){
+    ctx.fillStyle=st.raining?C2:C3;ctx.fillRect(0,0,240,CH);
+  }else if(def.id==='midnight'){
+    ctx.fillStyle=st.lightOn?C3:C2;ctx.fillRect(0,0,240,CH);
+    if(!st.lightOn){ctx.fillStyle=C1;ctx.fillRect(0,0,240,18+YOFF)}
+  }else if(def.id==='floors'){
+    // Cozy attic roof beams / cutaway top bar above 2F
+    ctx.fillStyle=C0;ctx.fillRect(0,0,240,YOFF);
+    ctx.fillStyle=C1;ctx.fillRect(0,Math.max(0,YOFF-6),240,4);
+  }else{
+    drawWallpaper(YOFF+114);
+  }
 
   ctx.save();
-  ctx.translate(-camX,0);
+  ctx.translate(0,YOFF);
 
-  // 1. Cutaway Architectural Room Shells
-  for(const r of ROOMS)drawRoomShell(r,stageY,roomH);
+  // ---------------- STAGE 1: 고양이와 쥐 ----------------
+  if(def.id==='catmouse'){
+    drawWallpaper(114);
+    drawFloor(114,true);
+    // Cozy attic window + ceiling molding
+    ctx.fillStyle=C1;ctx.fillRect(22,12-Math.min(YOFF,16),34,28);
+    ctx.fillStyle=C3;ctx.fillRect(24,14-Math.min(YOFF,16),30,24);
+    ctx.fillStyle=C2;ctx.fillRect(38,14-Math.min(YOFF,16),2,24);ctx.fillRect(24,25-Math.min(YOFF,16),30,2);
+    // High wall shelf (where cat flees!)
+    spr('shelf',182,62);
+    // Mousehole on right baseboard
+    spr('mousehole',216,96);
+    // Key on cushion
+    spr('cushion',158,104);
+    if(!st.key.holder)spr('key',164,95+Math.round(Math.sin(S.tick*0.12)*1));
 
-  // 2. Open Archway Room Dividers (12px structural lintel + crisp open passage so player walks seamlessly through!)
-  for(const dx of DIVIDERS){
-    const isEntryStep=(dx===1188);
-    // Upper structural header wall above doorway arch (top 36px of wall)
-    ctx.fillStyle=DMG_C0;ctx.fillRect(dx,stageY,12,44);
-    ctx.fillStyle=DMG_C1;ctx.fillRect(dx+2,stageY+1,8,41);
-    ctx.fillStyle=DMG_C2;ctx.fillRect(dx+3,stageY+2,3,39);
-    // Wooden archway trim posts framing passage
-    ctx.fillStyle=DMG_C0;ctx.fillRect(dx,stageY+44,12,3);
-    ctx.fillStyle=DMG_C3;ctx.fillRect(dx+1,stageY+45,10,1);
-    ctx.fillStyle=DMG_C1;ctx.fillRect(dx+2,stageY+47,8,roomH-63+(isEntryStep?4:0));
-    ctx.fillStyle=DMG_C0;ctx.fillRect(dx+1,stageY+47,1,roomH-63);ctx.fillRect(dx+10,stageY+47,1,roomH-63+(isEntryStep?4:0));
-    // Floor threshold lip (wooden step down into Korean Hyeongwan!)
-    const ty=stageY+roomH-16;
-    ctx.fillStyle=DMG_C2;ctx.fillRect(dx,ty+1,12,14);
-    ctx.fillStyle=DMG_C0;ctx.fillRect(dx,ty,12,1);ctx.fillRect(dx,ty+15,12,1);
-    ctx.fillStyle=DMG_C1;ctx.fillRect(dx,ty+16,12,5);
-    if(isEntryStep){
-      // Crisp wooden step riser down 4px to entryway terrazzo
-      ctx.fillStyle=DMG_C0;ctx.fillRect(dx+11,ty,2,19);
-      ctx.fillStyle=DMG_C3;ctx.fillRect(dx+9,ty+1,2,14);
-    }
+    const meMov=lerpEntity(st.me);
+    const catMov=lerpEntity(st.cat);
+    lerpEntity(st.mouse);
+
+    const chaseBob=(st.catBlocking&&!catMov)?Math.round(Math.sin(S.tick*0.14)*6):0;
+    const cx=st.cat.x+chaseBob, cy=st.cat.y;
+    const mx=st.mouse.x+(st.catBlocking?Math.round(Math.sin(S.tick*0.14)*3):0), my=st.mouse.y;
+
+    const meSpr='me_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir;
+    spr(meSpr,st.me.x,st.me.y);
+    if(st.key.holder==='me')spr('key',st.me.x+16,st.me.y+2);
+
+    const catPose=st.cat.pose==='scared'?'scared':(st.catBlocking?'chase':'idle');
+    spr('cat_'+catPose+'_'+(st.cat.dir||'r'),cx,cy);
+
+    const mPose=st.mouse.pose==='fierce'?'fierce':'idle';
+    spr('mouse_'+mPose+'_'+(st.mouse.dir||'l'),mx,my);
+
+    if(hi==='me')drawReticle(st.me.x,st.me.y,24,34);
+    if(hi==='cat')drawReticle(cx,cy,26,22);
+    if(hi==='mouse')drawReticle(mx,my,22,16);
+    if(hi==='key'&&!st.key.holder)drawReticle(164,95,16,14);
   }
 
-  // 3. Wall-Mounted Windows, Ceiling Lamps, Shelves, Clocks & Kitchen Cabinets
-  const wthKey=G.weather==='sunny'?'clear':G.weather;
-  const wOp=G.windowOpen?1:0;
-  const wFr=(tick>>4)&1;
-  // Laundry window, Bedroom window, Living Room panoramic Namsan Tower window!
-  spr('win_sm_'+wthKey+'_'+wOp+'_'+wFr, 116, stageY+24);
-  spr('win_sm_'+wthKey+'_'+wOp+'_'+wFr, 334, stageY+24);
-  spr('win_lg_'+wthKey+'_'+wOp+'_'+wFr, 660, stageY+20);
+  // ---------------- STAGE 2: 비 오는 빨래 ----------------
+  else if(def.id==='laundry'){
+    ctx.fillStyle=st.raining?C1:C2;
+    [[8,76,26,38],[38,68,20,46],[64,82,22,32],[152,72,26,42],[184,64,22,50],[210,78,24,36]].forEach(([bx,by,bw,bh])=>{
+      ctx.fillRect(bx,by,bw,bh);
+    });
+    ctx.fillStyle=C0;ctx.fillRect(0,92,240,2);
+    for(let rx=8;rx<240;rx+=16)ctx.fillRect(rx,92,2,22);
+    drawFloor(114,false);
 
-  // Warm diagonal morning sunbeams streaming across walls & floor when weather is sunny!
-  if(G.weather==='sunny'){
-    ctx.fillStyle='rgba(229,235,215,0.22)';
-    for(const [wx,ww] of [[124,40],[342,40],[668,56]]){
-      for(let dy=0;dy<58;dy++){
-        ctx.fillRect(wx+(dy>>1),stageY+76+dy,ww,1);
+    ctx.fillStyle=C0;ctx.fillRect(92,50,3,64);ctx.fillRect(162,50,3,64);
+    ctx.fillRect(92,56,73,2);
+
+    const skyY=4-Math.min(YOFF,24);
+    if(st.raining){
+      spr('cloud_rain',174,skyY+Math.round(Math.sin(S.tick*0.08)));
+      ctx.fillStyle=C0;
+      for(let i=0;i<18;i++){
+        const rx=((i*23+S.tick*2)%250)-5;
+        const ry=((i*19+S.tick*3)%(110+YOFF))-YOFF;
+        ctx.fillRect(rx,ry,1,5);
       }
+    }else{
+      spr('sun',182,skyY+Math.round(Math.sin(S.tick*0.06)));
+    }
+
+    if(st.suds>0)st.suds--;
+    spr(st.suds>0?'washtub_suds':'washtub',82,92);
+
+    spr(st.packed?'suitcase_packed':'suitcase_open',198,94);
+    if(!st.packed){
+      ctx.fillStyle=C3;ctx.fillRect(202,73,22,16);
+      ctx.strokeStyle=C0;ctx.strokeRect(202.5,73.5,21,15);
+      spr('cloth_folded',202,74);
+    }
+
+    let clothBox=null;
+    if(!st.wearing){
+      if(st.cloth==='hang_wet'){spr('cloth_hang_wet',116,56);clothBox=[116,56,24,24]}
+      else if(st.cloth==='hang_dry'){spr('cloth_hang_dry',116,56);clothBox=[116,56,24,24]}
+      else if(st.cloth==='folded'){spr('cloth_folded',176,102);clothBox=[176,102,22,14]}
+      else if(st.cloth==='muddy'){spr('cloth_muddy',122,98);clothBox=[122,98,26,18]}
+      else if(st.cloth==='wet'){spr('cloth_wet',122,98);clothBox=[122,98,26,18]}
+      else if(st.cloth==='dry'){spr('cloth_dry',122,98);clothBox=[122,98,26,18]}
+    }
+
+    const meMov=lerpEntity(st.me);
+    let meStyle='me_under';
+    if(st.wearing){
+      meStyle=(st.cloth==='muddy'||st.cloth==='wet'||st.cloth==='hang_wet')?'me_muddy':'me_clean';
+    }
+    const meSpr=meStyle+'_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir;
+    spr(meSpr,st.me.x,st.me.y);
+
+    if(hi==='cloth'&&clothBox)drawReticle(...clothBox);
+    if(hi==='weather')drawReticle(174,skyY,40,26);
+  }
+
+  // ---------------- STAGE 3: 2층과 1층 (2-Story Cutaway House) ----------------
+  else if(def.id==='floors'){
+    const doorOpen=st.pos.me==='2f'||st.pos.minji==='2f';
+    ctx.fillStyle=C3;ctx.fillRect(0,0,240,60);
+    ctx.fillStyle=C2;ctx.fillRect(0,48,240,12);
+    ctx.fillStyle=C0;ctx.fillRect(0,60,240,4);
+    ctx.fillStyle=C1;ctx.fillRect(0,64,240,3);
+    ctx.fillStyle=C3;ctx.fillRect(0,67,168,49);
+    ctx.fillStyle=C2;ctx.fillRect(0,104,168,12);
+    ctx.fillStyle=doorOpen?C2:C1;ctx.fillRect(172,67,68,49);
+    drawFloor(116,true);
+
+    ctx.fillStyle=C1;ctx.font='bold 9px Galmuri9,monospace';
+    ctx.fillText('2F',6,14);ctx.fillText('1F',6,78);
+
+    for(let s=0;s<7;s++){
+      ctx.fillStyle=C0;ctx.fillRect(18+s*8,108-s*7,14,3);
+      ctx.fillStyle=C2;ctx.fillRect(19+s*8,109-s*7,12,2);
+    }
+
+    ctx.fillStyle=doorOpen?C0:C2;
+    for(let wx=140;wx<176;wx+=6)ctx.fillRect(wx,56,4,2);
+    for(let wy=56;wy<72;wy+=6)ctx.fillRect(174,wy,2,4);
+
+    spr(doorOpen?'switch_down':'switch_up',116,50);
+    spr(doorOpen?'vault_open':'vault_closed',160,68);
+    if(!st.gemHolder)spr('gem',204,96+Math.round(Math.sin(S.tick*0.12)));
+
+    const meMov=lerpEntity(st.me);
+    const mjMov=lerpEntity(st.minji);
+    spr('me_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir,st.me.x,st.me.y);
+    spr('minji_'+(mjMov?(walkTick?'walk':'idle'):st.minji.pose)+'_'+st.minji.dir,st.minji.x,st.minji.y);
+
+    if(st.gemHolder==='me')spr('gem',st.me.x+4,st.me.y-14);
+    if(st.gemHolder==='minji')spr('gem',st.minji.x+4,st.minji.y-14);
+  }
+
+  // ---------------- STAGE 4: 밤의 간식 (Midnight Kitchen) ----------------
+  else if(def.id==='midnight'){
+    drawFloor(114,true);
+    spr(st.winOpen?'win_open':'win_closed',54,32);
+    spr(st.fridgeOpen?'fridge_open':'fridge_closed',184,60);
+    if(st.fridgeOpen&&!st.breadEaten)spr('bread',188,80+Math.round(Math.sin(S.tick*0.12)));
+
+    // Lamp cord extends cleanly up to true ceiling (-YOFF)
+    if(YOFF>0){ctx.fillStyle=C0;ctx.fillRect(118,-YOFF,1,YOFF)}
+    spr(st.lightOn?'lamp_on':'lamp_off',104,0);
+    if(st.lightOn){
+      ctx.fillStyle='rgba(229,235,215,0.45)';
+      ctx.beginPath();ctx.moveTo(106,20);ctx.lineTo(130,20);ctx.lineTo(170,114);ctx.lineTo(66,114);ctx.closePath();ctx.fill();
+    }
+
+    if(st.winOpen){
+      ctx.fillStyle=C0;
+      const off=(S.tick*2)%28;
+      ctx.fillRect(72+off,54,10,1);
+      ctx.fillRect(66+((off+14)%28),62,12,1);
+    }
+
+    const meMov=lerpEntity(st.me);
+    spr('me_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir,st.me.x,st.me.y);
+    if(st.breadEaten)spr('bread',st.me.x+14,st.me.y+12);
+
+    const dogSpr=st.dog.pose==='sleep'?'dog_sleep':('dog_'+st.dog.pose+'_l');
+    spr(dogSpr,st.dog.x,st.dog.y);
+    if(st.dog.pose==='sleep'){
+      ctx.fillStyle=C0;ctx.font='bold 8px Galmuri9,monospace';
+      ctx.fillText('zZ',st.dog.x+14,st.dog.y+4-Math.floor(S.tick/15)%4);
+    }
+
+    if(hi==='lamp')drawReticle(104,0,28,22);
+    if(hi==='window')drawReticle(54,32,38,38);
+    if(hi==='fridge')drawReticle(184,60,34,54);
+    if(hi==='bread'&&st.fridgeOpen&&!st.breadEaten)drawReticle(188,80,20,14);
+  }
+
+  // ---------------- STAGE 5: 경비의 마음 (Guard's Mind) ----------------
+  else if(def.id==='guard'){
+    drawWallpaper(114);
+    drawFloor(114,false);
+
+    ctx.fillStyle=C1;ctx.fillRect(48,100,28,14);
+    spr(st.radioOn?'radio_on':'radio_off',49,82);
+    if(st.radioOn){
+      const bob=Math.round(Math.sin(S.tick*0.16)*3);
+      spr('note',54,66+bob);
+      spr('note',68,60-bob);
+    }
+    spr('bench',82,92);
+    spr('coffee_mach',138,78);
+    spr(st.doorOpen?'door_open':'door_closed',202,64);
+
+    const meMov=lerpEntity(st.me);
+    const gMov=lerpEntity(st.guard);
+    spr('me_'+(meMov?(walkTick?'walk':'idle'):st.me.pose)+'_'+st.me.dir,st.me.x,st.me.y);
+
+    const gSpr=st.guard.pose==='sleep'?'guard_sleep':('guard_'+(gMov?(walkTick?'walk':'idle'):st.guard.pose)+'_'+st.guard.dir);
+    spr(gSpr,st.guard.x,st.guard.y);
+    if(st.guard.pose==='sleep'){
+      ctx.fillStyle=C0;ctx.font='bold 8px Galmuri9,monospace';
+      ctx.fillText('Zzz',st.guard.x+8,st.guard.y+12-Math.floor(S.tick/15)%4);
+    }
+
+    if(hi==='radio')drawReticle(49,82,26,20);
+    if(hi==='door')drawReticle(202,64,30,50);
+  }
+
+  // ---------------- STAGE 6: 302호 마법판 (Sandbox!) ----------------
+  else if(def.id==='sandbox'){
+    // Cozy 2F Loft floor & wooden railing
+    ctx.fillStyle=C0;ctx.fillRect(0,60,154,3);
+    ctx.fillStyle=C2;ctx.fillRect(0,63,154,3);
+    ctx.fillStyle=C1;ctx.fillRect(0,48,144,2);
+    for(let rx=10;rx<144;rx+=16)ctx.fillRect(rx,48,2,12);
+    for(let s=0;s<6;s++){ctx.fillStyle=C0;ctx.fillRect(142+s*6,64+s*8,10,3)}
+    drawFloor(114,true);
+
+    const skyY=4-Math.min(YOFF,20);
+    if(st.raining){
+      spr('cloud_rain',184,skyY);
+      ctx.fillStyle=C0;
+      for(let i=0;i<10;i++){
+        const rx=176+((i*13+S.tick)%62), ry=((i*17+S.tick*3)%(110+YOFF))-YOFF;
+        ctx.fillRect(rx,ry,1,4);
+      }
+    }else{
+      spr('sun',192,skyY);
+    }
+    spr(st.clothState==='folded'?'cloth_folded':'cloth_dry',106,100);
+
+    lerpEntity(st.me);lerpEntity(st.minji);lerpEntity(st.cat);
+    spr(st.me.pose==='sleep'?'me_sleep':('me_'+st.me.pose+'_'+st.me.dir),st.me.x,st.me.y);
+    spr(st.minji.pose==='sleep'?'minji_sleep':('minji_'+st.minji.pose+'_'+st.minji.dir),st.minji.x,st.minji.y);
+    const cSpr=st.cat.pose==='sleep'?'cat_sleep':('cat_'+st.cat.pose+'_'+st.cat.dir);
+    spr(cSpr,st.cat.x,st.cat.y);
+
+    if(hi==='me')drawReticle(st.me.x,st.me.y,24,34);
+    if(hi==='minji')drawReticle(st.minji.x,st.minji.y,24,34);
+    if(hi==='cat')drawReticle(st.cat.x,st.cat.y,26,22);
+  }
+
+  if(st.sparkles>0){
+    st.sparkles--;
+    for(let i=0;i<4;i++){
+      const sx=36+((i*58+S.tick*3)%180), sy=22+((i*29+S.tick*2)%76);
+      spr('sparkle',sx,sy);
     }
   }
-
-  // Cozy wall decor (pendant lamp, mountain art, bookshelf, wall clock, kitchen upper cabinets!)
-  spr('pendant_lamp', 392, stageY+6);
-  spr('wall_frame',   434, stageY+22);
-  spr('wall_shelf',   590, stageY+26);
-  spr('wall_clock',   740, stageY+22);
-  spr('kit_cabinets', 902, stageY+16);
-
-  // Living Room woven fringed floor rug along the perspective floorboards!
-  ctx.fillStyle=DMG_C1;ctx.fillRect(584,floorY-8,176,10);
-  ctx.fillStyle=DMG_C2;ctx.fillRect(586,floorY-7,172,8);
-  ctx.fillStyle=DMG_C3;ctx.fillRect(588,floorY-6,168,6);
-  ctx.fillStyle=DMG_C2;
-  for(let rx=592;rx<752;rx+=8){ctx.fillRect(rx,floorY-4,4,2)}
-
-  // 4. Full-Height Side-View Furniture & Appliances (behind player walking lane!)
-  const robeOpen=!!(G.menu&&G.menu.objId==='robe');
-  const fridgeOpen=!!(G.menu&&G.menu.objId==='fridge');
-  const washerSpin=performance.now()<G.washerSpinUntil||(G.washerLoad&&G.soap&&!G.washed);
-
-  // Laundry
-  const wKey=washerSpin?'washer_spin_'+((tick>>2)&3):(G.washerLoad?'washer_load':'washer_empty');
-  spr(wKey, 24, floorY-54);
-  spr('soap', 84, floorY-44);
-  spr(G.rackHasCloth?'rack_full':'rack_empty', 164, floorY-46);
-
-  // Bedroom
-  if(robeOpen)spr('robe_open', 249, floorY-74);
-  else spr('robe_closed', 260, floorY-74);
-  spr('nightstand', 402, floorY-48);
-  spr(G.bedTidy?'bed_tidy':'bed_normal', 436, floorY-48);
-  spr('slippers', 416, floorY-3);
-
-  // Living Room
-  spr('sofa', 574, floorY-44);
-  spr('plant', 772, floorY-48);
-  spr(G.tv?'tv_on_'+((tick>>4)&1):'tv_off', 812, floorY-56);
-
-  // Kitchen
-  spr('sink', 902, floorY-52);
-  spr(G.flame?'stove_on_'+((tick>>3)%3):'stove_off', 940, floorY-76);
-  spr('cooker', 994, floorY-52);
-  spr(fridgeOpen?'fridge_open':'fridge_closed', 1034, floorY-72);
-  spr((G.carry==='fried'||G.carry==='bok'||G.fed)?'table_meal':'table_empty', 1096, floorY-44);
-
-  // Entryway (stepped down 4px!)
-  const fE=floorY+4;
-  spr(G.carry==='umbrella'?'umb_empty':'umb_full', 1214, fE-48);
-  spr('shoe_cab', 1246, fE-52);
-  spr('door', 1292, fE-80);
-
-  // 5. Roommate Minji (turns smoothly left/right to watch you!)
-  const mDir=G.px<748?'left':'right';
-  const mFr=(tick>>5)&1;
-  spr('minji_'+mDir+'_'+mFr, 734, floorY-44);
-  const reqReady=G.reqActive&&REQUESTS[G.reqIdx].check();
-  spr(reqReady?'emote_done':'emote_ask', 740, floorY-61+((tick>>4)&1));
-
-  // 6. Player Character (28x46 full-body side-view with live outfit & carried item!)
-  const pFloor=floorY+floorStepAtX(G.px);
-  const px=Math.round(G.px-14);
-  const py=pFloor-43;
-  const topKey=G.equip.top||'none';
-  const botKey=G.equip.bottom||'none';
-  const sockKey=G.equip.socks?1:0;
-  const st=G.moving?((G.walkFrame>>3)&3):0;
-  spr('p_'+topKey+'_'+botKey+'_'+sockKey+'_'+G.dir+'_'+st, px, py);
-  if(G.carry){
-    const cx=G.dir==='left'?px-4:px+18;
-    const cy=py+17+(st%2?1:0);
-    spr('carry_'+G.carry, cx, cy);
-  }
-
-  // 7. Crisp Floating Pixel Pointer Chevron above Active Interactable Object!
-  const faced=facingObject();
-  if(faced&&!G.dlg&&!G.menu&&faced.id!=='minji'){
-    const ax=Math.round(faced.x+faced.w/2);
-    const topOffset=
-      faced.id==='door'?84:
-      (faced.id==='robe'||faced.id==='fridge'||faced.id==='stove')?78:
-      (faced.id==='window')?114:
-      (faced.id==='tv'||faced.id==='washer')?60:52;
-    const fy=floorY+(faced.x>=1200?4:0);
-    const ay=Math.max(stageY+9,fy-topOffset+((tick>>4)&1));
-    ctx.fillStyle=DMG_C3;
-    ctx.fillRect(ax-5,ay-1,11,3);ctx.fillRect(ax-4,ay+2,9,1);ctx.fillRect(ax-3,ay+3,7,1);ctx.fillRect(ax-2,ay+4,5,1);ctx.fillRect(ax-1,ay+5,3,1);
-    ctx.fillStyle=DMG_C0;
-    ctx.fillRect(ax-4,ay,9,2);ctx.fillRect(ax-3,ay+2,7,1);ctx.fillRect(ax-2,ay+3,5,1);ctx.fillRect(ax-1,ay+4,3,1);ctx.fillRect(ax,ay+5,1,1);
-  }
-
   ctx.restore();
 
-  // 8. Minimal Pixel Apartment Cutaway Floor-Bar right below the floor slab (shows room position at a glance!)
-  const barW=130, barX=Math.round((CW-barW)/2), barY=stageY+roomH+12;
-  const curRm=roomAtX(G.px);
-  ctx.fillStyle=DMG_C1;ctx.fillRect(barX-1,barY-1,barW+2,7);
-  for(const r of ROOMS){
-    const rx=barX+Math.round((r.x0/WORLD_W)*barW);
-    const rw=Math.max(4,Math.round(((r.x1-r.x0)/WORLD_W)*barW)-1);
-    ctx.fillStyle=r.id===curRm?DMG_C2:DMG_C0;
-    ctx.fillRect(rx,barY,rw,5);
+  // Crisp Galmuri DOM Comic Bubble (100% unstretched Hangul!)
+  if(st.bubble){
+    updateDomBubble(st.bubble);
+    st.bubble.t--;
+    if(st.bubble.t<=0){st.bubble=null;updateDomBubble(null)}
+  }else{
+    updateDomBubble(null);
   }
-  // Tiny Minji dot & Player cursor dot on floor-bar
-  const minjiDot=barX+Math.round((748/WORLD_W)*barW);
-  ctx.fillStyle=DMG_C2;ctx.fillRect(minjiDot,barY+1,2,3);
-  const playerDot=barX+Math.round((G.px/WORLD_W)*barW);
-  ctx.fillStyle=DMG_C3;ctx.fillRect(playerDot-1,barY,3,5);
+
+  requestAnimationFrame(drawStage);
 }
 
 /* ============================================================================
-   9. INPUT LOOP (Smooth Continuous D-Pad Hold + Thumb Slide + Keyboard)
+   7. LIVE 3D BLENDER DMG HARDWARE DECK + IOS HAPTICS + KEYBOARD + TAP EVENTS
    ============================================================================ */
-const heldDirs=new Set();
-function activeDir(){
-  for(const d of ['up','down','left','right'])if(heldDirs.has(d))return d;
-  return null;
-}
-
-function updateTopBar(){
-  document.getElementById('btnWords').textContent='Words'+(Object.keys(G.words).length?' ('+Object.keys(G.words).length+')':'');
-  document.getElementById('btnEn').textContent={on:'EN: On',peek:'EN: Peek',off:'EN: Off'}[G.enMode];
-  const wLabels={rain:'비 · Rain',chilly:'쌀쌀 · Cold',sunny:'맑음 · Sun'};
-  document.getElementById('btnWeather').textContent=wLabels[G.weather];
-  document.getElementById('handheld').className='handheld mode-'+G.enMode;
-  const br=document.getElementById('hudBreak');
-  if(br)br.style.display=G.breakdown?'inline':'none';
-}
-
-function showRoomToast(rm){
-  rem(NAMES[rm][0],NAMES[rm][1]);
-  const tag=document.querySelector('.hud-room');
-  if(tag){
-    tag.classList.add('flash');
-    clearTimeout(showRoomToast.t);
-    showRoomToast.t=setTimeout(()=>tag.classList.remove('flash'),240);
-  }
-}
-
-function updateHUD(){
-  const rm=roomAtX(G.px);
-  if(rm!==G.lastRoom){G.lastRoom=rm;showRoomToast(rm)}
-  document.getElementById('hudRoomKo').textContent=NAMES[rm][0];
-  document.getElementById('hudRoomEn').textContent=NAMES[rm][1];
-  const reqEl=document.getElementById('hudReq');
-  if(G.reqActive){
-    const ready=REQUESTS[G.reqIdx].check();
-    reqEl.textContent=ready?'민지 ✓':'민지 !';
-    reqEl.style.display='inline';
-  }else reqEl.style.display='none';
-  const carryEl=document.getElementById('hudCarry');
-  if(G.carry){
-    const lbl=NAMES[G.carry]?NAMES[G.carry][0]:G.carry;
-    carryEl.textContent='손: '+lbl;carryEl.style.display='inline';
-  }else carryEl.style.display='none';
-
-  const faced=facingObject(), pBar=document.getElementById('promptBar');
-  if(faced&&!G.dlg&&!G.menu){
-    document.getElementById('promptKo').textContent=faced.ko;
-    document.getElementById('promptEn').textContent=faced.en;
-    pBar.classList.add('show');
-  }else pBar.classList.remove('show');
-}
-
-function stepLoop(){
-  const d=activeDir();
-  if((d==='left'||d==='right')&&!G.dlg&&!G.menu){
-    G.dir=d;
-    const sp=2.45;
-    const nx=clampX(G.px+(d==='left'?-sp:sp));
-    const moved=nx!==G.px;
-    G.px=nx;
-    G.moving=moved;
-    if(moved){
-      G.walkFrame++;G.stepDist+=sp;
-      if(G.stepDist>=24){G.stepDist=0;sfx('walk')}
-    }
-  }else{
-    G.moving=false;
-  }
-  drawWorld();
-  updateHUD();
-  requestAnimationFrame(stepLoop);
-}
-
-/* Exact ios-haptics v3.4.0 label->hidden-1px-switch pattern (100% reliable on iOS Safari, zero dead-zones!) + Android vibrate + tactile silicone micro-thock */
-document.querySelectorAll('.hap-in').forEach(el=>{
-  el.addEventListener('click',e=>e.stopPropagation());
-});
-function syncHapticSwitches(){
-  document.querySelectorAll('.hap-in').forEach(el=>{el.disabled=!hapticsOn});
-}
+document.querySelectorAll('.hap-in').forEach(el=>el.addEventListener('click',e=>e.stopPropagation()));
+function syncHapticSwitches(){document.querySelectorAll('.hap-in').forEach(el=>{el.disabled=!hapticsOn})}
 function haptic(kind='tap'){
-  if(kind!=='release')sfx('switch');
-  else sfx('switchUp');
+  if(kind!=='release')sfx('switch'); else sfx('switchUp');
   if(!hapticsOn||kind==='release')return;
   try{if(navigator.vibrate)navigator.vibrate(kind==='heavy'?15:9)}catch(e){}
 }
 
-/* Live 60 FPS Blender 5.2 -> Three.js 3D Control Deck Controller */
 let deck3d=null;
-window.__initDeck3D=async()=>{
+(async()=>{
   try{
     const mod=await import('./hw/three-deck.min.js?v=2');
     const c3d=document.getElementById('deck3d');
@@ -1604,67 +2227,49 @@ window.__initDeck3D=async()=>{
     deck3d=mod.mountDmgDeck3D(c3d,'hw/dmg-deck.glb?v=2',()=>{wrap.classList.add('ready3d')});
     window.__deck3d=deck3d;
   }catch(e){}
-};
-window.__initDeck3D();
+})();
 
-function set3dDpad(nx,ny){if(deck3d)deck3d.setDpad(nx,ny)}
-function syncKeyboard3dDpad(){
-  let nx=0, ny=0;
-  if(heldDirs.has('left'))nx-=1;
-  if(heldDirs.has('right'))nx+=1;
-  if(heldDirs.has('up'))ny-=1;
-  if(heldDirs.has('down'))ny+=1;
-  set3dDpad(nx,ny);
-}
-
-/* Tactile D-Pad Pointer + Continuous 360-deg 3D Rocker Thumb-Slide */
 const dpad=document.getElementById('dpad');
 let dpadPointer=null, lastPadDir=null;
-function padSample(clientX,clientY){
+function padSample(cx,cy){
   const r=dpad.getBoundingClientRect();
-  const rx=r.width*0.42, ry=r.height*0.42;
-  const dx=clientX-(r.left+r.width/2), dy=clientY-(r.top+r.height/2);
-  const nx=Math.max(-1,Math.min(1,dx/rx)), ny=Math.max(-1,Math.min(1,dy/ry));
+  const dx=cx-(r.left+r.width/2), dy=cy-(r.top+r.height/2);
+  const nx=Math.max(-1,Math.min(1,dx/(r.width*0.42))), ny=Math.max(-1,Math.min(1,dy/(r.height*0.42)));
   const dir=Math.hypot(dx,dy)<10?null:(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
   return {nx,ny,dir};
-}
-function setPadDir(dir,nx=0,ny=0){
-  heldDirs.clear();
-  set3dDpad(nx,ny);
-  if(dir&&dir!==lastPadDir)haptic('tap');
-  const fresh=(dir&&dir!==lastPadDir);
-  lastPadDir=dir;
-  if(dir){
-    if(G.menu){
-      if(dir==='up'){G.menuSel=(G.menuSel-1+G.menu.options.length)%G.menu.options.length;sfx('blip');renderRpgMenu()}
-      if(dir==='down'){G.menuSel=(G.menuSel+1)%G.menu.options.length;sfx('blip');renderRpgMenu()}
-    }else if(dir==='up'&&fresh&&!G.dlg&&facingObject()){
-      interact();
-    }else if(dir==='left'||dir==='right'){
-      heldDirs.add(dir);
-    }
-  }
 }
 dpad.addEventListener('pointerdown',e=>{
   ensureAudio();dpadPointer=e.pointerId;
   const s=padSample(e.clientX,e.clientY);
-  setPadDir(s.dir,s.nx,s.ny);
-});
-window.addEventListener('pointermove',e=>{
-  if(e.pointerId!==dpadPointer||G.menu)return;
-  const s=padSample(e.clientX,e.clientY);
-  setPadDir(s.dir,s.nx,s.ny);
+  if(deck3d)deck3d.setDpad(s.nx,s.ny);
+  if(s.dir){haptic('tap');lastPadDir=s.dir;moveCursor(s.dir)}
 });
 function releasePad(e){
   if(e&&e.pointerId!==dpadPointer)return;
   if(lastPadDir)haptic('release');
-  dpadPointer=null;setPadDir(null,0,0);
+  dpadPointer=null;lastPadDir=null;
+  if(deck3d)deck3d.setDpad(0,0);
 }
 window.addEventListener('pointerup',releasePad);
 window.addEventListener('pointercancel',releasePad);
 
-/* Tactile 3D Berry-Plum A & B Buttons + Silicone SELECT / START Pills
-   Visual 3D plunge fires immediately on pointerdown; label tap natively toggles hidden 1px <input switch> for iOS Taptic! */
+function pressA(){
+  if(S.st&&S.st.cleared&&S.stageIdx<STAGE_DEFS.length-1){
+    loadStage(S.stageIdx+1);return;
+  }
+  activateTarget();
+}
+function pressB(){
+  if(S.held){S.held=null;sfx('cancel');updateFocusInfo();renderBoard();return}
+  // Replay current sentence audio!
+  const def=STAGE_DEFS[S.stageIdx];
+  const sent=buildRuleSentence(def.rules[0]);
+  if(sent.ko){sfx('blip');speak(sent.ko)}
+}
+function toggleEn(){
+  S.enOn=!S.enOn;sfx('blip');renderTopBar();
+}
+
 const btnA=document.getElementById('btnA'), btnB=document.getElementById('btnB');
 const btnSel=document.getElementById('btnSel'), btnSta=document.getElementById('btnSta');
 function thumbOffset(el,e){
@@ -1678,156 +2283,126 @@ btnA.addEventListener('pointerdown',e=>{
   ensureAudio();haptic('heavy');
   const [ox,oy]=thumbOffset(btnA,e);
   if(deck3d)deck3d.setA(true,ox,oy);
-  interact();
+  pressA();
 });
-function releaseA(){if(deck3d)deck3d.setA(false)}
-btnA.addEventListener('pointerup',()=>{releaseA();haptic('release')});
-btnA.addEventListener('pointercancel',releaseA);
+btnA.addEventListener('pointerup',()=>{if(deck3d)deck3d.setA(false);haptic('release')});
+btnA.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setA(false)});
 
 btnB.addEventListener('pointerdown',e=>{
   ensureAudio();haptic('tap');
   const [ox,oy]=thumbOffset(btnB,e);
   if(deck3d)deck3d.setB(true,ox,oy);
-  if(G.menu){sfx('door');closeRpgMenu();return}
-  if(G.dlg&&G.enMode==='on'){closeDialogue();sfx('blip');return}
-  document.body.classList.add('xray');
+  pressB();
 });
-function releaseB(){if(deck3d)deck3d.setB(false);document.body.classList.remove('xray')}
-btnB.addEventListener('pointerup',()=>{releaseB();haptic('release')});
-btnB.addEventListener('pointercancel',releaseB);
+btnB.addEventListener('pointerup',()=>{if(deck3d)deck3d.setB(false);haptic('release')});
+btnB.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setB(false)});
 
 btnSel.addEventListener('pointerdown',()=>{ensureAudio();haptic('tap');if(deck3d)deck3d.setSelect(true)});
-btnSel.addEventListener('click',()=>{
-  if(deck3d)deck3d.setSelect(false);
-  G.breakdown=!G.breakdown;sfx('blip');updateTopBar();renderDialogue();saveMeta();
-});
+btnSel.addEventListener('click',()=>{if(deck3d)deck3d.setSelect(false);toggleEn()});
 btnSel.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setSelect(false)});
 
 btnSta.addEventListener('pointerdown',()=>{ensureAudio();haptic('tap');if(deck3d)deck3d.setStart(true)});
-btnSta.addEventListener('click',()=>{
-  if(deck3d)deck3d.setStart(false);
-  sfx('blip');openModal('menu');
-});
+btnSta.addEventListener('click',()=>{if(deck3d)deck3d.setStart(false);sfx('blip');openModal('menu')});
 btnSta.addEventListener('pointercancel',()=>{if(deck3d)deck3d.setStart(false)});
-window.addEventListener('pointerup',()=>{releaseA();releaseB();if(deck3d){deck3d.setSelect(false);deck3d.setStart(false)}});
+window.addEventListener('pointerup',()=>{if(deck3d){deck3d.setA(false);deck3d.setB(false);deck3d.setSelect(false);deck3d.setStart(false)}});
 
-/* Tap on canvas closes an open action menu (like B), or interacts if facing an object / dialogue */
-canvas.addEventListener('click',()=>{
-  if(G.menu){sfx('door');closeRpgMenu();return}
-  if(facingObject()||G.dlg)interact();
-});
-
+/* Direct Tap on LCD Tiles, Rule Play Buttons, Top Bar & Modals */
 document.addEventListener('click',e=>{
-  // Prevent double-fire when tapping a <label> wrapping a native iOS haptic <input switch>
   if(e.target&&e.target.classList&&e.target.classList.contains('hap-in'))return;
-  const chBtn=e.target.closest('[data-chunk]');
-  if(chBtn&&G.dlg){showWordPop(G.dlg.chunks[+chBtn.dataset.chunk]);return}
-  const mopt=e.target.closest('[data-mopt]');
-  if(mopt&&G.menu){G.menuSel=+mopt.dataset.mopt;G.menu.options[G.menuSel].fn();return}
-  const b=e.target.closest('[data-c]');if(!b)return;
-  ensureAudio();
-  if(b.classList.contains('chip'))haptic('tap');
+  const tileBtn=e.target.closest('[data-fi]');
+  if(tileBtn){
+    ensureAudio();haptic('tap');
+    const fi=+tileBtn.dataset.fi;
+    S.cursor=fi;
+    activateTarget(getFocusables()[fi]);
+    return;
+  }
+  const runBtn=e.target.closest('[data-run]');
+  if(runBtn){
+    ensureAudio();haptic('tap');
+    executeRule(+runBtn.dataset.run);
+    return;
+  }
+  const b=e.target.closest('[data-c]');
+  if(!b)return;
+  ensureAudio();haptic('tap');
   const c=b.dataset.c;
-  if(c==='replay'&&G.dlg)speak(G.dlg.ko,true,G.dlgVoice||'m');
-  else if(c==='pingreq'&&G.reqActive){sfx('blip');showDialogue('민지 · Minji',REQUESTS[G.reqIdx].ask)}
-  else if(c==='enmode'){const o=['on','peek','off'];G.enMode=o[(o.indexOf(G.enMode)+1)%o.length];sfx('blip');updateTopBar();renderDialogue();saveMeta()}
-  else if(c==='breakdown'){G.breakdown=!G.breakdown;sfx('blip');updateTopBar();renderDialogue();saveMeta()}
-  else if(c==='weather'){
-    const o=['rain','chilly','sunny'];G.weather=o[(o.indexOf(G.weather)+1)%o.length];
-    sfx('door');updateTopBar();updateRainAudio();
-    showDialogue('날씨 · Weather',L([['날씨가','weather','날씨'],[G.weather==='rain'?'비로':G.weather==='chilly'?'쌀쌀하게':'맑게',G.weather==='rain'?'to rain':G.weather==='chilly'?'chilly':'sunny','날씨'],['바뀌었어요.','changed','바뀌다 — change']],'Weather changed to '+G.weather+'.'));
+  if(c==='stages')openModal('stages');
+  else if(c==='en')toggleEn();
+  else if(c==='reset'){sfx('cancel');loadStage(S.stageIdx)}
+  else if(c==='next'){
+    if(S.stageIdx<STAGE_DEFS.length-1)loadStage(S.stageIdx+1);
+    else openModal('stages');
   }
-  else if(c==='words'||c==='menu'||c==='help'||c==='fullscreen'){sfx('blip');openModal(c)}
+  else if(c==='pickstage'){modal.close();loadStage(+b.dataset.idx)}
   else if(c==='voice'){voiceOn=!voiceOn;if(!voiceOn)stopVoice();openModal('menu')}
-  else if(c==='speed'){slowSpeech=!slowSpeech;openModal('menu');speak(slowSpeech?'천천히 말할게요.':'보통 속도로 말할게요.',true,'m')}
-  else if(c==='foley'){foleyOn=!foleyOn;updateRainAudio();openModal('menu')}
+  else if(c==='speed'){slowSpeech=!slowSpeech;openModal('menu');speak(slowSpeech?'천천히 말할게요.':'보통 속도로 말할게요.')}
+  else if(c==='foley'){foleyOn=!foleyOn;openModal('menu')}
   else if(c==='haptics'){hapticsOn=!hapticsOn;syncHapticSwitches();openModal('menu')}
-  else if(c==='wrow'){
-    const idx=+b.dataset.idx;const [k]=Object.entries(G.words).reverse()[idx];
-    speak(k,true,'m');
-  }
-  else if(c==='reset'){
-    modal.close();G.px=358;G.dir='right';G.lastRoom='bedroom';G.carry=null;G.fed=false;G.bedTidy=false;G.equip={top:null,bottom:null,socks:false};
-    G.reqActive=false;closeDialogue();closeRpgMenu();sfx('quest');
-  }
-  else if(c==='close'){modal.close()}
+  else if(c==='help')openModal('help');
+  else if(c==='close')modal.close();
 });
 
-/* Desktop Keyboard Support (Arrow / WASD + Z/Enter=A + X/Tab=B) */
+/* Desktop Keyboard Support */
 const keyMap={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 document.addEventListener('keydown',e=>{
   if(modal.open)return;
   const dir=keyMap[e.key];
   if(dir){
-    e.preventDefault();ensureAudio();
-    if(!heldDirs.has(dir))haptic('tap');
-    if(G.menu){
-      set3dDpad(0,dir==='up'?-1:dir==='down'?1:0);
-      if(dir==='up'){G.menuSel=(G.menuSel-1+G.menu.options.length)%G.menu.options.length;sfx('blip');renderRpgMenu()}
-      if(dir==='down'){G.menuSel=(G.menuSel+1)%G.menu.options.length;sfx('blip');renderRpgMenu()}
-    }else if(dir==='up'&&!e.repeat&&!G.dlg&&facingObject()){
-      interact();
-    }else if(dir==='left'||dir==='right'){heldDirs.add(dir);syncKeyboard3dDpad()}
-    return;
+    e.preventDefault();ensureAudio();haptic('tap');
+    if(deck3d)deck3d.setDpad(dir==='left'?-1:dir==='right'?1:0,dir==='up'?-1:dir==='down'?1:0);
+    moveCursor(dir);return;
   }
-  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat){haptic('heavy');if(deck3d)deck3d.setA(true);interact()}}
-  if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Tab'){
-    e.preventDefault();if(!e.repeat)haptic('tap');
-    if(deck3d)deck3d.setB(true);
-    if(G.menu){sfx('door');closeRpgMenu()}
-    else if(e.key==='Escape'&&G.dlg){closeDialogue()}
-    else document.body.classList.add('xray');
-  }
+  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat){ensureAudio();haptic('heavy');if(deck3d)deck3d.setA(true);pressA()}}
+  if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Backspace'){e.preventDefault();if(!e.repeat){ensureAudio();haptic('tap');if(deck3d)deck3d.setB(true);pressB()}}
+  if(e.key==='Tab'){e.preventDefault();toggleEn()}
 });
 document.addEventListener('keyup',e=>{
-  const dir=keyMap[e.key];
-  if(dir){heldDirs.delete(dir);syncKeyboard3dDpad()}
-  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' '){if(deck3d)deck3d.setA(false)}
-  if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Tab'){if(deck3d)deck3d.setB(false);document.body.classList.remove('xray')}
+  if(keyMap[e.key]&&deck3d)deck3d.setDpad(0,0);
+  if(e.key==='z'||e.key==='Z'||e.key==='Enter'||e.key===' ')if(deck3d)deck3d.setA(false);
+  if(e.key==='x'||e.key==='X'||e.key==='Escape'||e.key==='Backspace')if(deck3d)deck3d.setB(false);
 });
-window.addEventListener('blur',()=>{heldDirs.clear();set3dDpad(0,0);if(deck3d){deck3d.setA(false);deck3d.setSelect(false);deck3d.setStart(false)}releaseB()});
 
-/* Modal (Words / Pause Menu / Help) */
+/* Game Boy 9-Slice Modals (Stage Select / Settings / How to Play) */
 const modal=document.getElementById('modal');
 function openModal(type){
-  let title='',body='';
-  if(type==='words'){
-    const entries=Object.entries(G.words).reverse();
-    title='Words · 단어장 ('+entries.length+')';
-    body=entries.length
-      ? entries.map(([k,en],i)=>'<button type="button" class="wrow" data-c="wrow" data-idx="'+i+'"><strong lang="ko">'+k+'</strong><span>'+en+'</span></button>').join('')
-      : '<p>Walk around and press <strong>A</strong> on furniture or talk to Minji to collect Korean words here.</p>';
-  }else if(type==='fullscreen'){
-    title='Full Screen on iPhone';
-    body='<p>iOS Safari blocks websites from hiding its navigation bar inside normal browser tabs, but installing KR Game to your Home Screen opens it <strong>100% full-screen</strong> with zero Safari bar:</p>'+
-         '<p>1. Tap Safari&rsquo;s <strong>Share</strong> button (box with up arrow) at the bottom.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Open <strong>KR Game</strong> from your Home Screen icon.</p>';
+  let title='', body='';
+  if(type==='stages'){
+    title='말판 · STAGES (6)';
+    body='<div class="opt-list">'+STAGE_DEFS.map((st,i)=>{
+      const done=S.cleared[st.id]?'★ ':'';
+      const cur=i===S.stageIdx?' active':'';
+      return '<button type="button" class="'+cur+'" data-c="pickstage" data-idx="'+i+'">'+
+             '<div><span lang="ko">'+done+(i+1)+'. '+st.titleKo+'</span><span class="opt-sub">'+st.titleEn+' · '+st.clusterLabel.split('·')[0].trim()+'</span></div>'+
+             '<span>'+(i===S.stageIdx?'▶':'→')+'</span></button>';
+    }).join('')+'</div>';
   }else if(type==='help'){
-    title='How to Play · KR Game';
-    body='<p><strong>Move:</strong> Hold Left / Right on the D-pad (or Arrow/AD keys) to walk smoothly across all 5 connected rooms: Laundry, Bedroom, Living Room, Kitchen, and Entryway.</p>'+
-         '<p><strong>A Button (or Up):</strong> Open an object&rsquo;s Korean action menu or talk to your roommate <strong>민지 (Minji)</strong> in the living room.</p>'+
-         '<p><strong>B Button &amp; SELECT:</strong> Close menus, hold <strong>B</strong> to peek English, press <strong>SELECT</strong> for word-by-word glosses, or tap any Korean word in dialogue to hear &amp; inspect it.</p>';
+    title='How to Play · 말판';
+    body='<p><strong>Rewrite the Korean sentences</strong> to change the live world above!</p>'+
+         '<p><strong>Pick &amp; Swap:</strong> Tap any word tile (or move with D-pad + press <strong>A</strong>) to pick it up, then tap a highlighted slot to swap it in.</p>'+
+         '<p><strong>Live Korean Grammar:</strong> Particles (<strong>이/가</strong>, <strong>을/를</strong>, <strong>나→내가</strong>) and verb endings (<strong>~아/어요</strong>, <strong>~고 싶어요</strong>) conjugate automatically and speak aloud every time you change a sentence.</p>'+
+         '<p><strong>SELECT</strong> toggles English glosses. <strong>B</strong> cancels or replays audio.</p>';
   }else{
-    const standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
-    title='KR Game · Menu';
+    title='말판 · MENU';
     body='<div class="opt-list">'+
+      '<button type="button" data-c="stages"><span>Stage Select (1–6)</span><span>→</span></button>'+
       '<button type="button" data-c="voice"><span>Korean Voice</span><span>'+(voiceOn?'On':'Off')+'</span></button>'+
       '<button type="button" data-c="speed"><span>Voice Speed</span><span>'+(slowSpeech?'Slow':'Normal')+'</span></button>'+
-      '<button type="button" data-c="foley"><span>SFX &amp; Rain</span><span>'+(foleyOn?'On':'Off')+'</span></button>'+
+      '<button type="button" data-c="foley"><span>Game Boy SFX</span><span>'+(foleyOn?'On':'Off')+'</span></button>'+
       '<button type="button" data-c="haptics"><span>Button Haptics</span><span>'+(hapticsOn?'On':'Off')+'</span></button>'+
-      (!standalone?'<button type="button" data-c="fullscreen"><span>Hide Safari Bar (Full Screen)</span><span>→</span></button>':'')+
       '<button type="button" data-c="help"><span>How to Play</span><span>→</span></button>'+
-      '<button type="button" data-c="reset"><span>Reset Position &amp; Items</span><span>→</span></button>'+
     '</div>';
   }
   modal.innerHTML='<div class="mhead"><span>'+title+'</span><button type="button" class="mclose" data-c="close">×</button></div><div class="mbody">'+body+'</div>';
   if(!modal.open)modal.showModal();
 }
 
-updateTopBar();
-updateHUD();
-initVoiceSprites();
-showDialogue('',L([['방향키로','with D-pad','방향키'],['걸어','walk','걷다 — walk'],['보세요!','try!','보다 — try'],['거실에','in living room','거실'],['민지가','Minji','민지'],['있어요.','is there','있다 — be']],'Walk around with the D-pad! Minji is in the living room right next door.'),false);
-requestAnimationFrame(stepLoop);
+// Expose tiny debug hook for automated visual verification
+window.__malpan={loadStage,executeRule,S,getFocusables,activateTarget};
+
+initVoiceSprite();
+loadStage(0,true);
+requestAnimationFrame(drawStage);
 </script>
 </body>
 </html>

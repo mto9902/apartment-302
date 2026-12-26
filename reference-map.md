@@ -1,6 +1,6 @@
-# KR Game — 4-Shade Game Boy DMG Handheld Side-Scroller Reference Map
+# 말판 (MALPAN) — Reality-Rewriting Korean Clause Puzzle Cartridge Reference Map
 
-Zero AI-generated raster images. Single-page static app with zero-latency pre-baked neural Korean voice sprites (`audio/voices-f.m4a`, `audio/voices-m.m4a`), a live 60 fps Blender 5.2 -> Three.js 3D Concept A DMG control deck (`hw/dmg-deck.glb`), and a hand-crafted full-height 4-shade Game Boy DMG cutaway side-scroller pixel-art sprite atlas (`art/dmg-side-atlas.png`, 171 sprites, `44px–80px` tall furniture & `28×46` characters).
+Zero AI-generated raster images. Proprietary Game Boy DMG Korean vocabulary-cluster & grammar puzzle game built inside our live 60 fps Blender 5.2 -> Three.js 3D Concept A DMG shell (`hw/dmg-deck.glb`), with zero-latency pre-baked neural Korean voice sprites (`audio/malpan-voices.m4a`, 152 cues via `ko-KR-SunHiNeural`) and a hand-crafted 4-shade Game Boy DMG pixel-art atlas (`art/malpan-atlas.png`, 98 sprites).
 
 ## Lead References Inspected
 
@@ -23,3 +23,4 @@ Zero AI-generated raster images. Single-page static app with zero-latency pre-ba
 - `backup/Apartment-302-v3-day-loop.html` — game-native UI + Day 1–4 loop prototype
 - `backup/Apartment-302-v4-sandbox-ui.html` — pure sandbox + mobile PWA prototype
 - `backup/v6-topdown-dmg/` (git tag `v6-topdown-dmg`, commit `1f821a0`) — complete revertable 4-shade Game Boy DMG top-down apartment edition (`index.html`, `art/`, `fonts/`, `vercel.json`, `reference-map.md`)
+- `backup/v7-sidescroller-dmg/` (git tag `v7-sidescroller-dmg`, commit `6963335`) — complete revertable 4-shade Game Boy DMG cutaway side-scroller apartment edition (`index.html`, `art/`, `fonts/`, `vercel.json`, `reference-map.md`)
